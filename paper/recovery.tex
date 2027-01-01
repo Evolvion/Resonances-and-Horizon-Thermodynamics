@@ -1,0 +1,59 @@
+\subsection{Completion of the inverse argument}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:series} and \eqref{eq:data} give the same $U_c$
+and the same coefficients of $E_j(\hbar)$ for the two exteriors.
+Proposition~\ref{prop:actions} gives equality of the action germs.
+Uniqueness of analytic continuation along the real interval and
+Proposition~\ref{act:limits} give equal $C_\infty$ and all $K_m$.
+Theorem~\ref{st:uniqueness} then gives the same $a_s$ and the same
+$\mathcal B$.
+
+For clarity, the square in \eqref{st:square} loses no sign information.
+The identity
+\[
+ \mathcal D(L)=-\sqrt{\frac{\pi}{2L}}\,
+             \operatorname{Wr}(Y_L,f_+)
+\]
+extends $\mathcal D$ holomorphically to $\operatorname{Re}L>0$. Use the
+regular Frobenius solution at zero, analytic dependence at any interior
+point, and the Volterra construction from the right. The square root is
+positive for real $L>0$. Both determinants tend to one on the positive
+axis, so they agree for large positive $L$ and then throughout the
+half-plane. Lemma~\ref{st:regular} and \eqref{eq:transfer} give
+\begin{equation}\label{eq:H}
+ H_\ell=\frac{\sqrt{2\pi L_\ell}\,C_\infty^{L_\ell}}
+              {\sqrt{\mathcal B}\,\mathcal D(L_\ell)} .
+\end{equation}
+This completes the proof.
+\end{proof}
+
+A feature of the argument is that it fixes a finite value of a scattering
+coefficient from its expansion at large $L$. In general an exponentially
+small term would be invisible in that expansion. Here
+\eqref{st:laplace} makes the missing information the continuation of an
+analytic kernel from its derivatives at zero. This step uses the full
+sequence of coefficients. It supplies uniqueness without a claim about
+stable extrapolation.
+
+\subsection{Comparison with the static screening determinant}
+
+In the planar asymptotically anti-de Sitter problem of
+\cite[Proposition~1]{TwoSlices}, let $H_\eta^{\rm pl}$ denote the
+finite-interval operator whose eigenvalues are the squared screening
+masses. With $\nu=(n+1)/2$ in that problem, the two normalizations read
+\begin{align*}
+ (\kappa_H\mathcal A)^{-1/2}
+   &=\frac{2^{\nu-1}\Gamma(\nu)}{\pi}
+                  \det\nolimits_\zeta H_\eta^{\rm pl}
+                  &&\text{(planar)},\\
+ (\kappa_H R_h^n)^{-1/2}
+   &=\frac{\mathcal D(\alpha)}{\sqrt{2\pi\alpha}\,C_\infty^\alpha}
+                  &&\text{(spherical)} .
+\end{align*}
+Here $\mathcal A$ is area per unit coordinate volume in fixed boundary
+units. Both formulas use the constant static scalar to fix the horizon
+amplitude. The second determinant compares two half-line operators and
+requires a separate length. Indeed the quadratic examples below have
+identical $V$ in the $\sigma$ coordinate for every choice of the horizon
+scale. Dropping $C_\infty$ would lose that scale entirely.

@@ -1,0 +1,203 @@
+\section{From the photon barrier to zero energy}\label{act:section}
+
+The inner turning point approaches the singular endpoint as $E\downarrow0$.
+The outer turning point escapes to infinity. In the classical action the
+outer end supplies the length $C_\infty$. In each higher action it leaves
+a universal correction. All limits below concern individual coefficients
+at fixed order.
+
+\begin{proposition}[Limits of the barrier actions]\label{act:limits}
+Under Definition~\ref{def:class} the action germs in \eqref{eq:actions}
+continue along $0<E<U_c=\max_{\sigma>0} U(\sigma)$, and
+\begin{equation}\label{act:classical}
+ C_\infty=\frac{2}{e}\lim_{E\downarrow0}
+                 \frac{\exp[-J_0(E)]}{\sqrt E}.
+\end{equation}
+For $m\ge1$ put $K_m=\int_{\gamma_\delta}p_{2m}(\sigma,0)\,\dd\sigma$,
+where $\gamma_\delta=\mathbb R+i\delta$ runs from left to right at a fixed
+sufficiently small height $\delta>0$ and $p_0(\sigma,0)=1$. These integrals
+are real, absolutely convergent and independent of the chosen height. Then
+\begin{equation}\label{act:quantum}
+ \lim_{E\downarrow0}J_{2m}(E)
+   =\frac{K_m}{2}+C_{2m},\qquad C_{2m}=\frac{B_{2m}}{2m(2m-1)},
+\end{equation}
+where $B_{2m}$ are the Bernoulli numbers.
+\end{proposition}
+
+\subsection{Continuation and the classical length}
+
+Write $\sigma_-<\sigma_+$ for the two positive roots of $U=E$.
+We use the branch of $p_0=\sqrt{q_E}$, $q_E=1-E/U$, positive on the
+upper lip of $[\sigma_-,\sigma_+]$. At each $E\in(0,U_c)$ a thin contour
+encloses just these two simple zeros and avoids the horizon. The same
+contour works in a complex neighborhood of that $E$, so its integral
+is holomorphic there. Near $U_c$ a single small circle surrounds the
+coalescing pair. Contour deformation at overlapping real energies
+identifies these functions with the germs at the maximum.
+
+At order zero collapse the contour to obtain
+\[
+ J_0(E)=\int_{\sigma_-}^{\sigma_+}\sqrt{1-E/U}\,\dd\sigma.
+\]
+Put $b=\log(1/(C_\infty\sqrt E))$. The endpoint expansions give
+$\sigma_-=O(\sqrt E)$ and $\sigma_+=b+o(1)$. In the difference
+$J_0-(\sigma_+-\sigma_-)$ the integral over any fixed bounded part tends
+to zero by dominated convergence. On the outer tail use $y=\sigma_+-\sigma$.
+There $E/U(\sigma)\le C e^{-2y}$ and $E/U(\sigma_+-y)\to e^{-2y}$ for fixed
+$y$. Since $0\le 1-\sqrt{1-t}\le t$ for $0\le t\le1$,
+\[
+ J_0(E)-b\longrightarrow
+ \int_0^\infty \bigl(\sqrt{1-e^{-2y}}-1\bigr)\,\dd y=\log 2-1 .
+\]
+This proves \eqref{act:classical}.
+
+\subsection{Moving the contour past the horizon}
+
+For all sufficiently small $E>0$ we can use a common upper half-strip
+$0<\operatorname{Im}\sigma\le\delta$ free of zeros and poles of $U$ and
+$q_E$. Indeed $U$ is the square of a local conformal coordinate at zero,
+so the only nearby roots of $U=E$ are the two real roots of opposite
+sign. On the right tail, after shrinking the strip, Cauchy estimates give
+$-3<\operatorname{Re}(U'/U)<-1$. The argument of $U(x+iy)$, varying from
+zero at $y=0$, lies between $-3y$ and $-y$ for $0<y\le\delta<\pi/3$.
+Reflection covers the left tail. On the remaining compact real intervals
+$U$ is bounded away from zero, a property preserved in a sufficiently
+narrow strip.
+
+The square root in this upper half-strip converges to $1$ on compact
+subsets as $E\downarrow0$, by continuation from any fixed positive real
+point between the roots. In particular it is positive at $i\delta$ for
+small $E$. Evenness and reality, followed by \eqref{eq:riccati}, give
+\[
+ p_j(-\overline{\sigma},E)=(-1)^j\overline{p_j(\sigma,E)} .
+\]
+At fixed positive $E$ the local expansions on this sheet are
+\[
+ p_0=\frac{c_E}{\sigma}+O(\sigma),\quad c_E^2=-E/\kappa_H^2,
+ \qquad p_1=\frac{1}{2\sigma}+O(\sigma).
+\]
+The term $-1/(4\sigma^2)$ in $p_1'+p_1^2$ cancels the pole of $V$.
+Thus $p_2=O(\sigma)$, and induction gives $p_j=O(\sigma)$ for every
+$j\ge2$. This cancellation lets the higher coefficients pass the origin
+without a residue.
+
+Under a change of sheet $p_j$ picks up the factor $(-1)^{j+1}$.
+Consequently the integral around the positive cut, with the factor
+$-1/2$, equals the real part of the integral from left to right just
+above it. One may keep the path a positive distance from the turning
+points, joining it to the real axis outside the cut. The lower part is
+its conjugate with opposite sheet and reversed orientation. On the real
+segments outside the cut $p_{2m}$ is purely imaginary. For $m\ge1$ we
+can therefore extend the path to zero and infinity, reflect through the
+imaginary axis, and shift the joined path to $\gamma_\delta$. The tail
+bound below justifies dropping the vertical sides at infinity. This gives
+\begin{equation}\label{act:shift}
+ J_{2m}(E)=\frac12\int_{\gamma_\delta}p_{2m}(\sigma,E)\,\dd\sigma
+ =\operatorname{Re}\int_0^\infty p_{2m}(x+i\delta,E)\,\dd x .
+\end{equation}
+Throughout this argument the height $\delta$ is fixed. No bound uniform
+as the line approaches the singular point is required.
+
+\subsection{Separating the two limits}
+
+On the right tail of the displaced line set $w=x-b$ and $D_w=1+e^{2w}$.
+There
+\[
+ \frac E{U(x+i\delta)}
+   =e^{2(w+i\delta)}(1+O(e^{-\rho x})),\qquad
+ |q_E(x+i\delta)|\asymp_\delta D_w .
+\]
+Here $\rho>0$ is any common exponential decay rate for the relative
+remainder in $U$ and for $V$. The second estimate follows from
+$|1-r e^{2i\delta}|\ge(1+r)\sin\delta$ for $r\ge0$, taking the tail
+sufficiently far out. Derivatives of $q_E$ of positive order are
+$O(e^{2w})$ by Cauchy estimates. For each fixed $j\ge1$ and $k\ge0$
+this yields
+\begin{equation}\label{act:bound}
+ |\partial_\sigma^k p_j(x+i\delta,E)|
+ \le C_{j,k,\delta}D_w^{(1-j)/2}
+       \left(\frac{e^{2w}}{D_w}+e^{-\rho x}\right).
+\end{equation}
+Indeed derivatives of $q_E^{\pm1/2}$ are bounded by a constant times
+$D_w^{\pm1/2}$, with an extra $e^{2w}/D_w$ for positive derivatives. Start
+with $p_1=-q_E'/(4q_E)$ and use \eqref{eq:riccati}. The bracket in
+\eqref{act:bound} is bounded and the derivatives of $V$ are $O(e^{-\rho x})$.
+The same estimates at fixed $E$ hold for the vertical sides as $x\to\infty$,
+where $|E/U|\to\infty$ uniformly in height.
+
+Split the last integral in \eqref{act:shift} at $x=b/2$. On the first
+part the integrand tends to $p_{2m}(x+i\delta,0)$ and is bounded on the
+tail by $C(e^{-2x}+e^{-\rho x})$. On the second part use $w=x-b$.
+For $-b/2\le w\le0$ we have $x\ge-w$, so an integrable majorant is
+$C(e^{2w}+e^{\rho w})$. For $w\ge0$ it is $C e^{-(2m-1)w}$.
+On compact $w$-intervals the translated coefficients converge to
+$p_j^{\rm out}(w+i\delta)$ from the recursion with
+$q(s)=1-e^{2s}$, $V=0$ and the square root tending to $1$ at the left end.
+To fix this sign, use the region $x-b\ll-1$ where $q_E$ is uniformly
+close to $1$, then continue along the line. Dominated convergence gives
+\begin{equation}\label{act:split}
+ \lim_{E\downarrow0}J_{2m}(E)
+ =\frac{K_m}{2}+
+   \operatorname{Re}\int_{\mathbb R+i\delta} p_{2m}^{\rm out}(s)\,\dd s .
+\end{equation}
+Here reflection gives the factor $1/2$ in front of $K_m$ and makes
+$K_m$ real. At $E=0$ the coefficients $p_{2m}$ are differential
+polynomials in $V$ without constant terms. Their exponential decay
+on closed substrips above the real axis gives absolute convergence and
+allows any two admissible heights to be interchanged by Cauchy's theorem.
+
+\subsection{The universal correction}
+
+Shift the last line of integration to $\operatorname{Im}s=\pi/2$.
+There are no intervening zeros of $1-e^{2s}$, and the same tail estimates
+as in \eqref{act:bound} apply with $V=0$. At $s=t+i\pi/2$ the recursion
+is real, with $Q(t)=1+e^{2t}$ and positive square root. Denote the
+coefficients there by $P_j(t)$.
+
+With $L>0$ the change of variable $z=Le^t$ takes $Y''=L^2 QY$ to
+the modified Bessel equation of order $L$. Its solution normalized by
+$Y\sim e^{Lt}$ at $-\infty$ is
+\[
+ Y(t)=\Gamma(L+1)(2/L)^L I_L(Le^t).
+\]
+The positive series for $I_L$ gives $S=Y'/Y\ge L$
+\cite[Eq.~10.25.2]{DLMF}. To justify integrating the expansion, take
+$N\ge2$ and set $S_N=\sum_{j=0}^N L^{1-j}P_j$.
+For $j\ge1$, $P_j$ and its first derivative are $O(e^{2t})$ at $-\infty$
+and $O(e^{(1-j)t})$ at $+\infty$. Thus $S_N\ge L/2$ for large $L$, and
+\[
+ \|S_N'+S_N^2-L^2 Q\|_{L^1(\mathbb R)}=O_N(L^{1-N}).
+\]
+Indeed the uncancelled terms consist of $L^{1-N}P_N'$ and
+$L^{2-j-k}P_jP_k$ with $j,k\le N$ and $j+k\ge N+1$.
+Writing the residual as $D_N$, we have
+$(S-S_N)'+(S+S_N)(S-S_N)=-D_N$.
+Both $S$ and $S_N$ tend to $L$ at $-\infty$. The integrating
+factor bounds $\|S-S_N\|_1$ by $2\|D_N\|_1/(3L)=O_N(L^{-N})$.
+
+An antiderivative of $\sqrt Q$ equal to $t+o(1)$ at $-\infty$ is
+\[
+ A(t)=\sqrt Q+t-\log(1+\sqrt Q)+\log2-1.
+\]
+Since $P_1=-(\log Q)'/4$, integration gives
+\[
+ \lim_{t\to\infty}\left(\log Y-LA+\tfrac14\log Q\right)
+ =\sum_{j=2}^N L^{1-j}\int_{\mathbb R}P_j(t)\,\dd t +O_N(L^{-N}).
+\]
+At $+\infty$ we have $A(t)=e^t+\log2-1+o(1)$. Taking $t\to\infty$
+with $L$ fixed, the large-argument asymptotic of $I_L$
+\cite[Eq.~10.40.1]{DLMF} evaluates the left side exactly as
+\[
+ \log\Gamma(L+1)-(L+\tfrac12)\log L+L-\tfrac12\log(2\pi).
+\]
+Stirling's formula \cite[Eq.~5.11.1]{DLMF} now identifies each even
+coefficient as $C_{2m}=B_{2m}/[2m(2m-1)]$, proving \eqref{act:quantum} and
+completing the proof of Proposition~\ref{act:limits}.
+
+For example, at $E=0$ the recursion gives $p_2=V/2$ and
+$p_4=(V''-V^2)/8$. Hence
+\[
+ \lim_{E\downarrow0}J_2(E)=\frac14\int_{\gamma_\delta}V\,\dd\sigma+\frac1{12},
+ \qquad
+ \lim_{E\downarrow0}J_4(E)=-\frac1{16}\int_{\gamma_\delta}V^2\,\dd\sigma-\frac1{360}.
+\]

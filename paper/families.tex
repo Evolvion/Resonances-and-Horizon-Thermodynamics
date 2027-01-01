@@ -1,0 +1,229 @@
+\section{Four-dimensional charged black holes}\label{fam:examples}
+
+In the static four-charge family of ungauged STU supergravity
+\cite{famCvetic,famLarsen}, choose $m>0$, $q_i\geq0$ and write
+\begin{equation}\label{fam:stu}
+ y=x+2m,\qquad P=y(y-2m),\qquad R^4=\prod_{i=1}^4(y+q_i),
+ \qquad a^2=P/R^2 .
+\end{equation}
+Here $m$ is the nonextremality parameter. The charge parameters enter the
+photon potential $U=P/R^4$ but drop out of the static radial equation.
+Proposition~\ref{prop:quadratic} and \eqref{act:classical} give
+\begin{equation}\label{fam:scale}
+ 2G_N TS=\mathcal B=m=2C_\infty
+ =\frac{4}{e}\lim_{E\downarrow0}\frac{\exp[-J_0(E)]}{\sqrt E}.
+\end{equation}
+We first ask how much of this information survives when only the
+two leading photon-orbit observables are retained.
+Section~\ref{sec:quartic} will give a sharp finite-order alternative.
+
+\subsection{The Reissner--Nordstr\"om and Kaluza--Klein pair}
+
+Take $M>|Q|$, $\Delta=\sqrt{M^2-Q^2}$ and $m=\Delta$. Globlek's
+asymptotically flat pair \cite[Eq.~(11) and Supplement, Eq.~(S8)]{famGloblek}
+has the parameters
+\[
+\begin{array}{c|c|c}
+ & (q_1,q_2,q_3,q_4) & R_h^2\\ \hline
+ \mathrm{RN} &(M-\Delta,M-\Delta,M-\Delta,M-\Delta)&(M+\Delta)^2\\
+ \mathrm{KK} &(0,0,0,2Q^2/\Delta)&4M\Delta .
+\end{array}
+\]
+The difference of the squared horizon radii is $(M-\Delta)^2$.
+Globlek already observed the equality $TS=\Delta/(2G_N)$.
+His scalar mode correspondence applies to a neutral, minimally coupled
+massless field with matched asymptotic time. The transform excludes
+frequencies for which $i\omega/\kappa_H$ is a positive integer on
+either side \cite[Supplement, Sec.~S2]{famGloblek}.
+
+In fact, throughout \eqref{fam:stu} the change of variable
+$2m\xi=\log(1+2m/x)$ gives $P=x(x+2m)=m^2/\sinh^2(m\xi)$.
+The solution of $(P\Phi_\ell')'=\ell(\ell+1)\Phi_\ell$ regular at
+$x=0$ with unit horizon value is a Legendre polynomial
+\cite[Sec.~5]{famCvetic}. Since $R/x\to1$,
+\begin{equation}\label{fam:dipole}
+ \Phi_\ell=\mathrm P_\ell(1+x/m),\qquad
+ H_\ell=\frac{2^\ell(\ell!)^2 m^\ell}{(2\ell)!},\qquad H_1=m .
+\end{equation}
+The leading coefficient in powers of $R$ retains the scale that would
+disappear in powers of $1+x/m$. At nonzero frequency the additional
+term $\omega^2R^4/P$ in the radial equation distinguishes the two metrics.
+
+Let $\Omega_c$ and $\lambda_c$ be the angular frequency and positive
+Lyapunov exponent of the unstable circular null orbit in Killing time.
+With derivatives in $y$, the geodesic equations give
+\begin{equation}\label{fam:orbit}
+ \Omega_c^2=U(y_c),\qquad
+ u=\left(\frac{\lambda_c}{\Omega_c}\right)^2
+ =-\frac{P(y_c)U''(y_c)}{2U(y_c)}.
+\end{equation}
+On the photon-orbit branch with the usual eikonal expansion
+\cite{famCardoso}, these are measured at fixed overtone $j$ by
+$\lim_{\ell\to\infty}\operatorname{Re}\omega_{\ell j}/L_\ell$
+and $-\lim_{\ell\to\infty}\operatorname{Im}\omega_{\ell j}/(j+1/2)$,
+respectively. This branch avoids the purely imaginary exceptions above.
+For RN alone the scale and the dimensionless charge already follow
+from the eikonal ratio and frequency \cite[v1, Sec.~IV]{LR}. We give both
+calculations to verify the normalization without assuming a choice of
+representative.
+
+\begin{proposition}\label{fam:pair}
+Given membership in the RN--KK family, either member gives
+\begin{equation}\label{fam:inverse}
+ TS=\frac{(1+u)\sqrt{2u-1}}{12\sqrt{3}\,G_N\Omega_c},
+ \qquad \tfrac12<u\leq1 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+For RN the outer orbit at areal radius $r_c$ obeys
+$r_c^2-3Mr_c+2Q^2=0$. Equation~\eqref{fam:orbit} gives
+$u=1-2Q^2/r_c^2$, hence
+\[
+ \frac{M}{r_c}=\frac{2-u}{3},\qquad
+ \Omega_c^2r_c^2=\frac{1+u}{6},\qquad
+ \frac{\Delta^2}{r_c^2}=\frac{(2u-1)(1+u)}{18}.
+\]
+For KK put $t=1-2\Delta/y_c$ and $q=2Q^2/\Delta$.
+Stationarity of $U=(y-2\Delta)/(y^2(y+q))$ gives
+$(y_c-2\Delta)/(y_c+q)=1-2t$. Thus $1/3\leq t<1/2$ and
+\[
+ u=2-3t,\qquad 2\Delta\Omega_c=(1-t)\sqrt{1-2t}.
+\]
+Both calculations give \eqref{fam:inverse} using \eqref{fam:scale}.
+\end{proof}
+
+\subsection{Two photon-orbit observables do not suffice in the STU family}
+
+\begin{proposition}\label{fam:failure}
+Every exterior in \eqref{fam:stu} has a unique nondegenerate maximum
+of $U$. Two such exteriors can have identical $(\Omega_c,\lambda_c)$
+and distinct $TS$.
+\end{proposition}
+\begin{proof}
+The logarithmic derivative
+\[
+ D(y)=\frac{yU'(y)}{U(y)}
+   =1+\frac{y}{y-2m}-\sum_i\frac{y}{y+q_i}
+\]
+decreases from $+\infty$ to $-2$, with
+$D'(y)=-2m/(y-2m)^2-\sum_i q_i/(y+q_i)^2<0$.
+At its zero put $t=1-2m/y_c$ and $b_i=y_c/(y_c+q_i)$.
+Then $\sum b_i=1+1/t$, and \eqref{fam:orbit} becomes
+\[
+ u=\frac{t}{2}\left(1+t^{-2}-\sum_i b_i^2\right),\qquad
+ m\Omega_c=\frac{1-t}{2}\sqrt{t\prod_i b_i}.
+\]
+For $t=1/2$, take
+\[
+ b_A=(1,1,1/2,1/2),\qquad b_B=(1,1/3,5/6,5/6).
+\]
+Both have sum $3$ and sum of squares $5/2$, giving $u=5/8$.
+Their products are $1/4$ and $25/108$. Set $q_i=4m(b_i^{-1}-1)$
+in each metric and $m_B/m_A=5/(3\sqrt3)$. This makes $\Omega_c$
+and $\lambda_c$ equal, whereas $(TS)_B/(TS)_A=m_B/m_A\ne1$.
+One can also take all four charges nonzero. Replace each $b_i$ by
+$(1-\epsilon)b_i+3\epsilon/4$ in both examples. Their sums remain
+$3$, their sums of squares remain equal and their products remain
+distinct for small $\epsilon>0$. Setting
+$m_B/m_A=\sqrt{\prod_i b_{B,i}/\prod_i b_{A,i}}$ with the new
+entries again gives equal orbit data.
+\end{proof}
+
+Every member satisfies the analytic hypotheses. Indeed
+$y=m(1+\cosh\sigma)$, so $U=P/R^4$ has a uniform strip about the
+real axis free of further zeros and poles after narrowing it.
+Equation~\eqref{eq:qd} gives $V$, and $R\sim (m/2)e^\sigma$.
+The preceding monotonicity calculation supplies the one-barrier condition.
+The full classical actions distinguish these examples. Indeed,
+\eqref{fam:scale} gives
+$\lim_{E\downarrow0}(J_{0,B}-J_{0,A})=\log(m_A/m_B)\ne0$.
+Real analyticity on the common open energy interval then precludes
+equal action germs at the maximum. The example only establishes
+nonuniqueness for the two leading observables. At $m_A=1$ the first
+subleading correction already distinguishes the two metrics.
+For $j=0$ the two values of $e_2$ in
+Proposition~\ref{prop:series} are $-0.00064453125$ and approximately
+$-0.00067984289$. The stronger ambiguity through that correction in
+Theorem~\ref{thm:quartic} uses a different family of variations.
+
+\subsection{A scattering measurement of the static normalization}
+
+In four dimensions Theorem~\ref{thm:ratios} gives
+\[
+ \Gamma_\ell(\omega)\sim
+ \frac{4R_h^2 H_\ell^2}{[(2\ell+1)!!]^2}\,\omega^{2\ell+2}.
+\]
+In the family~\eqref{fam:stu}, insert \eqref{fam:dipole} to recover
+the leading low-energy four-charge absorption coefficient of
+Cveti{\v c} and Larsen \cite[Eqs.~(11) and (32)]{famLarsen}, whose
+horizon parameter $\Delta$ is $4m$ in our notation. The quadratic
+equation makes a single ratio sufficient here.
+
+Globlek's amplitude identity \cite[Supplement, Eq.~(S7)]{famGloblek}
+equates $\Gamma_\ell/(1-e^{-\omega/T})$ on the two flat partners.
+The threshold law gives two ways to extract the product,
+\begin{equation}\label{fam:absorption}
+ TS=\frac{\pi}{4G_N}\lim_{\omega\downarrow0}
+       \frac{\Gamma_0}{\omega(1-e^{-\omega/T})},\qquad
+ 2G_N TS=3\lim_{\omega\downarrow0}
+       \frac{1}{\omega}\sqrt{\frac{\Gamma_1}{\Gamma_0}} .
+\end{equation}
+The first uses a thermally weighted observable. The second uses
+unweighted probabilities and \eqref{fam:dipole}. Both formulas use
+scattering data. Given $TS$, one additional
+coefficient $\lim_{\omega\downarrow0}\pi\Gamma_0/\omega^2=4\pi R_h^2$
+separates $S$ and $T$.
+
+\subsection{A different event-horizon product in de Sitter space}
+
+Globlek's positive-$\Lambda$ correspondence
+\cite[Supplement, Sec.~S5]{famGloblek} compares waves between the
+event and cosmological horizons in a specified common time. For the
+scalar it requires the mass term $V_{\rm dil}/3$, where $V_{\rm dil}$
+is the dilaton potential, equal to $2\Lambda$ on RN. This changes
+both the wave equation and the outer boundary condition. The thermal
+denominator in the transmission identity now contains factors from
+both horizons.
+
+\begin{proposition}\label{fam:ds}
+Let $0<|Q|<M$ and $\Lambda>0$. Suppose the RN polynomial below has
+simple positive roots $r_i<r_e<r_c$. For the corresponding partner
+of \cite{famGloblek}, in the time used in the mode map, put
+$\rho_j=(\widetilde T_j\widetilde S_j)/(T_j S_j)$ for $j=e,c$,
+with positive temperatures. Then $0<\rho_c<\rho_e<1$.
+\end{proposition}
+\begin{proof}
+Write $h=2\Delta$, $q=4Q^2/h$. The two polynomials are
+\[
+ P(r)=r^2-2Mr+Q^2-\Lambda r^4/3,\qquad
+ \widetilde P(y)=y^2-hy-\Lambda y^3(y+q)/3 .
+\]
+At each simple horizon $4G_N T_jS_j=|P'(r_j)|$, and likewise for the
+partner. Set $d_i=-P'(r_i)$, $\beta=2\Lambda r_i^2/3$ and
+$w=1/(r-r_i)$. To verify the change of variables
+in \cite[Eq.~(S19)]{famGloblek}, set $t=h/y=\beta+d_i w$.
+Expansion at $r_i$ gives
+\[
+ w^4P(r_i+1/w)=-d_iw^3+(1-3\beta)w^2
+                         -\tfrac43\Lambda r_i w-\tfrac13\Lambda .
+\]
+On substituting $Q^2=2Mr_i-r_i^2+\Lambda r_i^4/3$ and
+$d_i=2M-2r_i+4\Lambda r_i^3/3$, the four coefficients match in
+\[
+ \frac{h^2\widetilde P(y)}{y^4}
+ =t^2(1-t)-\frac{\Lambda}{3}(h^2+4Q^2 t)
+ =d_i^2 w^4 P(r).
+\]
+Differentiation at $r_j$, using $\dd y/\dd r=d_i y^2w^2/h$, gives
+\[
+ \rho_j=\frac{h d_i}{[d_i+\beta(r_j-r_i)]^2}.
+\]
+Since $P(0)>0>P(M-\Delta)$, the first root lies below $M-\Delta$.
+Hence $d_i=2(M-r_i)+4\Lambda r_i^3/3>h$. The displayed ratio is
+strictly below one and decreases strictly with $r_j$.
+\end{proof}
+
+In particular, $(T_eS_e)/(T_cS_c)$ increases under the map, a
+statement invariant under independent constant rescalings of the two
+Killing times. The inequality concerns the geometry and does not
+require any assertion about exceptional frequencies of the transform.

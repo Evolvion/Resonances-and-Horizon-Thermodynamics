@@ -1,0 +1,48 @@
+<main id="main">
+<div class="read-tools">
+  <button type="button" id="contents" aria-controls="outline" aria-expanded="false">Contents</button>
+  <button type="button" id="search-open" aria-haspopup="dialog">Find a result <kbd>/</kbd></button>
+  <div id="trail">Abstract</div>
+  <button type="button" id="reader-size" aria-label="Change article text size">Aa</button>
+  <button type="button" id="info-toggle" aria-controls="inspector" aria-expanded="true">Notes <span id="note-count"></span></button>
+  <div class="track"><div id="progress"></div></div>
+</div>
+<div class="reading">
+  <nav aria-label="Article contents" id="outline">
+    <div class="minor">Contents</div>
+    @@TOC@@
+  </nav>
+  <article id="paper" data-pages="@@PAGES@@">
+    <h1>@@TITLE@@</h1>
+    <p class="author">Jan Vorel
+      <a href="mailto:@@EMAIL@@">@@EMAIL@@</a>
+      <time datetime="2027-01-01">1 January 2027</time>
+    </p>
+    @@CONTENT@@
+    <div class="back"><a href="#main">Return to top ↑</a><a href="index.html">Interactive guide →</a></div>
+  </article>
+  <aside id="inspector" aria-label="Reading notes">
+    <div class="note-top"><span class="minor">Reading notes</span><button type="button" id="close-info" aria-label="Close notes">×</button></div>
+    <h2 id="target-title">Abstract</h2>
+    <p id="target-note">Select an equation number or a result to see its role in the argument.</p>
+    <div id="target-links"><a id="target-page" href="@@PDF@@#page=1">PDF p. 1 ↗</a><a id="target-lab" href="index.html">Guide →</a><a id="target-lean" hidden href="lean.html">Lean →</a></div>
+    <div class="step-controls">
+      <button type="button" id="prev" aria-label="Previous result">←</button>
+      <button type="button" id="copy">Copy link</button>
+      <button type="button" id="next" aria-label="Next result">→</button>
+    </div>
+    <label class="minor" for="comment">Your note</label>
+    <textarea id="comment" rows="4" placeholder="Add a thought or question…"></textarea>
+    <div id="note-status" role="status">Saved only in this browser.</div>
+    <details id="notebook"><summary>Saved notes</summary><div id="note-list"></div></details>
+    <button id="export" type="button" disabled>Export notes as Markdown ↓</button>
+  </aside>
+</div>
+</main>
+<dialog id="finder" aria-labelledby="finder-title">
+  <div class="note-top"><h2 id="finder-title">Find a result</h2><button id="search-close" type="button" aria-label="Close search">×</button></div>
+  <label for="query">Search by title, subject or equation number</label>
+  <input id="query" type="search" autocomplete="off" placeholder="Try 75, horizon or Theorem 6" autofocus>
+  <div id="matches" aria-live="polite"></div>
+  <div id="hits"></div>
+</dialog>

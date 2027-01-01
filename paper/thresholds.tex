@@ -1,0 +1,182 @@
+\section{An independent measurement from low-frequency scattering}
+\label{sec:thresholds}
+
+There is a second experiment that gives the same static transfer
+coefficients. In this section $\Gamma_\ell(\omega)$ denotes the flux
+transmission probability for incidence from infinity at real $\omega>0$.
+An unsubscripted $\Gamma$ denotes Euler's gamma function. The monopole
+limit is the familiar absorption-area law
+\cite{famDGM,Higuchi,HNS}. We keep the higher partial waves because
+their ratios remove the horizon area from the measurement.
+
+\begin{theorem}[Threshold ratios]\label{thm:ratios}
+For the exteriors of Definition~\ref{def:class} one has, at each fixed
+$\ell$ with $L=L_\ell$,
+\begin{equation}\label{eq:threshold}
+ \Gamma_\ell(\omega)\sim
+ \frac{\pi\,2^{1-2L}}{\Gamma(L+1)^2}
+     R_h^n H_\ell^2\,\omega^{2L+1}\qquad(\omega\downarrow0).
+\end{equation}
+In particular unweighted transmission ratios alone determine
+$\mathcal B$ by the successive limits
+\begin{align}
+ H_\ell&=\frac{2^\ell\Gamma(L_\ell+1)}{\Gamma(\alpha+1)}
+             \lim_{\omega\downarrow0}\omega^{-\ell}
+                   \sqrt{\frac{\Gamma_\ell(\omega)}{\Gamma_0(\omega)}},
+                    \label{eq:thresholdH}\\
+ C_\infty&=\lim_{\ell\to\infty}H_\ell^{1/L_\ell},\qquad
+ \mathcal B=\lim_{\ell\to\infty}
+      \frac{2\pi L_\ell C_\infty^{2L_\ell}}{H_\ell^2} .
+                    \label{eq:thresholdB}
+\end{align}
+The limits in $\ell$ also hold along any sequence of degrees tending
+to infinity.
+\end{theorem}
+
+\begin{proof}
+Work in the tortoise coordinate and let
+$W_\ell=L^2\mathsf U+\mathsf W$. By the real-axis estimates in
+Lemma~\ref{lem:distort}, for some $\epsilon>0$ one has
+\[
+ W_\ell(z)=(L^2-1/4)z^{-2}+p(z),\qquad
+ p(z)=O(z^{-2-\epsilon})\quad(z\to+\infty).
+\]
+Indeed $\mathsf U=z^{-2}(1+O(z^{-\epsilon}))$ and
+$b=-1/2+O(z^{-\epsilon})$, $b'=O(z^{-\epsilon})$ in the notation of
+\eqref{eq:tortoise}. At the horizon the potential decays exponentially.
+
+Normalize solutions of $-Z_{zz}+W_\ell Z=\omega^2 Z$ by
+$f_\omega\sim R_h^{n/2} e^{-i\omega z}$ at the horizon and
+$g_\omega\sim e^{i\omega z}$ at infinity. With $B_{\rm in}$ the incoming
+coefficient of $f_\omega$ at infinity,
+\[
+ \operatorname{Wr}(f_\omega,g_\omega)=2i\omega B_{\rm in},
+ \qquad \Gamma_\ell=R_h^n/|B_{\rm in}|^2 .
+\]
+The left Volterra equation has a kernel bounded by $|z-s|$ on real
+frequencies, so the exponential tail gives $f_\omega\to R^{n/2}\Phi_\ell$
+locally in $C^1$.
+
+At the right end put $\mu=L-1/2\ge0$. For the centrifugal potential
+alone the outgoing solution is
+\[
+ g_\omega^*(z)=e^{i\pi(2L+1)/4}\sqrt{\pi\omega z/2}\,
+                         H_L^{(1)}(\omega z).
+\]
+By the Bessel asymptotics \cite[\S\S10.7, 10.17]{DLMF},
+$\omega^\mu g_\omega^*(z)\to c_L z^{-\mu}$, with
+$|c_L|=2^{L-1/2}\Gamma(L)/\sqrt{\pi}$.
+To include $p$, put $w(z)=z/(1+\omega z)$. For $s\ge z\ge1$
+the free Volterra kernel satisfies
+\[
+ |K_\omega(z,s)|\le C w(z)^{-\mu} w(s)^{\mu+1},\qquad
+ |\omega^\mu g_\omega^*(z)|\le C w(z)^{-\mu}.
+\]
+Indeed the kernel is the antisymmetric product of
+$\sqrt v J_L(v)$ and $\sqrt v Y_L(v)$ at $v=\omega z,\omega s$,
+times a constant divided by $\omega$. The two functions are bounded
+respectively by $C\min(v^{\mu+1},1)$ and $C\max(v^{-\mu},1)$.
+Here $Y_L(v)$ denotes the Bessel function of the second kind.
+
+After multiplication by $w(z)^\mu$, successive Volterra iterates
+for $\omega^\mu g_\omega$ are bounded by ordered integrals of
+$Cs|p(s)|$, an integrable majorant. Dominated convergence therefore
+gives $\omega^\mu g_\omega\to c_L g_0$ locally, with
+$g_0\sim z^{-\mu}$. The tail integral tends to zero, which fixes the
+normalization. The equation gives local convergence of derivatives,
+and the limiting kernel
+\[
+ (z^{-\mu}s^{\mu+1}-z^{\mu+1}s^{-\mu})/(2\mu+1)
+\]
+gives $g_0'=-\mu z^{-\mu-1}+o(z^{-\mu-1})$. Extend from $z\ge1$
+to any compact interval by ordinary initial-value dependence.
+
+At infinity $R^{n/2}\Phi_\ell\sim A_\ell z^{\mu+1}$ with the
+corresponding derivative asymptotic from Lemma~\ref{st:regular} and
+\eqref{eq:tortoise}. Hence
+$\operatorname{Wr}(R^{n/2}\Phi_\ell,g_0)=-2L A_\ell$.
+Taking absolute values yields
+$\omega^{\mu+1}|B_{\rm in}|\to L A_\ell|c_L|$ and proves
+\eqref{eq:threshold}. Division by the monopole term, with $H_0=1$,
+gives \eqref{eq:thresholdH}. Equations~\eqref{eq:H} and
+\eqref{st:Y} then give \eqref{eq:thresholdB}.
+\end{proof}
+
+This proof uses only real-axis estimates. It extends to smooth
+exteriors with the same horizon behavior and the real asymptotics
+\eqref{eq:tail} with the indicated first two derivatives of the
+relative remainder in $U$. No complex continuation or single maximum
+is required for this measurement. The order of limits matters. At each
+degree the threshold is taken first, and the large-degree limit acts on
+the resulting static coefficients. In particular no uniform low-energy
+approximation for growing $\ell$ is assumed.
+
+\subsection{Eliminating the length at two angular degrees}
+
+Using an approximate length in the power $C_\infty^{2L_\ell}$ can
+amplify small errors. The next formula eliminates the length before
+taking the large-degree limit. Only the threshold ratios in
+\eqref{eq:thresholdH} enter it.
+
+\begin{proposition}\label{prop:two}
+Let $h_\ell=H_\ell/\sqrt{2\pi L_\ell}$ and $\ell\ge1$. Then
+\begin{equation}\label{eq:pair-est}
+ \widehat{\mathcal B}_\ell=
+ \left(\frac{h_{2\ell}^{L_\ell}}{h_\ell^{L_{2\ell}}}\right)^{2/\ell},
+ \qquad
+ \log\frac{\widehat{\mathcal B}_\ell}{\mathcal B}=O(\ell^{-1}) .
+\end{equation}
+If both input $H$ values have absolute log errors bounded by $\varepsilon$,
+the induced absolute log error of the estimator is at most
+$(6+4\alpha/\ell)\varepsilon$. Under the analytic hypotheses of
+Definition~\ref{def:class} put $c_\ell=L_\ell^{-1}+L_{2\ell}^{-1}$.
+Then
+\begin{align}
+ \log(\widehat{\mathcal B}_\ell/\mathcal B)
+   &=K_1 c_\ell+O(\ell^{-3}),\label{eq:bias}\\
+ \log\widehat{\mathcal B}^{\,\mathrm{corr}}_\ell
+   &:=\frac{c_\ell\log\widehat{\mathcal B}_{2\ell}
+                -c_{2\ell}\log\widehat{\mathcal B}_\ell}
+               {c_\ell-c_{2\ell}}
+     =\log\mathcal B+O(\ell^{-3}).\label{eq:extrap}
+\end{align}
+The second estimate uses degrees $\ell,2\ell,4\ell$ in common units.
+\end{proposition}
+
+\begin{proof}
+Equation~\eqref{eq:H} gives
+$h_j=C_\infty^{L_j}/(\sqrt{\mathcal B}\,\mathcal D(L_j))$.
+The powers of $C_\infty$ cancel exactly. Thus
+\[
+ \log\frac{\widehat{\mathcal B}_\ell}{\mathcal B}
+  =\frac2\ell\left[L_{2\ell}\log\mathcal D(L_\ell)
+                    -L_\ell\log\mathcal D(L_{2\ell})\right].
+\]
+Lemma~\ref{st:regular} gives the claimed order. More explicitly, put
+$M=\|V+1/(4\sigma^2)\|_1\sup_{t>0}t I_0(t)K_0(t)$.
+The ordered integrals in that proof bound
+$|\mathcal D(L)-1|$ by $e^{M/L}-1$. Whenever the latter is at most
+$1/2$, one can bound $|\log\mathcal D(L)|$ by $2(e^{M/L}-1)$.
+The two log errors in the inputs have weights of absolute sum
+$2(L_{2\ell}+L_\ell)/\ell=6+4\alpha/\ell$.
+
+For the refinement use \eqref{st:square} and \eqref{st:trace},
+which give $\log\mathcal D(L)=K_1/(2L)+O(L^{-3})$.
+The resulting coefficient of $K_1$ is exactly $c_\ell$ because
+$L_{2\ell}-L_\ell=\ell$. In particular the leading bias is
+$3K_1/(2\ell)+O(\ell^{-2})$. Retaining $c_\ell$ also removes the
+second-order term. The weights in \eqref{eq:extrap} stay bounded
+since $c_{2\ell}/c_\ell\to 1/2$. This proves both estimates.
+\end{proof}
+
+This estimate concerns errors in the extracted threshold coefficients.
+It gives no bound for extracting very small transmission probabilities
+at finite frequency or for the analytic continuations of
+Theorem~\ref{thm:main}. One advantage of ratios is that any
+multiplicative correction common to all partial waves cancels exactly.
+In the conformal example of Appendix~\ref{app:flux} at $\omega=0.005$,
+the two individual probabilities differ from their leading formulas
+by about $3.3\%$, while the dipole transfer inferred from the ratio
+has relative error $0.021\%$. The dipole probability is then only
+$1.35\,10^{-9}$. This example gives no universal rate for the
+finite-frequency correction.

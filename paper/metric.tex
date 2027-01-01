@@ -1,0 +1,536 @@
+\section{When the data determine the entire exterior}\label{sec:metric}
+
+The horizon formulas require no reconstruction of either radial
+potential. With two fields one can go further. In this section,
+determination of the exterior means uniqueness of $a(\sigma),R(\sigma)$
+in the clock convention of \eqref{eq:geometry}. Proper distance then
+follows by integrating $\dd\tau=R\,\dd\sigma$ from zero.
+
+\begin{theorem}[Two-field determination of the metric]\label{thm:metric}
+Suppose two exteriors of Definition~\ref{def:class} have the same
+scalar expansions and the same transverse test Maxwell expansions in
+the sense of \eqref{eq:data}. Then they have the same exterior metric
+in each of the following cases.
+\begin{enumerate}
+\item $4\le D\le6$, with no additional condition.
+\item $D\ge7$, if $V_{\rm v}=O(e^{-(n-3)\sigma})$ at infinity
+on both exteriors. Alternatively, it suffices that
+$\mathcal D$ and $\mathcal D_{\rm v}$ have no common zero among
+\[
+  \lambda\in\{1/2,3/2,5/2,\ldots\},\qquad \lambda<(n-3)/2 .
+\]
+\end{enumerate}
+In particular the decay condition holds under the usual falloff
+\begin{equation}\label{eq:metric-falloff}
+ a-1,\quad R/(C_\infty e^\sigma)-1=O(e^{-(n-1)\sigma})
+\end{equation}
+with the same bounds on two $\sigma$ derivatives.
+The two sets of poles may be supplied separately without angular or
+overtone labels as in Proposition~\ref{prop:unmarked}. In $D=4$ even
+their union suffices, as shown in Proposition~\ref{prop:merged}.
+\end{theorem}
+
+The second criterion for $D\ge7$ can be checked directly from the
+exact data. Proposition~\ref{prop:probeMaster} supplies the two
+determinants, and the list has only finitely many entries. In $D=7,8$
+the only test is at $1/2$. Coincidence of zeros there leaves the
+slower-decay case undecided. The criterion makes no assertion about
+recognizing zeros from approximate values.
+
+In four dimensions the Maxwell field first fixes the optical profile.
+In higher dimensions a possible disagreement at the horizon forces a
+common static bound state. In both arguments the difficulty is that a
+half-line Jost function can leave bound-state norms undetermined.
+
+\subsection{The information in the second action}\label{sec:second}
+
+Let $z_\pm(u)$ denote the branches of $\mathsf U(z)=u$, ordered
+from left to right. For either probe define
+\[
+ d_\pm(u)=|\mathsf U_z(z_\pm(u))|,\qquad
+ D_0(u)=d_-^{-1}+d_+^{-1},\quad S_0(u)=d_-+d_+,\quad
+ T_*(u)=\sum_{\pm}\frac{\mathsf W_*(z_\pm(u))}{d_\pm(u)} .
+\]
+Use the upper Abel transform
+$\mathcal A[g](E)=\int_E^{U_c}g(u)(u-E)^{-1/2}\,\dd u$.
+It is injective by $\mathcal A^2[g](E)=\pi\int_E^{U_c}g(u)\,\dd u$.
+The actions satisfy
+\begin{equation}\label{eq:branch-actions}
+ J_0'=-\tfrac12\mathcal A[D_0],\qquad
+ J_{2,*}=\tfrac12\mathcal A[T_*]
+           +\tfrac1{24}\partial_E^2\mathcal A[S_0].
+\end{equation}
+Indeed, use the tortoise equation and put $q=\mathsf U-E$. The
+change of dependent variable contributes a logarithmic derivative
+at odd order only. Modulo a total derivative, the second Riccati
+coefficient is
+\[
+ \frac{\mathsf W_*}{2\sqrt q}
+   +\frac{\mathsf U_z^2}{32q^{5/2}}
+ =\frac{\mathsf W_*}{2\sqrt q}
+   +\frac1{24}\partial_E^2\frac{\mathsf U_z^2}{\sqrt q}.
+\]
+Differentiate on a fixed contour, deforming to the cut only for the
+integrable expressions \emph{before} differentiation. This proves
+\eqref{eq:branch-actions}. The use of two action coefficients to
+separate inverse branches follows the single-well strategy of
+Colin de Verdi\`ere \cite[Sec.~8.3]{CdV}.
+
+\begin{proposition}[The four-dimensional optical profile]\label{prop:optical}
+In $D=4$ the germs of $J_0$ and $J_{2,\rm v}$ alone determine
+$\mathsf U(z)$ with its maximum at zero. Thus they also determine
+$U(\sigma)$ and $\kappa_H$.
+\end{proposition}
+
+\begin{proof}
+Continue both germs along $0<E<U_c$. Now
+$T_{\rm v}=-uD_0/4$. The first identity of \eqref{eq:branch-actions}
+gives $D_0$, so the second gives the second derivative of
+$\mathcal A[S_0]$. Near the maximum
+\[
+ S_0(u)=4\beta\sqrt{U_c-u}+O((U_c-u)^{3/2}),\qquad
+ \mathcal A[S_0](E)=2\pi\beta(U_c-E)+O((U_c-E)^2).
+\]
+Indeed the two inverse branches are obtained from one analytic
+function of $\pm\sqrt{U_c-u}$. The even powers in the signed slope
+cancel upon taking the sum of absolute values. Since
+$\beta=-\pi/(2J_0'(U_c))$, both constants of integration are fixed.
+Abel inversion gives $S_0$. The two slopes are the roots of
+$p^2-S_0p+S_0/D_0=0$.
+
+At $u\downarrow0$ the two ends of the exterior distinguish the
+roots. Equations~\eqref{eq:left-sector} and \eqref{eq:right-sector}
+give $d_-\sim2\kappa_H u$ and $d_+\sim2u^{3/2}$. This fixes their
+assignment on an open interval and thereafter by real analyticity,
+including through crossings. Integrating $\dd z_\pm/\dd u=\mp1/d_\pm$
+with $z_\pm(U_c)=0$ yields the optical profile. Finally
+$\sigma(z)=\int_{-\infty}^z\sqrt{\mathsf U(v)}\,\dd v$ fixes the
+original coordinate and $\lim_{u\downarrow0}d_-/(2u)=\kappa_H$.
+\end{proof}
+
+\subsection{How to fix the bound-state normalizations}
+
+We use the following comparison for the critical half-line problem.
+It only requires the \emph{difference} of the potentials to have a
+specified decay rate.
+
+\begin{lemma}\label{lem:normings}
+Let $V_1,V_2$ have the pole, regularity and decay of
+Definition~\ref{def:class} and the same relative determinant.
+If $V_2-V_1=O(e^{-r\sigma})$ as $\sigma\to+\infty$, $r>0$,
+then the regular eigenfunctions at each eigenvalue $-\lambda^2$,
+$0<\lambda<r/2$, have the same squared norm under the normalization
+$Y_{i,\lambda}\sim\sqrt{\sigma}$ at zero. If this interval covers
+all negative eigenvalues in the parameter $\lambda$, then $V_1=V_2$.
+\end{lemma}
+
+\begin{proof}
+Use the Jost solutions and Wronskians of \eqref{eq:probeF}. The common
+function $F(L)$ determines the negative eigenvalues by its positive
+real zeros. For $k>0$ its boundary values at $\pm ik$ exist by the
+short-range Volterra equations. The real regular solutions at $L=ik$
+have the same incoming and outgoing amplitudes for both potentials,
+since $Y_{i,L}=Y_{i,-L}$ and
+$\operatorname{Wr}(f_{i,L},f_{i,-L})=2L$. In fact,
+\[
+ Y_{i,L}=\frac{F(L)f_{i,-L}-F(-L)f_{i,L}}{2L},\qquad L=ik .
+\]
+
+Consider the cross integral
+\[
+ P_{12}(L)=\int_0^\infty (V_2-V_1)Y_{1,L}Y_{2,L}\,\dd\sigma
+ =\lim_{x\to\infty}\operatorname{Wr}(Y_{1,L},Y_{2,L})(x).
+\]
+The lower boundary term vanishes by the Frobenius expansion.
+This integral is holomorphic on $|\operatorname{Re}L|<r/2$.
+Indeed, uniformly for $L$ on compact subsets, both $Y_{i,L}$ and
+their spatial derivatives are bounded on $\sigma\ge1$ by
+$C(1+\sigma)e^{|\operatorname{Re} L|\sigma}$. Use variation of
+constants from one, the bound
+$|\sinh(Lt)/L|\le t e^{|\operatorname{Re}L|t}$ and Gronwall's
+inequality with the integrable weight $(1+\sigma)|V_i|$.
+For $L=ik$ the matched amplitudes and their derivative asymptotics
+make the limiting Wronskian zero. Hence $P_{12}$ vanishes throughout
+the strip.
+
+For later use the growing coefficient can be read uniformly on
+each compact subset of $\operatorname{Re}L>0$. There the right Volterra
+equation gives $e^{L\sigma}f_{i,L}=1+O(e^{-\epsilon\sigma})$ with
+the corresponding differentiated estimate in $\sigma$. Hence, for
+a common sufficiently large $x_0$, the second solution
+\[
+ g_{i,L}(\sigma)=f_{i,L}(\sigma)
+       \int_{x_0}^\sigma f_{i,L}(t)^{-2}\,\dd t
+\]
+satisfies $\operatorname{Wr}(f_{i,L},g_{i,L})=1$ and
+$e^{-L\sigma}g_{i,L}\to1/(2L)$ uniformly. Indeed the error after
+rescaling the integral, apart from the lower endpoint term
+$O(e^{-2a(\sigma-x_0)})$, is bounded by a constant times
+$\int_{x_0}^\sigma e^{-2a(\sigma-t)}e^{-\epsilon t}\dd t$
+for $a=\min\operatorname{Re}L>0$. Writing
+$Y_{i,L}=a_i(L)f_{i,L}+F(L)g_{i,L}$ now gives
+\[
+ e^{-L\sigma}Y_{i,L}\longrightarrow F(L)/(2L),\qquad
+ e^{-L\sigma}Y_{i,L}'\longrightarrow F(L)/2 .
+\]
+
+At a zero $L=\lambda$ in the indicated interval write
+$Y_{i,\lambda}=A_i f_{i,\lambda}$. Differentiating the finite-endpoint
+Wronskian first and then passing to the locally uniform limit gives
+\[
+ 0=P_{12}'(\lambda)=(A_1-A_2)F'(\lambda),\qquad
+ 2\lambda\int_0^\infty Y_{i,\lambda}^2\,\dd\sigma=A_i F'(\lambda).
+\]
+For the first identity, on differentiating the decomposition of
+$Y_{i,L}$ at $\lambda$, only $F'(\lambda)g_{i,\lambda}$ grows.
+The term containing $\partial_Lg_{i,L}$ has zero multiplier and
+$\partial_L f_{i,L}|_\lambda$ decays by the Volterra estimate and
+Cauchy's formula. The two Wronskian terms thus give $-A_2F'(\lambda)$
+and $A_1F'(\lambda)$. The second identity is \eqref{eq:probeSlope}.
+It implies $F'(\lambda)\ne0$, so the norms agree.
+
+\emph{The critical Bessel index.}
+Suppose all negative eigenvalues are covered. In the notation of
+Kostenko and Teschl \cite[Theorem~5.1]{KT} take $l=-1/2$,
+$q_i=V_i+1/(4\sigma^2)$ and zero Coulomb coefficient. The boundedness
+of $q_i$ at zero implies
+$\sigma(1-\log\sigma)q_i\in L^1(0,1)$ as required in their (1.2).
+At infinity $q_i=1/(4\sigma^2)+O(e^{-\epsilon\sigma})$ belongs
+to $L^1(1,\infty)$, as required in their (5.1). The stronger moment
+condition (5.16) enters the subsequent phase-shift problem.
+
+For $k>0$ their regular and Jost solutions in (2.3) and (5.2)
+are $Y_{i,-ik}$ and $f_{i,-ik}$, normalized respectively against
+$\sqrt{\sigma}$ and $e^{ik\sigma}$. Their Wronskian in the order
+of (5.5) is $F(-ik)$. Consequently the positive spectral density
+and the mass at a negative eigenvalue in their (5.12)--(5.13) are
+\[
+ \frac{\dd\rho_i}{\dd x}(x)=
+      \frac{\sqrt{x}}{\pi |F(-i\sqrt{x})|^2}\quad(x>0),\qquad
+ \rho_i(\{-\lambda^2\})=
+   \left(\int_0^\infty Y_{i,\lambda}^2\,\dd\sigma\right)^{-1}.
+\]
+There is no atom at zero. The full potential $V_i$ decays
+exponentially, so the zero-energy Volterra solution tends to one
+and reduction of order gives a second solution asymptotic to
+$\sigma$. Neither a bounded threshold solution nor a growing one
+is square integrable there.
+
+To summarize the inputs in the resonance application,
+Theorem~\ref{st:uniqueness} gives the displaced transmission
+coefficient. Equation~\eqref{st:square} with the sign fixed by
+\eqref{st:Y} gives the determinant by analytic continuation.
+Thus \eqref{eq:probeF} supplies $|F(-ik)|$ by boundary values
+and the negative levels by the positive zeros of $F$. The cross
+integral above supplies equality of the norming constants only
+for $2\lambda<r$. When this covers all levels, Theorem~5.1
+of \cite{KT} gives equality of the potentials almost everywhere
+and hence by continuity.
+\end{proof}
+
+For the scalar potential all positive zeros satisfy $\lambda<\alpha$.
+Indeed the regular solution at $\alpha$ is a positive multiple of
+$\eta$. For $\lambda\ge\alpha$ its comparison with $Y_\lambda$ uses
+\[
+ \bigl(\eta^2(Y_\lambda/\eta)'\bigr)'
+       =(\lambda^2-\alpha^2)\eta^2(Y_\lambda/\eta).
+\]
+The ratio starts positive with zero weighted derivative. It stays
+positive and nondecreasing. As $\eta$ grows at infinity, this excludes
+a decaying solution. Exactly the same argument applies to
+$\eta_{\rm v}$ at $\nu\ge0$, bounded away from zero at infinity
+when $\nu=0$. Thus for $n\ge3$ any positive zero in the vector
+problem must satisfy $\lambda<\nu=(n-3)/2$.
+
+\subsection{The four-dimensional inverse argument}
+
+\begin{proof}[Proof of Theorem~\ref{thm:metric} in four dimensions]
+By Proposition~\ref{prop:optical} the two $\mathsf U$ and the two
+$U$ coincide. Write $\Delta$ for the second metric's value minus
+the first's. The scalar identity \eqref{eq:branch-actions} gives
+$\Delta T=0$. Since $\Delta\mathsf W=U\Delta V$, we have
+\[
+ \frac{\Delta V(\sigma_-(u))}{U'(\sigma_-(u))}
+ =\frac{\Delta V(\sigma_+(u))}{U'(\sigma_+(u))}.
+\]
+The inner difference is bounded by cancellation of the critical
+poles. At level $u=s^2$ the inner derivative is asymptotic to
+$2\kappa_H s$ and the outer derivative to $-2s^2$. Therefore
+$\Delta V(\sigma)=O(e^{-\sigma})$ at infinity, even when either
+potential decays more slowly. All positive scalar zeros are below
+$1/2$. Theorem~\ref{thm:main} and Lemma~\ref{lem:normings}, with
+$r=1$, give the same scalar potential. Now
+\[
+ \eta=\sqrt{\mathcal B}\,Y_{1/2},\qquad
+ R=\eta U^{-1/4},\qquad a=\eta U^{1/4}
+\]
+determine the metric. The assertion about the pole sets follows
+from Appendix~\ref{app:unmarked}.
+\end{proof}
+
+\subsection{A necessary obstruction in higher dimensions}
+
+For $n\ge3$ write $X=\log R$ and use a common index $p$ for the two
+fields, $p=n/2$ for the scalar and $p=(n-2)/2$ for the vector.
+Both are positive. Put $\mu_p=p-1/2$. Equations~\eqref{eq:potentials}
+and \eqref{eq:probeVector} amount to
+\begin{equation}\label{eq:metric-Vp}
+ \eta_p=U^{1/4}R^p,\qquad
+ D_p:=V_p-b'-b^2=p(X''+2bX')+p^2(X')^2-\mu_p^2 .
+\end{equation}
+Here $V_p=\eta_p''/\eta_p-\mu_p^2$, $b=U'/(4U)$ and primes
+denote $\sigma$ derivatives. In particular $D_p$ is regular at the
+horizon. At infinity $X=\sigma+\log C_\infty+O(e^{-\epsilon\sigma})$
+for some $\epsilon>0$, with the same bound on derivatives of the
+remainder. This follows from $R^n=\eta^2/\sqrt U$ and the strip
+estimates in Section~\ref{sec:probes}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:metric} for $n\ge3$]
+The two fields determine common $\kappa_H,R_h$ by
+Theorem~\ref{thm:probes}. At level $u=s^2$ let
+$l_i(s)=\sigma_{i,-}(s^2)$ and $r_i(s)=\sigma_{i,+}(s^2)$.
+By \eqref{eq:width}, $\Delta l=\Delta r$. At the inner end
+$l_i$ is odd analytic near zero, with linear term $cs$,
+$c=1/\kappa_H$. The functions $X_i$ are even analytic there by
+$R_i^n=\eta_i^2/\sqrt{U_i}$ and the Frobenius expansion. Near the
+outer end $r_i=-\log(C_\infty s)+O(s^\epsilon)$, with the same
+estimate on the remainder after any fixed number of $s\partial_s$
+derivatives by analytic inversion of \eqref{eq:tail}.
+
+Assume the metrics differ. If both inner germs agreed they would
+agree throughout by analyticity. There is therefore a first odd
+integer $m\ge3$ for which
+\begin{equation}\label{eq:first-disagreement}
+ \Delta l(s)=\Delta r(s)=d s^m+O(s^{m+2}),\qquad
+ H(\sigma):=\Delta X(\sigma)=g\sigma^{m-1}+O(\sigma^{m+1})
+\end{equation}
+at the respective origins, with $(d,g)\ne(0,0)$. Below set
+$\rho_*=m-2$.
+
+\emph{The induced difference at infinity.}
+In the next display dots mean $s$ derivatives. At level $s^2$,
+\begin{equation}\label{eq:STbranches}
+ S_0=2s^2(1/\dot l-1/\dot r),\qquad
+ 2T_p=\dot l\,D_p(l)-\dot r\,D_p(r).
+\end{equation}
+Since the top curvature agrees, $\Delta S_0=O((U_c-u)^{3/2})$
+with a convergent expansion in half powers there. Its first derivative
+vanishes at $U_c$ and the second is integrable. The two derivatives
+in \eqref{eq:branch-actions} thus commute with the Abel transform of
+this difference, as seen by writing $u=E+t$. Injectivity gives
+\begin{equation}\label{eq:abel-difference}
+ 12\Delta T_p+\partial_u^2\Delta S_0=0 .
+\end{equation}
+At $s\downarrow0$, substitution into \eqref{eq:STbranches} gives
+\[
+ \Delta S_0=-\frac{2md}{c^2}s^{m+1}+O(s^{m+3}),\qquad
+ \Delta(\dot l\,D_p(l))
+ =p(m-1)^2c^{m-2}g\,s^{m-3}+O(s^{m-1}) .
+\]
+The first expansion holds also after logarithmic differentiation,
+since $\dot r_i\sim-1/s$. For the second use
+$2b_i=1/\sigma+O(\sigma)$, $\Delta b=O(\sigma^{m-2})$ and
+$X_i'=O(\sigma)$. Then $H''+H'/\sigma$ supplies the displayed
+term. The change in $\dot l$ multiplies a bounded function.
+
+To compare at a fixed outer coordinate, put $y=\log s$ and
+$f_i(y)=r_i(e^y)$. Then $f_i'=-1+O(e^{\epsilon y})$ and
+$f_2-f_1=O(e^{my})$ with the same bounds on derivatives of the
+remainders. The mean value theorem gives
+$f_2^{-1}(\sigma)-f_1^{-1}(\sigma)=O(e^{-m\sigma})$.
+Implicit differentiation gives the same estimate through two
+derivatives, since $f_i'$ stays away from zero and the higher
+derivatives are bounded. As $\log U_i=2f_i^{-1}$ on this branch,
+$\Delta(b'+b^2)=O(e^{-m\sigma})$. Also
+$D_{p,2}(r_2)-D_{p,2}(r_1)=O(s^m)$ by boundedness of its derivative.
+
+The sign of the outer contribution matters. Since
+$\partial_u=(2s)^{-1}\partial_s$ and $\Delta\dot r=O(s^{m-1})$,
+\[
+ \begin{aligned}
+ 2\Delta T_p
+  &=-\tfrac16\partial_u^2\Delta S_0
+    =\frac{m(m^2-1)d}{12c^2}s^{m-3}+O(s^{m-1}),\\
+ \Delta(\dot r\,D_p(r))
+  &=\dot r_1\,\Delta V_p(r_1)+O(s^{m-1}).
+ \end{aligned}
+\]
+Substituting in \eqref{eq:STbranches} and using $-s\dot r_1\to1$
+therefore gives
+\begin{equation}\label{eq:tail-difference}
+ \begin{split}
+ \Delta V_p(\sigma)&=A_p t^{\rho_*}+o(t^{\rho_*}),\qquad
+                  t=C_\infty^{-1}e^{-\sigma},\\
+ A_p&=\frac{m(m^2-1)d}{12c^2}-(m-1)^2p\,c^{m-2}g .
+ \end{split}
+\end{equation}
+Here $s/t\to1$ on either outer branch. The two $A_p$ cannot both vanish
+because the two $p$ are distinct.
+
+\emph{The possible eigenvalue.}
+Write $\nu=(n-3)/2$. If $\rho_*/2\ge\nu$, all positive vector
+zeros are below $\rho_*/2$. Lemma~\ref{lem:normings} and
+\eqref{eq:tail-difference} then give common $V_{\rm v}$. The same
+conclusion holds if each $V_{\rm v}=O(e^{-2\nu\sigma})$ with
+$\nu>0$, using $r=2\nu$ in that lemma. Common $V_{\rm v}$ forces
+common $\eta_{\rm v}$ by the regular normalization and common
+$\mathcal B_{\rm v}$. Since $p_{\rm v}>0$, \eqref{eq:metric-Vp} now
+gives $H=-\Delta\log U/(4p_{\rm v})=O(t^m)$ with derivatives at
+infinity. This makes both $A_p$ zero, a contradiction.
+This proves the assertion under the decay hypothesis, implied by
+\eqref{eq:metric-falloff} on differentiating $\eta_{\rm v}$ twice.
+It also proves the result for $D=5,6$, since $\rho_*\ge1$.
+
+It remains to consider $\rho_*/2<\nu$. In this case \emph{both}
+$A_p$ must be nonzero. Indeed, subtract \eqref{eq:metric-Vp}
+between the two metrics and divide by $p$. At infinity
+\[
+ \frac{\Delta V_p}{p}=
+ H''+\bigl(2b_2+p(X_1'+X_2')\bigr)H'+O(t^m).
+\]
+The coefficient of $H'$ tends to $2\mu_p$.
+Subtracting the two field equations shows that
+$H'=B t^{\rho_*}+o(t^{\rho_*})$ for some constant $B$.
+Either equation now gives a limit of $H''/t^{\rho_*}$. Integrating
+from infinity shows this limit must be $-\rho_*B$.
+Hence $A_p=p(2\mu_p-\rho_*)B$. Neither multiplier vanishes and the
+two $A_p$ cannot both be zero.
+
+Finally apply the cross integral in Lemma~\ref{lem:normings} to each
+field. It vanishes for real $0<L<\rho_*/2$. As $L\uparrow\rho_*/2$,
+\begin{equation}\label{eq:tail-residue}
+ 0=\lim(\rho_*-2L)P_{12,p}(L)
+   =C_\infty^{-\rho_*} A_p
+       \left(\frac{F_p(\rho_*/2)}{\rho_*}\right)^2 .
+\end{equation}
+To justify the endpoint limit put $h=\rho_*-2L$ and
+$G_L=e^{\rho_*\sigma}\Delta V_p
+(e^{-L\sigma}Y_{1,L})(e^{-L\sigma}Y_{2,L})$.
+By \eqref{eq:tail-difference} and the uniform estimate in
+Lemma~\ref{lem:normings}, $G_L$ tends as $\sigma\to\infty$ to
+$g(L)=C_\infty^{-\rho_*}A_p(F_p(L)/(2L))^2$ uniformly for
+$\rho_*/4\le L\le\rho_*/2$. For any fixed $S>0$,
+\[
+ |hP_{12,p}(L)-g(L)|
+ \le h\int_0^S |G_L-g(L)|\,\dd\sigma+
+            \sup_{\sigma\ge S}|G_L-g(L)|.
+\]
+The first integral is uniformly bounded for fixed $S$ by regularity
+at the horizon. First let $h\downarrow0$, then $S\to\infty$.
+This proves \eqref{eq:tail-residue} without dividing by $F_p$.
+Both determinants therefore vanish at the same positive odd
+half-integer $\rho_*/2<\nu$. This proves the claimed sufficient
+condition. It does not assert existence of an ambiguous metric when
+the determinants have such a common zero.
+\end{proof}
+
+\subsection{Scalar data under a radial stress condition}
+
+\begin{proposition}[One field in the radial stress class]\label{prop:scalar-metric}
+In every dimension of Definition~\ref{def:class}, assume $\dot R=a$
+as in Theorem~\ref{thm:area}, with the dot again denoting a
+proper-distance derivative. Scalar data alone determine the entire
+exterior. More precisely, the two action germs $J_0,J_2$ and the
+number $\mathcal B$ suffice in this class.
+\end{proposition}
+
+\begin{proof}
+Theorem~\ref{thm:area} gives $R_h=1/I$, hence
+$\kappa_H=\mathcal B/R_h^n$. In the present class
+\begin{equation}\label{eq:radial-primitive}
+ (1/R)'=-\sqrt U,\qquad
+ 1/R(\sigma)=\int_\sigma^\infty\sqrt{U(v)}\,\dd v .
+\end{equation}
+It therefore suffices to determine $U$. If the inner inverse germs
+agree, analytic continuation does this immediately.
+
+Otherwise write $\Delta l=\Delta r=d s^m+O(s^{m+2})$ with $m\ge3$
+odd and $d\ne0$, as in \eqref{eq:first-disagreement}. Near the
+horizon $\Delta\sqrt U=O(\sigma^m)$ by inversion. Integrating from
+the common horizon radius in \eqref{eq:radial-primitive} gives
+$\Delta X=O(\sigma^{m+1})$, so $g=0$. The calculation from
+\eqref{eq:STbranches} through \eqref{eq:tail-difference} uses
+only the action of the indicated probe and the common surface
+gravity. It applies to the scalar at $p=n/2$ also when $n=2$.
+Thus $\Delta V$ must have a nonzero leading term at order
+$t^{m-2}$ with coefficient $m(m^2-1)d/(12c^2)$.
+
+But $\Delta\log U=O(t^m)$ at infinity with derivatives as before.
+Integrating from infinity in \eqref{eq:radial-primitive} gives
+$\Delta(1/R)=O(t^{m+1})$, so $\Delta X=O(t^m)$ with derivatives.
+Equation~\eqref{eq:metric-Vp} gives $\Delta V=O(t^m)$, a
+contradiction. Hence $U$ is unique and $a=R\sqrt U$ finishes the
+reconstruction.
+\end{proof}
+
+This class includes the magnetic metrics of \eqref{eq:nled}.
+Proposition~\ref{prop:odd-width} uses less data there, since the
+additional expansion at infinity makes $J_0$ alone sufficient.
+For the RN--KK examples below only the RN representative satisfies
+$\dot R=a$ when $Q\ne0$.
+
+\subsection{What the static determinant can miss}\label{sec:commutation}
+
+The decay threshold in Lemma~\ref{lem:normings} is strict. An
+explicit example also shows why the scalar second action enters
+the four-dimensional metric theorem.
+
+\begin{proposition}\label{prop:static-miss}
+In the four-dimensional class of Definition~\ref{def:class} there
+are distinct exteriors with the same optical profile $\mathsf U$,
+the same scalar determinant, all the same static transfers and the
+same horizon data, but different scalar $J_2$.
+\end{proposition}
+
+\begin{proof}
+Use the double commutation transformation
+\cite[Sec.~4, Eqs.~(4.4), (4.6)]{KST}. Fix $0<\lambda<1/2$,
+set $b_0=\lambda+1/2$, and put
+\[
+ V_0=-\frac1{4\sinh^2\sigma}
+       -\frac{b_0(b_0+1)}{\cosh^2\sigma},\qquad
+ y=\frac{\sqrt{\sinh\sigma}}{\cosh^{b_0}\sigma}.
+\]
+Direct differentiation gives $y''=(\lambda^2+V_0)y$.
+For $\gamma\ge0$ define
+\[
+ D_\gamma=1+\gamma\int_0^\sigma y(v)^2\,\dd v
+ =1+\frac{\gamma}{2\lambda}(1-\cosh^{-2\lambda}\sigma),\qquad
+ V_{\gamma}=V_0-2(\log D_\gamma)'' .
+\]
+For a regular solution $Y_L$ of the original equation the corresponding
+regular solution is
+\[
+ \widetilde Y_L=Y_L-\frac{\gamma y}{D_\gamma}\int_0^\sigma y(v)Y_L(v)\,\dd v .
+\]
+Indeed substitution uses $D_\gamma'=\gamma y^2$ and
+$\operatorname{Wr}(y,Y_L)=(L^2-\lambda^2)\int_0^\sigma y(v)Y_L(v)\,\dd v$.
+The correction is $o(e^{L\sigma})$ for each real $L>0$, since
+$y=O(e^{-\lambda\sigma})$ and $Y_L=O(e^{L\sigma})$ at infinity.
+Thus \eqref{st:Y} gives the same determinant. But the eigenfunction
+at $\lambda$ is now $y/D_\gamma$, with squared norm $1/(2\lambda+\gamma)$.
+For $\gamma>0$ the difference $V_{\gamma}-V_0$ has a nonzero leading term
+proportional to $e^{-2\lambda\sigma}$. This realizes the endpoint
+excluded from Lemma~\ref{lem:normings}.
+
+To realize these potentials geometrically, keep the Schwarzschild
+optical profile of mass one, so $C_\infty=1/2$. Let $A$ be the common
+growing coefficient of $\widetilde Y_{1/2}$. It is positive. The ratio
+$\widetilde Y_{1/2}/(y/D_\gamma)$ starts at one and increases by the
+weighted derivative argument following Lemma~\ref{lem:normings}.
+A purely decaying solution would make this ratio tend to zero.
+Now take
+\[
+ \eta=C_\infty^{1/2}\widetilde Y_{1/2}/A,\qquad
+ R=\eta U^{-1/4},\qquad a=\eta U^{1/4},\qquad \dd\tau=R\,\dd\sigma .
+\]
+This choice makes $a\to1$ and $R e^{-\sigma}\to C_\infty$.
+The regular Frobenius expansion gives a smooth horizon with common
+$\mathcal B=C_\infty/A^2$. The potential has the stated even
+meromorphic extension since $D_\gamma$ stays nonzero on a narrow strip
+by positivity and its limits at both ends. The transfers agree by
+\eqref{eq:H}. If $J_2$ also agreed, the four-dimensional argument
+above would give $\Delta V=O(e^{-\sigma})$, contrary to
+$2\lambda<1$. This example uses the slower falloff allowed in
+Definition~\ref{def:class}.
+\end{proof}

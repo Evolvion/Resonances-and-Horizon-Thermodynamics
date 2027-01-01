@@ -1,0 +1,411 @@
+\subsection{Sharpness of the three-candidate bound}\label{sec:triples}
+
+The multiplicity in Theorem~\ref{thm:quartic} can occur even for the
+full outgoing problem. Globlek gives the scalar transform and identifies
+the three static partners for four charges
+\cite[Supplement, Secs.~S2 and S4, Eqs.~(S14)--(S15)]{famGloblek}.
+We specify its continuation sector and extend the connection
+calculation to quartics without a real charge factorization.
+
+Fix $m>0$, $k_0>0$ and three positive lengths. Write them in some
+order as $(b,p,q)$ and put $v=x+m=mX$, $X=\cosh\sigma$. Define
+\begin{equation}\label{eq:flavors}
+ \frac1U=m^2X^2+2mbX+k_0+
+          \frac{(p+q)^2}{2(X-1)}-\frac{(p-q)^2}{2(X+1)},
+ \qquad H=R^4=P/U,\qquad P=v^2-m^2 .
+\end{equation}
+In terms of $x$ the metric is
+$-P R^{-2}\dd t^2+R^2 P^{-1}\dd x^2+R^2\dd\Omega_2^2$.
+The right side of \eqref{eq:flavors} is positive and strictly convex
+in $X>1$, diverging at both ends. Its second derivative is
+$2m^2+(p+q)^2/(X-1)^3-(p-q)^2/(X+1)^3>0$. This gives the single
+nondegenerate maximum of $U$. The rational functions of $\cosh\sigma$
+have the required strip after narrowing it, since the finite set of
+poles and zeros in the $X$ plane misses $[1,\infty)$ apart from the
+prescribed endpoint. At the two ends we find
+\begin{equation}\label{eq:flavor-ends}
+ M_{\rm ADM}=b/2,\qquad R_h^2=m(p+q),\qquad
+ \kappa_H=(p+q)^{-1},\qquad \mathcal B=m ,
+\end{equation}
+where the mass is in geometric units. Indeed $R=v+b/2+O(v^{-1})$
+and $P/R^2=1-b/v+O(v^{-2})$.
+
+\begin{proposition}[Sharp multiplicity]\label{prop:three}
+Permuting the three lengths in \eqref{eq:flavors} preserves all the
+scalar poles in the positive-frequency continuation sector of
+Lemma~\ref{lem:distort}, at each angular degree. It also preserves
+$\Gamma_\ell(\omega)/(1-e^{-\omega/T})$ for real $\omega>0$.
+There are three distinct admissible metrics for some choices of
+lengths, both within the positive four-charge family and among effective
+Einstein sources satisfying the dominant energy condition outside
+that family.
+\end{proposition}
+
+\begin{proof}
+It suffices to exchange $b$ and $q$, keeping $p$ fixed. Use the
+dimensionless radius $s=(X+1)/2$ and set $P_s=s(s-1)$ in this proof.
+Start with $\omega=i t_0$, $t_0>0$. For the two orders
+$(b_i,p,q_i)$ set
+\[
+ \begin{gathered}
+ K=2mt_0,\qquad N=pt_0,\qquad B_i=b_i t_0,\qquad
+ \Lambda=L^2-\tfrac14+t_0^2(m^2+k_0),\\
+ C_i=(p+q_i)t_0,\qquad D_i=(p-q_i)t_0 .
+ \end{gathered}
+\]
+Here $C_i=N+B_{3-i}$ and $D_i=N-B_{3-i}$.
+Equation~\eqref{eq:xwave} becomes $\mathcal L_i\phi=0$, with
+\[
+ \mathcal L_i=\partial_s P_s\partial_s-
+ \left(K^2P_s+2KB_i s+\Lambda-KB_i+
+               \frac{C_i^2}{4(s-1)}-\frac{D_i^2}{4s}\right).
+\]
+Normalize the left solution $\phi_i^0\sim(s-1)^{C_i/2}$ at one.
+Write $A_i$ for its growing coefficient against $e^{Ks}s^{B_i-1}$
+at infinity, with the decaying solution normalized to
+$e^{-Ks}s^{-1-B_i}$. These normalizations follow also by converting
+the two tortoise waves, using
+$z=2ms+b_i\log s+\mathrm{const}+o(1)$ at infinity.
+Here $A_i\ne0$ for $t_0>0$. Otherwise integration against the
+conjugate solution would give zero for the integral of
+$P_s|\phi'|^2+[\ell(\ell+1)+t_0^2/U]|\phi|^2$.
+
+Let $h_i(s)=Ks+(C_i/2)\log(s-1)+(D_i/2)\log s$ and
+$\mathcal L_i^\pm=e^{\mp h_i}\mathcal L_i e^{\pm h_i}$.
+Differentiation gives
+\[
+ \mathcal L_i^+
+ =P_s\partial_s^2+(P_s'+2KP_s+2Ns-D_i)\partial_s
+    +2K(1+N-B_i)s+N^2+N-\Lambda+K(B_i-D_i-1).
+\]
+Thus $\mathcal L_1^+(s)e^{-2Ksy}=\mathcal L_2^+(y)e^{-2Ksy}$.
+The formal transpose of $\mathcal L_2^+$ is $\mathcal L_2^-$.
+Two integrations by parts show that
+\[
+ u(s)=e^{h_1(s)}
+       \int_1^\infty e^{-2Ksy}e^{h_2(y)}\phi_2^0(y)\,\dd y
+\]
+solves the first equation. The boundary terms vanish by $C_2>0$ at
+one and $s>1$ at infinity. Near $y=1$ the last two factors have
+product asymptotic to $e^K(y-1)^{C_2}$. At large $y$ their growing
+term is $A_2 e^{2Ky}y^{C_1-1}$. Scaling the integral at each end
+gives respectively the coefficient of the decaying wave at infinity
+and that of $(s-1)^{-C_1/2}$ at one,
+\[
+ e^K\frac{\Gamma(1+C_2)}{(2K)^{1+C_2}},
+ \qquad e^K A_2\frac{\Gamma(C_1)}{(2K)^{C_1}} .
+\]
+The same scalings after differentiation under the integral give
+the corresponding derivative asymptotics. The two evaluations of $P_s\operatorname{Wr}(\phi_1^0,u)$ therefore give
+\begin{equation}\label{eq:swap}
+ A_1\Gamma(1+C_2)(2K)^{-C_2}
+    =A_2\Gamma(1+C_1)(2K)^{-C_1}.
+\end{equation}
+This is \cite[Supplement, Eq.~(S6)]{famGloblek} with
+$C_i=-2i\alpha_{+,i}$ and $K=-i\kappa$ in that paper's notation.
+
+To continue the identity, let $\phi_i^\infty$ denote the solution
+normalized by the decaying wave. At any fixed $s>1$,
+\[
+ A_i=-\frac{P_s}{2K}\operatorname{Wr}_s(\phi_i^0,\phi_i^\infty).
+\]
+For $\operatorname{Re}t_0>0$ the two solutions are holomorphic in
+$t_0$. At one the Frobenius recursion for the chosen exponent has
+divisors $j(j+C_i)$, $j\ge1$. At infinity the right Volterra
+construction in Lemma~\ref{lem:distort} applies on the real ray,
+since $\omega=it_0$ has positive imaginary part. Conversion from
+tortoise waves multiplies the normalized solutions by nonvanishing
+holomorphic factors from the constant terms in the two asymptotics
+of $z$. The identity theorem extends \eqref{eq:swap} from $t_0>0$
+through this half-plane, with $\log(2K)$ real on the positive ray.
+
+For $\operatorname{Re}\omega>0$ the tilted rays of
+Lemma~\ref{lem:distort} continue the Wronskians into the common
+sector through the overlap $\operatorname{Im}\omega>0$.
+There $\operatorname{Im}K<0$ and $\operatorname{Im}C_i<0$.
+The logarithm continues on this branch and the gamma factors are
+finite and nonzero. Thus \eqref{eq:swap} identifies the zero orders
+of the two Wronskians, hence the orders of the outgoing poles.
+This argument leaves the purely imaginary exceptional frequencies
+of \cite[Sec.~S2]{famGloblek} aside. The common pole sets determine
+the photon-sphere expansions by Proposition~\ref{prop:recognition}.
+
+At real frequency, conservation of $P_s$ times the radial flux yields
+$\Gamma_{\ell,i}=(p+q_i)/(4m|A_i|^2)$. In \eqref{eq:swap} use
+$|\Gamma(1-iy)|^2=\pi y/\sinh(\pi y)$ and
+$\arg(2K)=-\pi/2$. This gives the weighted equality, including its
+temperature normalization \cite[Eq.~(S7)]{famGloblek}.
+
+For an example in \eqref{fam:stu}, take $m=1$, $k_0=84$ and permute
+$(8,9,10)$. Each monic quartic $H(x)$ takes signs $+,-,+,-,+$
+at the five entries of its row,
+\[
+\begin{array}{c|rrrrr}
+ b &\multicolumn{5}{c}{x}\\ \hline
+ 8&-9&-7&-4&-3&-2\\
+ 9&-14&-6&-7/2&-5/2&-2\\
+10&-16&-5&-3&-5/2&-2
+\end{array}
+\]
+so the four charge offsets are positive and distinct. The three
+horizon areas are $4\pi$ times $19,18,17$.
+
+For the second example take $m=1$, $k_0=55$ and permute $(6,7,8)$.
+The metrics have the following parameters.
+\begin{center}
+\begin{tabular}{cclc}
+\hline
+$b$ & $M_{\rm ADM}$ & $H(x)$ & $R_h^2$\\ \hline
+6&3&$x^4+16x^3+96x^2+248x+225$&15\\
+7&$7/2$&$x^4+18x^3+102x^2+236x+196$&14\\
+8&4&$x^4+20x^3+108x^2+228x+169$&13\\ \hline
+\end{tabular}
+\end{center}
+Each quartic has discriminant $-110336$, so none has four real charge
+factors. For the effective stress tensor the quadratic $P$ implies
+$p_\perp=-p_r$ by \eqref{eq:stress}. With $x$ derivatives and
+$f=P/R^2$, the two remaining tests are
+\[
+ 8\pi G_N(\varrho+p_r)=-2 f R''/R,\qquad
+ 4\pi G_N R^2(\varrho-p_r)=1-(P R'/R)'.
+\]
+Their signs are controlled by
+$A=3(H')^2-4HH''$ and $B=4H^2-(PH')'H+P(H')^2$,
+respectively. The coefficients of $A$ in increasing order and
+the smallest coefficient of $B$ through degree six are
+\[
+\begin{array}{c|rrrrr|r}
+ b&A_0&A_1&A_2&A_3&A_4&\min_{0\le j\le6}B_j\\ \hline
+6&11712&8832&2256&192&0&32\\
+7&7152&11616&6720&1680&156&84\\
+8&9936&17376&11184&3168&336&144
+\end{array}
+\]
+All higher coefficients vanish. This proves the inequalities on the
+entire exterior. These effective sources need not have a common matter
+Lagrangian.
+\end{proof}
+
+Figure~\ref{fig:triple} shows the second triple. In this example
+the barrier height, the scalar pole locations and the static
+determinant all agree. Dividing by the unweighted flux of the
+$b=6$ metric eliminates the common frequency-dependent factor of
+\eqref{eq:swap} and exposes the three different horizon scales.
+\input{profiles}
+
+\subsection{Which metrics share the scalar data?}\label{sec:classify}
+
+We now allow every admissible real monic quartic of
+Section~\ref{sec:quartic}. The question is whether a second
+solution of the finite inverse problem must arise from a
+transformation of the entire radial equation. The sign of the
+horizon exponent matters in answering it.
+
+Write $H(v)=v^4+h_3v^3+h_2v^2+h_1v+h_0$. Polynomial division
+and the two residues give the representation \eqref{eq:flavors} with
+\begin{equation}\label{eq:embed-stu}
+ b=h_3/2,\quad k_0=h_2+m^2,\quad
+ p+q=\sqrt{H(m)}/m>0,\quad (p-q)^2=H(-m)/m^2 .
+\end{equation}
+Indeed $H=P(v^2+2bv+k_0)+2mpqv+m^2(p^2+q^2)$. The unordered
+pair $p,q$ is real if $H(-m)\ge0$ and complex conjugate otherwise.
+In the real case we allow signed parameters. Keep $m,k_0$ fixed
+and call a permutation \emph{allowed} if its last two entries
+have positive sum. All permutations are allowed for positive
+$b,p,q$. This includes every STU exterior, since there
+$H(m)>H(-m)\ge0$ and $h_3,h_2>0$.
+
+\begin{theorem}[Converse to flavor exchange]\label{thm:classify}
+For two admissible real monic quartics in common units the
+following assertions are equivalent.
+\begin{enumerate}
+\item The five scalar coefficients of Theorem~\ref{thm:quartic}
+agree at the same specified overtone labels.
+\item The barrier heights and the classical action germs $J_0$
+at those heights agree.
+\item The complete scalar expansions of \eqref{eq:data} agree.
+\item The scalar pole locations agree at each degree in the
+common positive-frequency sector.
+\end{enumerate}
+If $H(-m)<0$, each of these data sets determines the metric
+uniquely. Otherwise the metrics giving those data are exactly the
+allowed permutations of \eqref{eq:embed-stu}. Every such permutation
+is admissible. Hence the number of metrics in the real case is
+the number of distinct entries of $(b,p,q)$ strictly less than
+$b+p+q$. In each case the data determine the thermally weighted
+transmissions at every positive real frequency.
+\end{theorem}
+
+\begin{proof}
+\emph{Why the sign suffices.}
+Write the real triple as $(b_1,b_2,b_3)$. Let $G_i(v)$ be the
+right side of \eqref{eq:flavors} with first entry $b_i$ and
+$X=v/m$. Write $\{i,j,k\}=\{1,2,3\}$. At any stationary point
+$z_i>m$ of $G_i$ set
+\[
+ z_j+z_k=\frac{m(b_j+b_k)}{z_i-m},\qquad
+ z_j-z_k=-\frac{m(b_j-b_k)}{z_i+m}.
+\]
+The two definitions give $b_j=z_i z_k/m-z_j$ and
+$b_k=z_i z_j/m-z_k$. Differentiation gives
+\[
+ \tfrac12G_i'(z_i)=z_i+b_i-
+ \frac{m(b_j+b_k)^2}{4(z_i-m)^2}
+ +\frac{m(b_j-b_k)^2}{4(z_i+m)^2}
+ =z_i+b_i-z_jz_k/m .
+\]
+Thus the third identity has the same symmetric form.
+Suppose $b_j+b_k>0$ and $b_i+b_k>0$. Then $z_j+z_k>0$ and
+$(z_j-m)(z_i+z_k)=m(b_i+b_k)>0$. If $z_j\le m$, the first
+inequality gives $z_k>-m$ and the product cannot be positive.
+Hence $z_j>m$. Interchanging $i,j$ now gives a stationary point
+of $G_j$ and is inverse to the same construction starting there.
+This pairs \emph{all} exterior stationary points, with no prior
+assumption on the second quartic. Moreover, writing
+$S_2=\sum_a z_a^2$ and $C=z_1z_2z_3/m$, substitution gives
+\[
+ G_i(z_i)=k_0+4C-S_2,\qquad
+ \tfrac12(z_i^2-m^2)G_i''(z_i)=S_2+2C-m^2 .
+\]
+The common minimum is positive and nondegenerate if it is so for
+the original metric. Both profiles diverge to $+\infty$ at both
+ends and $H_j(m)=m^2(b_i+b_k)^2>0$. This proves admissibility.
+
+\emph{Allowed exchanges.}
+The proof of Proposition~\ref{prop:three} works for signed real
+parameters provided both exteriors are admissible and both horizon
+sums are positive. Indeed $p,q$ can be interchanged freely, so a
+change of the distinguished entry reduces to exchanging $b$ and
+$q$ at fixed $p$. For $t_0>0$ the two endpoint calculations need
+$K>0$ and $C_i>0$. The exponential at infinity dominates arbitrary
+real powers there, and the positivity integral uses $U>0$.
+There is no sign restriction on $B_i,D_i$ or $k_0$ in the kernel
+identity. The continued gamma factors in \eqref{eq:swap} are still
+regular and nonzero since $\operatorname{Im}C_i<0$ for
+$\operatorname{Re}\omega>0$. Thus an allowed exchange preserves
+the pole sets and the weighted transmissions. The pole sets give
+the expansions by Proposition~\ref{prop:recognition}. The expansions
+give both the five coefficients and the classical germ by
+Proposition~\ref{prop:actions}.
+
+\emph{A cubic for the squared peak coordinate.}
+The five coefficients give $\Omega,u,s,t,m$ by
+\eqref{q:invariants}--\eqref{q:one-damping}. Put
+\[
+ \rho^2=u/\Omega^2,\qquad
+ C=\rho^2(7s-5t)/8-m^2,\qquad z=v_c>m .
+\]
+In this calculation $z$ denotes the value of $v$ at the maximum.
+Equation~\eqref{q:st} gives $7s-5t=4ca-8d$ and
+$t-s=2d-a^2/2$. Since $d=P_c/\rho^2$, this yields
+\[
+ \frac{\rho^2 a}{2\sqrt{P_c}}=z+C/z,\qquad
+ P_c=z^2-m^2 .
+\]
+Squaring and using the second relation for $t-s$ shows that
+$Y=z^2$ is a root of the common cubic
+\begin{equation}\label{eq:peak-cubic}
+ \Pi(Y)=(Y-m^2)\big[(Y+C)^2-\rho^2Y\big]
+                  +\tfrac12\rho^4(t-s)Y .
+\end{equation}
+This is \eqref{q:cubic} in the affine coordinate
+$X=4(Y-m^2)/\rho^2-2(t-s)$. For a given $z$ the quartic is
+unique. In fact \eqref{q:normal} gives
+\begin{equation}\label{eq:peak-factor}
+ H(v)=P(v)/\Omega^2+(v-z)^2 Q_z(v),\qquad
+ Q_z(v)=v^2+2(C/z)v+\rho^2-z^2-2C .
+\end{equation}
+In particular $b=C/z-z$ and $k_0=\Omega^{-2}+\rho^2-6C+m^2$.
+Furthermore $Q_z$ is strictly positive on $[m,\infty)$.
+Away from $z$ this follows from $H(m)>0$ and the strict global
+maximum of $P/H$ at $z$. At the maximum $Q_z(z)=\rho^2>0$.
+
+\emph{Two different metrics force a real exchange.}
+Suppose two distinct quartics give the five coefficients. Their
+peak coordinates $z_1,z_2>m$ are distinct by \eqref{eq:peak-factor}.
+Put $z_3=mC/(z_1z_2)$, with its sign. The product and sum of the
+roots of \eqref{eq:peak-cubic} show that the remaining root is
+$z_3^2$ and
+\[
+ z_1^2+z_2^2+z_3^2=\rho^2-2C+m^2 .
+\]
+Hence for $i=1,2$ and $j=3-i$,
+\[
+ Q_{z_i}(v)=v^2+2(z_jz_3/m)v+z_j^2+z_3^2-m^2 .
+\]
+If $z_3\le-m$, the vertex $-z_jz_3/m$ is in the exterior and
+the value there is $-(z_j^2-m^2)(z_3^2-m^2)/m^2\le0$, a
+contradiction. Thus $z_3>-m$.
+
+Define $b_i=z_jz_k/m-z_i$ for $\{i,j,k\}=\{1,2,3\}$. For the
+first two metrics this is exactly $C/z_i-z_i$. Evaluation at the
+two roots of $P$ yields, for $i=1,2$ and $j=3-i$,
+\[
+ \begin{aligned}
+ H_i(m)&=(z_i-m)^2(z_j+z_3)^2=m^2(b_j+b_3)^2,\\
+ H_i(-m)&=(z_i+m)^2(z_j-z_3)^2=m^2(b_j-b_3)^2 .
+ \end{aligned}
+\]
+Crucially $b_j+b_3=(z_i-m)(z_j+z_3)/m>0$. By
+\eqref{eq:embed-stu} the two triples are $(b_1,b_2,b_3)$ and
+$(b_2,b_1,b_3)$ up to interchange of the last two entries.
+This proves the converse for the five coefficients, including the
+uniqueness claim when $H(-m)<0$. The argument allows a zero third
+root and repeated roots. Distinct choices of the first entry give
+distinct cubic coefficients $h_3$ of the quartic.
+
+\emph{The classical action alone.}
+The germ determines $\Omega$ and, by \eqref{q:J0}, $u$ and
+$r=\widehat r$, hence $s$. Continue $J_0$ to zero energy. Equations
+\eqref{act:classical} and \eqref{eq:quad} give $m=2C_\infty$.
+The width from \eqref{eq:width} supplies one more number. As
+$\zeta\downarrow0$,
+\begin{equation}\label{eq:width-two}
+ w(\zeta^2)=-\log(C_\infty\zeta)
+ -(b+\sqrt{H(m)}/m)\zeta
+ -\tfrac12(k_0+m^2/2)\zeta^2+O(\zeta^3).
+\end{equation}
+Indeed the inner branch is odd in $\zeta$, beginning with
+$\zeta/\kappa_H$. On the outer branch put $y=2e^{-\sigma}/m$.
+Then $v=1/y+m^2y/4$ and
+\[
+ y^2/U=1+2by+(k_0+m^2/2)y^2+O(y^3).
+\]
+Solving $\zeta=\sqrt U$ gives
+$\log(y/\zeta)=b\zeta+(k_0+m^2/2)\zeta^2/2+O(\zeta^3)$.
+This proves \eqref{eq:width-two} even for $H(-m)<0$.
+Thus $k_0$ is fixed. The formula for $k_0$ after
+\eqref{eq:peak-factor} gives $C$, and its definition gives $t$.
+We now have the same $\Omega,u,s,t,m$ as in the cubic argument.
+They fix the five coefficients by \eqref{q:invariants},
+\eqref{q:delta} and \eqref{q:B0}. This completes the equivalence.
+\end{proof}
+
+There is a simple way to select the metric. In a real orbit put
+$S_1=b+p+q$. For first entry $b_i$, \eqref{eq:flavor-ends}
+gives $2M_{\rm ADM}=b_i$, $R_h^2=m(S_1-b_i)$ and
+$\kappa_H^{-1}=S_1-b_i$. Thus any one independent measurement of
+mass, area or temperature resolves all the ambiguity in this family.
+
+Three examples illustrate the sign test. Set $m=1$. The quartic
+$H(v)=v(v+2)^3$ has $H(-1)=-1$. The critical point equation is
+$v^3-v^2-2v-1=0$, with one simple positive root above one by the
+sign change and Descartes' rule. Thus the scalar data determine this
+exterior uniquely.
+
+For $k_0=20$ the triple $(1,2,-1/2)$ has three distinct allowed
+first entries, with $R_h^2=3/2,1/2,3$ respectively. The original
+profile is positive and strictly convex, since the negative term
+and its second derivative have magnitudes at most $25/16$ and
+$25/32$. The theorem supplies both partners. The choice
+$b_i=-1/2$ has negative ADM mass. This signed example illustrates
+the geometric class without an energy condition.
+
+For an exchange with the wrong horizon sign keep $k_0=20$ and
+compare $(1,2,-3/2)$ and $(2,1,-3/2)$ in \eqref{eq:flavors}.
+Both reciprocal profiles are positive and strictly convex for $X>1$,
+since the negative term has magnitude at most $49/16$ and its
+second derivative has magnitude at most $49/32$. The second
+profile exceeds the first by $2X+3/(X+1)$, so even the barrier
+heights differ. The last two entries of the second triple have
+negative sum. Squaring the residues alone would lose this distinction.

@@ -1,0 +1,291 @@
+\section{Separating area and temperature with a second field}\label{sec:probes}
+
+The scalar proof has two parts. The pole data first give a determinant.
+A distinguished static solution then supplies its geometric interpretation.
+For a test Maxwell field the distinguished solution can grow, remain
+bounded, or decay at infinity. These three cases give different ways
+to read the same type of horizon coefficient.
+
+\subsection{Which radial equations give a determinant?}
+
+Keep $U$, $\sigma$, $z$ and the angular labeling of
+Definition~\ref{def:class} and \eqref{eq:wave}. Consider a separated
+equation
+\begin{equation}\label{eq:probeMaster}
+ \bigl[-\partial_z^2+L_\ell^2\mathsf U(z)+\mathsf W_*(z)\bigr] Z
+       =\omega^2 Z,\qquad
+ V_*=\frac{\mathsf W_*}{U}+b'+b^2,\qquad b=\frac{U'}{4U}.
+\end{equation}
+The quotient on the right is evaluated at $z=z(\sigma)$, and primes
+are $\sigma$ derivatives. We assume that the real function $\mathsf W_*$
+is independent of $\ell$ and $\omega$, and that $V_*$ satisfies the
+hypotheses on $V$ in Definition~\ref{def:class}, possibly on a narrower
+strip. In particular $V_*+1/(4\sigma^2)$ is even and holomorphic there
+and $V_*$ decays exponentially at the right end. Use the same ingoing
+and outgoing conditions as for \eqref{eq:tortoise}.
+
+\begin{proposition}[Determinant for a radial equation]\label{prop:probeMaster}
+For \eqref{eq:probeMaster}, the complete photon-sphere pole expansions
+of \eqref{eq:data} determine $J_0$, $C_\infty$ and the relative determinant
+$\mathcal D_*(L)$ of \eqref{st:det} with potential $V_*$ throughout
+$\operatorname{Re}L>0$. They also determine the integral
+\begin{equation}\label{eq:I}
+ I=\int_{\mathbb R}\mathsf U(z)\,\dd z
+   =\int_0^\infty\sqrt{U(\sigma)}\,\dd\sigma
+   =\frac2\pi\int_0^{U_c}\frac{J_0(E)}{\sqrt E}\,\dd E .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+With $Y=U^{1/4}Z$ the equation is \eqref{eq:wave} with $V_*$.
+The pole cancellation at zero and the tail estimates in
+Lemma~\ref{lem:distort} hold because
+$\mathsf W_*=U(V_*-b'-b^2)$. Propositions~\ref{prop:series},
+\ref{prop:actions} and~\ref{act:limits} give the action germs, the
+length and the static trace coefficients. The Volterra argument of
+Theorem~\ref{st:uniqueness} then gives the displaced inverse transmission
+$a_*(L)=\mathcal D_*(L)^2$. As in the proof of Theorem~\ref{thm:main},
+the normalization at large positive $L$ fixes the holomorphic square
+root, including across zeros. None of these steps uses the scalar
+monopole. For \eqref{eq:I} integrate the nonnegative cut integrand of
+$J_0$ in the opposite order. At fixed $\sigma$ the inner integral is
+\[
+ \int_0^{U(\sigma)}
+      \sqrt{1-E/U(\sigma)}\,\frac{\dd E}{\sqrt E}
+       =\frac{\pi}{2}\sqrt{U(\sigma)} .
+\]
+The two endpoint estimates on $U$ ensure finiteness.
+\end{proof}
+
+For later use denote the regular solution for this potential by $Y_L$,
+normalized by $Y_L/\sqrt{\sigma}\to1$ at the horizon. Let $f_L$ tend
+to $e^{-L\sigma}$ in the sense of ratio one at infinity, with the
+decaying solution chosen for $L>0$. Lemma~\ref{st:regular} gives
+\begin{equation}\label{eq:probeF}
+ F(L)=\operatorname{Wr}(f_L,Y_L)
+      =\sqrt{2L/\pi}\,\mathcal D_*(L).
+\end{equation}
+Suppose $Y_\lambda\sim A e^{-\lambda\sigma}$ for some $\lambda>0$.
+Then $Y_\lambda=A f_\lambda$ and
+\begin{equation}\label{eq:probeSlope}
+ \mathcal D_*(\lambda)=0,\qquad
+ \mathcal D_*'(\lambda)=
+     \frac{\sqrt{2\pi\lambda}}{A}
+       \int_0^\infty Y_\lambda^2\,\dd\sigma .
+\end{equation}
+Indeed, writing a dot for differentiation in $L$, one has
+$\operatorname{Wr}(Y_\lambda,\dot Y_\lambda)'=2\lambda Y_\lambda^2$.
+The Wronskian vanishes at zero by the fixed regular normalization.
+At infinity it tends to $A F'(\lambda)$ because $\dot f_\lambda$
+decays there, as follows by differentiating the right Volterra
+equation. This proves \eqref{eq:probeSlope} and simplicity of the zero.
+
+\subsection{The transverse Maxwell channel}
+
+Use an independent source-free Maxwell field, with no background value
+and no backreaction. Take the angular components of the gauge potential
+to be $e^{-i\omega t}\Phi\,\mathbb V_i$ with its other components zero,
+where $\mathbb V$ is a coexact one-form harmonic on $S^n$. Its Hodge
+eigenvalue is
+\[
+ \lambda_{\rm v}=(\ell+1)(\ell+n-2)=L_\ell^2-\nu^2,\qquad
+ \nu=\alpha-1=(n-3)/2,\qquad \ell\ge1.
+\]
+A gradient gauge transformation has zero projection onto this channel.
+The angular Maxwell equation, using the volume factor $aR^n$ and
+one inverse angular metric factor for the radial derivative, is
+\[
+ \partial_\tau(aR^{n-2}\partial_\tau\Phi)
+   +\left(\omega^2 R^{n-2}/a-\lambda_{\rm v} aR^{n-4}\right)\Phi=0 .
+\]
+The remaining equations hold by transversality. This is the test-field
+sector studied, for example, in \cite[Eq.~(9)]{probeLopez}. Excitations
+of the charged matter supporting a metric can couple to gravitational
+perturbations \cite{probeKI}. The independent field here avoids that
+coupling.
+
+In the $\sigma$ coordinate the derivative coefficient is
+$\eta_{\rm v}^2=aR^{n-3}$. Thus $Y=\eta_{\rm v}\Phi$ and
+$Z=R^{(n-2)/2}\Phi$ give \eqref{eq:probeMaster} with
+\begin{equation}\label{eq:probeVector}
+ V_{\rm v}=\eta_{\rm v}''/\eta_{\rm v}-\nu^2,\qquad
+ \eta_{\rm v}=\eta^{1-2/n}U^{1/(2n)},\qquad
+ \mathcal B_{\rm v}=\kappa_H R_h^{n-2}.
+\end{equation}
+For $n=2$ this reduces to $V_{\rm v}=b'+b^2-1/4$ and
+$\mathsf W_{\rm v}=-\mathsf U/4$.
+
+We verify that the vector potential inherits the strip hypotheses.
+Near zero the regular solution $\eta$ is $\sqrt{\mathcal B\sigma}$
+times a nonvanishing even holomorphic factor by the scalar Frobenius
+equation. Hence $\eta_{\rm v}'/\eta_{\rm v}=1/(2\sigma)+O(\sigma)$,
+with odd regular part. At infinity put $h=e^{-\alpha\sigma}\eta$.
+On the positive axis $h\to C_\infty^\alpha$ and
+$h''+2\alpha h'=Vh$. The integrating factor for $h'$ gives
+$h'=O(e^{-\epsilon\sigma})$ for any $0<\epsilon<\min(2\alpha,\rho)$.
+Integrating the same first-order system for $(h,h')$ on bounded
+vertical segments extends this estimate and
+$h=C_\infty^\alpha+O(e^{-\epsilon\operatorname{Re}\sigma})$ to a
+smaller strip. Positivity on the remaining compact real interval
+allows a further narrowing without zeros. The logarithmic derivative
+in \eqref{eq:probeVector} is therefore holomorphic away from zero,
+tends exponentially to $\nu$ on the right and extends by odd reflection.
+Its derivative and square give the required even $V_{\rm v}$ with
+critical pole and exponential decay.
+
+\begin{theorem}[Area and temperature from two probes]\label{thm:probes}
+In the class of Definition~\ref{def:class}, the complete photon-sphere
+pole expansions \eqref{eq:data} of the transverse test Maxwell field
+determine $\mathcal B_{\rm v}$. With the corresponding scalar data
+they determine the horizon area and Hawking temperature separately.
+Specifically, put $a_{\rm v}=\mathcal D_{\rm v}^2$ for the static
+determinant of \eqref{eq:probeVector}. Then
+\begin{equation}\label{eq:probeD}
+ \mathcal B_{\rm v}=
+ \begin{cases}
+  \displaystyle \frac{\pi C_\infty I^2}{\mathcal D_{\rm v}'(1/2)^2},
+       &D=4,\\[6pt]
+  \displaystyle \frac{\pi}{2}\lim_{L\downarrow0}\frac{L}{a_{\rm v}(L)},
+       &D=5,\\[6pt]
+  \displaystyle \frac{2\pi\nu C_\infty^{2\nu}}{a_{\rm v}(\nu)},
+       &D\ge6 .
+ \end{cases}
+\end{equation}
+In all dimensions $R_h^2=\mathcal B/\mathcal B_{\rm v}$ and
+$\kappa_H=\mathcal B/R_h^n$. Thus $T=\kappa_H/(2\pi)$ and
+$A_H=|\mathbb S^n|R_h^n$. Under the Einstein area law this also
+determines $S$ for known $G_D$.
+\end{theorem}
+
+\begin{proof}
+Analytically continue the static angular equation to $L=|\nu|$.
+The coefficient $\lambda_{\rm v}$ vanishes there, so the regular
+solution is
+\[
+  Y_{|\nu|}=\eta_{\rm v}/\sqrt{\mathcal B_{\rm v}},\qquad
+  Y_{|\nu|}\sim
+       C_\infty^\nu e^{\nu\sigma}/\sqrt{\mathcal B_{\rm v}}
+       \quad(\sigma\to\infty).
+\]
+The continuation is justified by Proposition~\ref{prop:probeMaster}
+and the ordinary differential equation. It requires no measured
+Maxwell mode of vanishing angular eigenvalue.
+
+For $\nu>0$, substitution into \eqref{st:Y} gives the last line of
+\eqref{eq:probeD}. For $\nu=0$, $Y_0$ is bounded with limit
+$A=\mathcal B_{\rm v}^{-1/2}$ and is proportional to the zero-energy
+Jost solution $f_0$, normalized to one at infinity. In fact $Y_0=A f_0$.
+Exponential decay of $V_{\rm v}$ gives holomorphic $f_L$ through
+$L=0$ at every interior point. To see this, write the Volterra integral
+for $e^{L\sigma}f_L$ from the right. Its kernel at distance $t\ge0$
+is $(1-e^{-2Lt})/(2L)$, bounded by $te^{2|L|t}$. This gives locally
+uniform convergence of the ordered integrals for $2|L|$ below the
+exponential decay rate. The identity
+$\operatorname{Wr}(f_L,f_{-L})=2L$ follows from the tail normalizations
+there. As $Y_L$ is even in $L$, \eqref{eq:probeF} gives
+\[
+ F(0)=0,\qquad F'(0)=A\operatorname{Wr}(\dot f_0,f_0)=A,\qquad
+ a_{\rm v}(L)=\frac{\pi L}{2\mathcal B_{\rm v}}+O(L^2).
+\]
+The factor $1/2$ here is a consequence of the bounded threshold
+solution.
+
+For $\nu=-1/2$ the constant tortoise solution gives
+$Y_{1/2}=U^{1/4}/\sqrt{\kappa_H}$, with decaying coefficient
+$A=(\kappa_H C_\infty)^{-1/2}$. Its squared norm is $I/\kappa_H$.
+Equation~\eqref{eq:probeSlope} now yields the first line of
+\eqref{eq:probeD}. In this case $a_{\rm v}$ has a double zero and
+$\mathcal D_{\rm v}'(1/2)^2=\lim_{L\to1/2}a_{\rm v}(L)/(L-1/2)^2$.
+The scalar conclusion follows from Theorem~\ref{thm:main}.
+\end{proof}
+
+In four dimensions the vector horizon coefficient is $\kappa_H$ itself.
+The radial Maxwell equation depends only on the optical profile
+$\mathsf U$. For instance, multiply the metric by $h(\sigma)^2$ with
+$h=1+\epsilon e^{-\sigma^2}$ and $\epsilon>0$. This multiplies $a,R$
+and $\dd\tau$ by $h$, preserving $U$, $\sigma$, $z$ and $\kappa_H$.
+The new scalar coefficient is $V+h''/h+2(h'/h)(\eta'/\eta)$, which
+remains admissible on a narrower strip by the estimates above. The
+area changes by a factor $(1+\epsilon)^2$ with the entire Maxwell
+equation fixed.
+
+\subsection{A finite-order distinction between the charged partners}
+
+For the Reissner--Nordstr\"om (RN) and Kaluza--Klein (KK) pair of
+\cite{famGloblek}, use the parameters $M,Q,\Delta$ and the variable
+$u$ of Section~\ref{fam:examples}. The two geometries have
+$C_\infty=\Delta/2$ and $I=1/(M+\Delta)$. Indeed in the coordinates
+of \eqref{fam:stu}, $\sqrt U\,\dd\sigma=\dd y/R^2$.
+In the KK case the integral is
+$2(\sqrt{1+q/(2\Delta)}-1)/q$ with $q=2Q^2/\Delta$, using its
+continuous limit at $q=0$. Hence
+\begin{equation}\label{eq:probeSlopePair}
+ \mathcal D_{\rm v,RN}'(1/2)^2=\frac{\pi}{2},\qquad
+ \mathcal D_{\rm v,KK}'(1/2)^2=\frac{2\pi M\Delta}{(M+\Delta)^2}.
+\end{equation}
+For $M=1$, $Q^2=3/4$ these are $\pi/2$ and $4\pi/9$, respectively.
+
+The distinction can also be detected at the first subleading real
+correction to the frequencies. For every fixed overtone the coefficients
+of $E=\omega^2/L_\ell^2$ in Proposition~\ref{prop:series} obey
+\begin{equation}\label{eq:probeSplit}
+ e_{2,\rm KK}^{\rm v}-e_{2,\rm RN}^{\rm v}
+       =U_c\,\frac{3(1-u)^2}{16(2-u)} .
+\end{equation}
+To verify this, observe that changing the lower-order potential in
+\eqref{eq:probeMaster} shifts $e_2$ by its change at $z=0$.
+This follows from the residue in \eqref{eq:transport} at $r=1$,
+where the two terms are $-\mathsf W_* u_0+e_2u_0$.
+Thus the scalar coefficient minus the vector coefficient on each
+geometry equals $(R_{zz}/R)_c$. The scalar coefficients agree by the
+mode correspondence of \cite[Supplement, Sec.~S2]{famGloblek}, whose
+purely imaginary exceptions do not affect these poles. On both metrics
+$U=\Delta^2\sinh^2\sigma/R^4$ and $U'(\sigma_c)=0$. Differentiating
+twice and using \eqref{fam:orbit} gives
+\[
+ \left.\frac{R_{zz}}{R}\right|_c
+ =U_c\left(\frac u2+\frac14-\frac{1}{4\sinh^2\sigma_c}\right).
+\]
+The orbit relations in Proposition~\ref{fam:pair} give
+$\sinh^{-2}\sigma_c=(2u-1)/3$ for RN and
+$(1+u)^2/[12(2-u)]$ for KK. Subtraction proves
+\eqref{eq:probeSplit}, strictly positive for $Q\ne0$.
+
+The distinction between fields matters here. For the coupled axial
+gravitational and electromagnetic perturbations of RN, the two
+decoupled equations involve the separation constants
+$3M\mp\sqrt{9M^2+4Q^2(\ell-1)(\ell+2)}$
+\cite[Supplement, Sec.~S3, Eq.~(S9)]{famGloblek}. At $Q\ne0$ they
+produce terms of order $L$ in the potentials, outside
+\eqref{eq:probeMaster}. Globlek relates those two channels to their
+KK partners. The splitting in \eqref{eq:probeSplit} concerns an
+independent Maxwell field propagating on each fixed geometry.
+
+\subsection{A conditional axial equation in four dimensions}
+
+The slope formula also applies to a decoupled axial equation when
+its potential is known. Assume $a^2=f(r)$, $R=r$,
+$\dd\tau=\dd r/\sqrt f$, and suppose the complete wave potential is
+\begin{equation}\label{eq:probeAxial}
+ \frac{f}{r^2}\left[\ell(\ell+1)-2+2f-r f_r\right],\qquad \ell\ge2 ,
+\end{equation}
+with the analyticity and decay conditions of \eqref{eq:probeMaster}.
+This includes the Schwarzschild Regge--Wheeler equation \cite{probeRW}.
+For general matter the axial equation can contain a source or other
+dynamical fields \cite[Eqs.~(38)--(39)]{probeKarlovini}. Our inference
+is conditional on \eqref{eq:probeAxial} without those couplings.
+
+At the continued value $L=3/2$, direct substitution with
+$\partial_z=f\partial_r$ gives the static solution $Z=1/r$.
+The regular normalization is
+$Y_{3/2}=R_hU^{1/4}/(r\sqrt{\kappa_H})$, with decaying coefficient
+$R_h/(\sqrt{\kappa_H} C_\infty^{3/2})$. Its squared norm is
+$(R_h^2/\kappa_H)\int_{R_h}^\infty r^{-4}\,\dd r=1/(3\kappa_H R_h)$.
+Equation~\eqref{eq:probeSlope} therefore gives
+\[
+ \kappa_H R_h^4=\frac{\pi C_\infty^3}
+                         {3\mathcal D_{\rm ax}'(3/2)^2}.
+\]
+This uses the analytic continuation of the radial equation to the
+dipole value, without assigning a radiative dipole to the gravitational
+field.

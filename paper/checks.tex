@@ -1,0 +1,477 @@
+\section{Independent checks of the reconstruction}\label{app:checks}
+
+The accompanying \texttt{checks.py} runs the tests in this appendix
+using the Python standard library. The exact calculations use integer
+or rational arithmetic. The numerical comparisons are diagnostics of the
+formulas and their normalizations. They cannot establish an all-orders
+statement or control analytic continuation from noisy derivatives.
+
+\subsection{From poles to the first four coefficients}
+
+We used two calculations with different inputs. The first takes
+contour derivatives of the Riccati coefficients at $U_c$ and solves
+\eqref{eq:BS} successively for $e_1,\ldots,e_4$. For example,
+\[
+ e_2(j)=-\frac{\tfrac12 J_0''(U_c)e_1(j)^2+J_2(U_c)}
+                     {J_0'(U_c)} .
+\]
+The second solves the continued fraction in
+\cite[Eqs.~(3), (5), (6)]{famGloblek}, starting from the leading
+orbit approximation. For RN at $M=1$, $Q^2=0,3/4$ and $j=0,1,2$ we
+computed 30 poles at $\ell=8,16,32,64,128$. For each consecutive
+triple of degrees we fit quadratics in $L^{-2}$ to
+$\operatorname{Im}(\omega^2)/L$ and
+$\operatorname{Re}(\omega^2)-U_c L^2$. The intercepts estimate
+$\operatorname{Im}e_1$ and $\operatorname{Re}e_2$, the slopes
+$\operatorname{Im}e_3$ and $\operatorname{Re}e_4$. The table gives
+the largest absolute differences from the contour predictions across
+the six cases.
+\begin{center}
+\small
+\begin{tabular}{crrrr}
+\hline
+Degrees & $\operatorname{Im}e_1$ & $\operatorname{Re}e_2$ &
+          $\operatorname{Im}e_3$ & $\operatorname{Re}e_4$\\
+\hline
+$8,16,32$   & $2.12\,10^{-9}$  & $6.58\,10^{-9}$  & $2.98\,10^{-6}$ & $9.23\,10^{-6}$\\
+$16,32,64$  & $3.91\,10^{-11}$ & $1.16\,10^{-10}$ & $2.15\,10^{-7}$ & $6.39\,10^{-7}$\\
+$32,64,128$ & $6.54\,10^{-13}$ & $1.93\,10^{-12}$ & $1.42\,10^{-8}$ & $4.19\,10^{-8}$\\
+\hline
+\end{tabular}
+\end{center}
+At $\ell=128$ the largest absolute real and imaginary remainders in
+$\omega^2$ through $e_4$ were $1.11\,10^{-10}$ and $3.40\,10^{-8}$.
+Changing the truncation depth from 240 to 480 and the decimal precision
+from 56 to 76 separately changed either frequency component by less
+than $6.1\,10^{-31}$. We varied the contour radius between $0.90$
+and $1.00$, the mesh between 256 and 512 nodes, and the origin of
+the 512-node grid by one sixteenth of a step. Each change moved
+the predicted coefficients by less than $6\,10^{-15}$ in our runs.
+These comparisons give no error bound on the infinite fraction.
+
+\emph{An exact check on cancellation.}
+The coefficient $[ (E-U_c)^2 ]J_2$ is particularly sensitive to
+roundoff on small circles. For Schwarzschild with $M=1$, use
+$x=r-3$ in the areal coordinate, $P=r(r-2)$, $H=r^4$ and
+$Q=(P-EH)/P^2$. The potential after removing the first derivative is
+$W=-1/(4P)-1/P^2$. At $E=1/27$,
+\[
+ P-H/27=-x^2 D,\quad D=1+4x/9+x^2/27,\quad
+ \sqrt Q=-ix\sqrt D/P.
+\]
+Modulo a total derivative, $p_2=W/(2\sqrt Q)+Q''/(48Q^{3/2})$,
+with primes in $x$. Expanding in $E-1/27$ first and then taking
+the residue gives
+\[
+ [(E-1/27)^2]J_2=-i\pi\operatorname{Res}_{x=0}
+      [(E-1/27)^2]p_2=-\frac{595\pi}{9216}.
+\]
+The script computes the rational multiplier using series through
+degree six. Across the four grids the contour result agreed with
+this value to within $3\,10^{-12}$ in absolute value. The comparison
+checks the real part independently of the vanishing imaginary part.
+
+For the charged pair at $Q^2=3/4$ separate contours around the two
+maxima give $U_c\simeq0.0515668461$. For $j=0,1$ their scalar
+coefficients through $e_4$ agree within $10^{-12}$. Replacing the
+single KK charge parameter $3$ by $2$ changes $U_c$ to $0.0654717049$.
+The same contour comparison within each triple of
+Proposition~\ref{prop:three} gives agreement through $e_4$ to
+$10^{-12}$. By contrast, the two metrics of
+Proposition~\ref{fam:failure} have $e_2(0)\simeq-0.0006445313$ and
+$-0.0006798429$. The quartic reconstruction was also tested directly
+on nine examples including $a=0$ and $a=-1/5$ in \eqref{q:normal}.
+For each example we took every pair of real corrections among
+$j=0,1,3$ and supplied just one of the three damping corrections
+to \eqref{q:one-damping}. All 81 inversions recovered $m$ within
+$3\,10^{-8}\max(1,m)$. For both triples and for
+$(b,p,q;k_0)=(2,2,3;10),(2,2,2;7)$ with $m=1$, we formed
+\eqref{q:cubic} from $X_{1/2},X_{3/2},Y_{1/2}$ and the leading
+spacings. We compared its coefficients with those of
+$4\prod_i(X-a_i^2)$, computing each $a_i$ from the cubic Taylor
+coefficient of the corresponding $H$ in \eqref{q:normal}.
+This checks the factorization also at repeated roots.
+
+Inverting both endpoint series in rational arithmetic verifies
+\eqref{eq:width-two} in 15 tests, including double and triple
+coincidences of the lengths. The root brackets and polynomial
+inequalities of Proposition~\ref{prop:three} were checked exactly.
+For 216 rational choices of local parameters we verified
+\eqref{eq:peak-factor} and the affine transformation between
+\eqref{q:cubic} and \eqref{eq:peak-cubic}. A further 162 tests
+checked both residues and the equality of $s,t,k_0$ under exchange,
+including repeated roots and $z_3=0$. We also evaluated the stationary
+value, derivative and scaled second derivative directly from the
+partial fractions for 8647 rational choices of stationary point
+and allowed order. These checks test the identities independently
+of global admissibility.
+
+\subsection{Continuing the actions to the two ends of the barrier}
+
+Take \eqref{eq:conf} with $v=g$. Here $U$ is independent of $\epsilon$,
+but the static potential and the horizon product vary. With
+$t=\tanh(\sigma/2)$ the potential becomes
+\[
+ V=(1-t^2)^2\left(-\frac1{16t^2}-\epsilon+\epsilon^2 t^2\right).
+\]
+The displaced path in $t$ runs from $-1$ to $1$ above zero. The
+integrals of $V$ and $V^2$ reduce to even Laurent monomials with
+$\dd\sigma=2\,\dd t/(1-t^2)$. The predictions of
+Proposition~\ref{act:limits} are therefore
+\begin{align*}
+ J_2(0^+)&=\frac5{24}-\frac{2\epsilon}3+\frac{2\epsilon^2}{15},\\
+ J_4(0^+)&=-\frac{23}{2880}+\frac{\epsilon}{10}-\frac{\epsilon^2}{10}
+        +\frac{8\epsilon^3}{315}-\frac{4\epsilon^4}{1155}.
+\end{align*}
+For positive $E$ the script integrates $p_2$ and $-p_2^2/(2p_0)$
+on the shifted line. The omitted term in $p_4$ is
+$-\tfrac12(p_3/p_0)'$, whose integral vanishes. We used heights
+$0.37$ and $0.55$. Independently, integration of the static wave
+from the right by fourth-order Runge--Kutta gives $a_s(1/2)$.
+The last column uses $\pi/(2a_s(1/2))$ and can be compared with the
+geometric answer $e^{2\epsilon}$.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\hline
+$\epsilon$ & $J_2(10^{-12})$ & $J_4(10^{-12})$ &
+$a_s(1/2)$ & recovered $\mathcal B$\\
+\hline
+$0$      & $0.20833333$ & $-0.00798611$ & $1.57079633$ & $1.00000000$\\
+$0.2$    & $0.08033333$ & $ 0.00821152$ & $1.05293627$ & $1.49182470$\\
+$-0.125$ & $0.29375000$ & $-0.02209906$ & $2.01694241$ & $0.77880078$\\
+\hline
+\end{tabular}
+\end{center}
+For the same three geometries the real cut integral gives the common
+length estimates $0.550322$, $0.500472$ and $0.500005$ at
+$E=10^{-4},10^{-8},10^{-12}$, tending to $C_\infty=1/2$.
+
+At $E=0.025,0.030$ and $\epsilon=0,0.2$ we compared with direct
+integration of the \emph{full} $p_2,p_4$ on closed circles of radii
+$0.90,1.00$ enclosing both turning points, with 512 and 1024 nodes.
+The largest discrepancy across both circles and the two shifted lines
+was below $1.33\,10^{-12}$.
+
+\subsection{The determinant and the first three trace terms}
+
+At $L=1/2,3/2,5/2,4,8,12,16$ we compared the displaced inverse
+transmission with the squared growing coefficient in \eqref{st:Y},
+including its factor $2\pi L$. For $L>1/2$ we set $\ell=L-1/2$
+and propagated $e^{-\ell\sigma}(\Phi,\Phi'/\ell)$ from the regular
+end to $\sigma=30$ to control growth. For $L=1/2$ the constant
+solution gives the coefficient directly. Across all 21 cases
+$|a_s(L)-\mathcal D(L)^2|$ was below $2\,10^{-11}$. At $\epsilon=0$
+the Legendre expression \eqref{eq:qd} provides a third check.
+
+Modulo total derivatives, the first three integrands for
+\eqref{st:trace} at zero energy are
+\[
+ V/2,\qquad -V^2/8,\qquad (2V^3+(V')^2)/32 .
+\]
+Integration by Laurent primitives at $\epsilon=0.2$ gives
+$K_1=-0.006$, $K_2\simeq0.02197860029$ and
+$K_3\simeq-0.01605971385$. The absolute remainder in $\log a_s(L)$
+after these terms at $L=4,8,16$ is respectively $1.23\,10^{-6}$,
+$1.05\,10^{-8}$ and $8.44\,10^{-11}$, consistent with $O(L^{-7})$.
+
+The independent vector calculation recovers $\kappa_H\simeq0.22222222$
+and $0.25000000$ on the same RN and KK examples at $M=1$, $Q^2=3/4$.
+The corresponding difference in vector $e_2$ is
+$0.00054748837$ at both $j=0$ and $j=3$. The five-dimensional
+Schwarzschild--Tangherlini metric with $R_h=1$ gives estimates
+$1.0013864$, $1.0001386$, $1.0000139$ of $\mathcal B_{\rm v}=1$
+as $L$ decreases through $10^{-3},10^{-4},10^{-5}$. In six
+dimensions, $R_h=1,5/2$ give $1.5000000,3.7500000$ by the
+positive-parameter evaluation.
+
+\subsection{The optical action and the norming threshold}
+
+We compared \eqref{eq:branch-actions} against a direct vector Riccati
+contour for Schwarzschild of mass one. At level $u$ the two physical
+roots of $u=y^2(1-2y)$, $y=1/R$, give $d_\pm=2u y|1-3y|$.
+For the Abel integrals we set $u=E+(U_c-E)\sin^2\theta$, used
+512 midpoints, and differentiated the second integral by a five-point
+formula with steps $4\,10^{-5}$ and $2\,10^{-5}$. At $E=0.025$,
+$0.030$, $0.034$ the values of $J_{2,\rm v}$ were $-0.826758$,
+$-0.830949$, $-0.834061$. Both step sizes agreed with the 1024-node
+contour to within $10^{-9}$.
+
+For Proposition~\ref{prop:static-miss} set $\lambda=1/4$. Direct
+integration of the two regular equations for $\gamma=0,1/2$ gives
+the same $F(L)$ within $10^{-9}$ at $L=1/4,1/2,3/2,4$,
+including the zero at $1/4$. The common slope is approximately
+$0.84089642$. Integrating the squared eigenfunctions instead gives
+$2$ and $1$ to within $2\,10^{-8}$. This is precisely where a
+strict inequality on the decay exponent is used.
+
+We also tested the local algebra of \eqref{eq:tail-difference} with
+exact rational series. At $u=s^2$ we prescribed $l_1,s\dot r_1,X_1$
+and added the shifts of \eqref{eq:first-disagreement}, including
+higher powers. We evaluated $S_0$ and $\dot l\,D_p(l)$ directly,
+using $2b(l)=1/(s\dot l)$, then solved \eqref{eq:abel-difference}
+for the outer difference. For $m=3,5,7,9,11$, $2p=1,\ldots,6$
+and three choices with $d=0$, $g=0$ or $dg\ne0$, all lower powers
+vanished and the coefficient of $s^{m-2}$ was $A_p$. These 90
+formal comparisons test the coefficient extraction. The uniform
+limit in \eqref{eq:tail-residue} requires the analytic argument of
+Section~\ref{sec:metric}.
+
+\subsection{Real-frequency transmission and the bias of the estimators}
+\label{app:flux}
+
+We solved the real-frequency equation for $Y$ on both sides of
+$\sigma=1$. In the examples below $m=1$. Write $c=\kappa_H^{-1}$,
+$t_0=-i\omega$, $r=e^\sigma/2$ and let $b$ be the coefficient
+in \eqref{eq:width-mass}. We normalized the two solutions to
+$\sigma^{1/2+ct_0}$ on the left and
+$r^{-1/2-bt_0} e^{-t_0 r}$ on the right. Their conserved absolute
+fluxes are $c\omega$ and $\omega$. Thus the Wronskian in $\sigma$
+gives
+\[
+ \Gamma_\ell=\frac{4c\omega^2}{|\operatorname{Wr}(Y_-,Y_+)|^2}.
+\]
+This avoids subtracting two almost equal fluxes. We integrated
+logarithmic derivatives and log amplitudes, starting at
+$\log\sigma=-22$ on the left and $\omega r=60$ on the right,
+with a twenty-term asymptotic initialization there. Halving the
+step from $0.001$, moving the outer endpoint to $\omega r=72$
+and retaining eighteen terms changed the probabilities below by
+less than $3\,10^{-11}$ in relative value.
+
+For the nonquadratic conformal example with $\epsilon=0.2$, let
+$G_\ell$ denote the right side of \eqref{eq:threshold} and
+$H_1(\omega)$ the finite-frequency expression in
+\eqref{eq:thresholdH}. The static solution gives $H_1=0.88815413$.
+\begin{center}
+\small
+\begin{tabular}{crrrr}
+\hline
+$\omega$ & $\Gamma_0/G_0$ & $\Gamma_1/G_1$ &
+ $\Gamma_2/G_2$ & $H_1(\omega)/H_1-1$\\
+\hline
+$0.040$ & $1.34807$ & $1.37869$ & $1.36622$ & $\phantom{-}0.011294$\\
+$0.020$ & $1.15488$ & $1.15560$ & $1.15229$ & $\phantom{-}0.000309$\\
+$0.010$ & $1.07118$ & $1.07030$ & $1.06937$ & $-0.000412$\\
+$0.005$ & $1.03377$ & $1.03333$ & $1.03306$ & $-0.000214$\\
+\hline
+\end{tabular}
+\end{center}
+At $\omega=0.005$ the dipole and quadrupole probabilities are
+$1.35\,10^{-9}$ and $5.64\,10^{-16}$. The near cancellation in
+the last column does not remove this difficulty.
+
+For the triple with $k_0=55$ at $(\ell,\omega)=(0,0.015)$ the raw
+probabilities in order of increasing $b$ are $0.02014682$,
+$0.01950683$, $0.01880358$. After division by $1-e^{-\omega/T}$
+all three give $0.02662239$. The largest relative spread was below
+$3\,10^{-11}$ over this test and $(1,0.070),(2,0.155),(2,0.213)$.
+
+At $\epsilon=0.2$ the two-degree estimator at degrees 256 and 512
+gives $1.49177$ against $\mathcal B=e^{0.4}\simeq1.49182$.
+A separate test uses the exact Schwarzschild coefficients
+$H_\ell=2^\ell/\binom{2\ell}{\ell}$. With $\ell=8,16,32$ the
+absolute log errors in \eqref{eq:pair-est} are $0.0445$, $0.0228$
+and $0.0116$. Equation~\eqref{eq:extrap} reduces these to
+$2.50\,10^{-5}$, $3.35\,10^{-6}$ and $4.33\,10^{-7}$, respectively.
+
+\subsection{The magnetic determinant and the energy inequalities}
+\label{app:mag-check}
+
+The magnetic example \eqref{eq:nled} tests the normalization of
+\eqref{eq:mainformula} when the static coefficient $P=r^2f$ is
+nonquadratic. Set $M=1$, $Q^2=3/4$ and $k=\gamma Q^4/10$, so
+$P=r^2-2r+Q^2-k/r^4$. We compared two evaluations,
+\[
+ \mathcal B_{\rm geom}=\tfrac12 P_r(r_h),\qquad
+ \mathcal B_{\rm wave}=\frac{\pi C_\infty}{a_s(1/2)} .
+\]
+For $C_\infty$ we integrated $\dd r/\sqrt P-\dd r/r$ from $r_h$
+to infinity using $r=r_h/(1-t^2)$. This gives
+$\log(r_h/C_\infty)$. We used Simpson quadrature with 2000 and 4000
+subintervals after rationalizing the integrand at $t=1$.
+
+The monopole has a closed form. A basis of static solutions in the
+Liouville variable is $\eta$ and $\eta\int\dd r/P$, with
+$\eta=P^{1/4}$. Since $P_r(r_h)=2\mathcal B$ and
+$r-r_h\sim\mathcal B\sigma^2/2$, a positive half-turn in $\sigma$
+adds $i\pi/\mathcal B$ to the integral. The regular solution is
+$Y_{1/2}=\eta/\sqrt{\mathcal B}$. Its growing coefficient is
+$\sqrt{C_\infty/\mathcal B}$, giving
+$a_s(1/2)=\pi C_\infty/\mathcal B$ by
+\eqref{st:Y} and \eqref{st:square}. The monopole therefore tests
+the normalization of the continuation.
+
+To compute $a_s$ independently, continue the radial coordinate
+from $r(0)=r_h$, $r'(0)=0$ using $r''=P_r/2$, with primes in
+$\sigma$. Since $\eta=P^{1/4}$, the static potential is
+\[
+ V=\frac{P_{rr}}4-\frac{P_r^2}{16P}-\frac14 .
+\]
+We first integrate to $i\delta$, then horizontally to $b+i\delta$.
+Reflection gives $V(-x+i\delta)=\overline{V(x+i\delta)}$.
+On this displaced line we integrate the right Jost solution from
+$b+i\delta$ to $-b+i\delta$ after removing its decaying exponential,
+\[
+ w=e^{L\sigma}f_+,\quad w''=2Lw'+Vw,\quad
+ (w,w')_{\rm right}=(1,0),\quad a_s(L)\simeq(w-w'/(2L))_{\rm left}.
+\]
+The last expression extracts the coefficient of $e^{-L\sigma}$
+at the left end. This calculation uses neither $C_\infty$ nor the
+geometric product as a wave normalization.
+
+Both integrations used fourth-order Runge--Kutta, with the geometry
+tabulated at the half steps of the wave grid. Starting from
+$(\delta,b,h)=(0.40,18,0.002)$, we varied one input at a time to
+$0.30$, $16$ and $0.001$, respectively. Here $h$ is the wave step.
+Since $I=1/r_h$, the last column follows from the horizon equation,
+\[
+ \Xi=\frac{2\mathcal B}{r_h}
+    =1-\frac{Q^2}{r_h^2}+\frac{5k}{r_h^6}.
+\]
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}crrrrrrr@{}}
+\toprule
+$\gamma$ & $r_h$ & $\gamma X_h$ & $2C_\infty$ & $a_s(1/2)$ &
+$\mathcal B_{\rm wave}$ & $\mathcal B_{\rm geom}$ & $\Xi$\\
+\midrule
+$0$   & $1.50000000$ & $0$        & $0.50000000$ & $1.57079633$ & $0.50000000$ & $0.50000000$ & $0.666667$\\
+$0.1$ & $1.50110661$ & $0.007386$ & $0.50195496$ & $1.56883454$ & $0.50258264$ & $0.50258264$ & $0.669616$\\
+$2$   & $1.52061633$ & $0.140276$ & $0.53624395$ & $1.53628246$ & $0.54829112$ & $0.54829112$ & $0.721143$\\
+$7$   & $1.56223262$ & $0.440703$ & $0.60842618$ & $1.47746094$ & $0.64686218$ & $0.64686218$ & $0.828125$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the Reissner--Nordstr\"om control $\gamma=0$ the exact value is
+$a_s(1/2)=\pi/2$. At $\gamma=7$ the geometric product exceeds
+$2C_\infty$ by $6.3173\%$. Including the determinant restores
+agreement. Over the sixteen runs, the largest absolute discrepancy
+between the two products was below $4\,10^{-14}$ and the largest
+spread of $a_s(1/2)$ at fixed $\gamma$ was below $7\,10^{-14}$.
+This tests the static identity on known metrics. The passage from
+resonances to that identity requires the all-orders argument.
+
+For $\ell=1,2$ compare the contour calculation with the real
+solution of $(P\Phi_r)_r=\ell(\ell+1)\Phi$ regular at $r_h$,
+normalized by $\Phi(r_h)=1$. Writing $y=e^{-\ell\sigma}\Phi$
+gives
+\[
+ y''+(2\ell+r''/r')y'=\ell(1-r''/r')y,\qquad
+ \mathcal D(L)^2=\frac{2\pi L C_\infty}{\mathcal B}
+       \left(\lim_{\sigma\to\infty}y(\sigma)\right)^2 .
+\]
+The last equality follows from \eqref{st:Y} with
+$Y_L=P^{1/4}\Phi/\sqrt{\mathcal B}$. We initialized $r,\Phi$
+by their even series through degree six at $\sigma=0.02$ and
+integrated to $34$. For the contour use $\delta=0.4$ and $b=18$.
+The entries give $a_s(L)$ at step $0.001$ and the absolute
+discrepancies from the real solution at two step sizes.
+\[
+ \begin{array}{ccccc}
+ \gamma& L & a_s(L) & h=0.002 & h=0.001\\ \hline
+ 2 & 3/2 & 1.164849465480 & 2.96\,10^{-11} & 1.85\,10^{-12}\\
+ 2 & 5/2 & 1.096367432922 & 1.45\,10^{-10} & 9.02\,10^{-12}\\
+ 7 & 3/2 & 1.141551387416 & 2.91\,10^{-11} & 1.87\,10^{-12}\\
+ 7 & 5/2 & 1.081956076027 & 1.43\,10^{-10} & 8.96\,10^{-12}
+ \end{array}
+\]
+These are numerical comparisons, with no rigorous error bounds.
+For $\gamma=2$ the magnetic characteristic factor is positive.
+For $\gamma=7$ it changes sign in the exterior. Only the neutral
+scalar equation is tested in that case.
+
+For the different seed in Proposition~\ref{prop:explicit-dec},
+the 200 rational intervals in \eqref{eq:dec-cert} give maximal
+ratios $0.3776038334$ and $0.9480126337$.
+As a separate diagnostic we evaluated the transformed
+Einstein tensor at 10001 equally spaced $w$ in $[0,1]$. In units
+$8\pi G_N=1$ the minima of $r^8$ times the margins
+$\widetilde\varrho+\widetilde p_r$,
+$\widetilde\varrho-\widetilde p_r$,
+$\widetilde\varrho+\widetilde p_\perp$,
+$\widetilde\varrho-\widetilde p_\perp$
+were $0,3.1050,2.9776,0.07019$. The rational inequalities establish
+the signs between sample points.
+
+\subsection{Independent checks in five dimensions}\label{app:cubic}
+
+We compute the forward data independently in tortoise distance.
+With $U_j=\partial_z^j\mathsf U(0)$, the barrier correction
+\cite{famIW} for \eqref{eq:tortoise} gives
+\[
+ e_2=\mathsf W(0)+\frac{U_4}{8U_2}\left(\frac14+N^2\right)
+       -\frac{U_3^2}{288U_2^2}(7+60N^2),\qquad
+ X_N=\frac12\left(\frac{e_2}{U_c}+uN^2\right).
+\]
+Here $\mathsf W=(H^{1/4})_{zz}/H^{1/4}-\mathsf U$ and
+$u=-U_2/(2U_c^2)$. With $G=P^2/H$, the identity
+$\partial_z^2=G\partial_v^2+\tfrac12G'\partial_v$ gives rational
+inputs $\Omega^2,u,X_N$ for rational coefficients and peak.
+
+In \eqref{cu:stu} set $y_c=1$. Take the twenty unordered triples
+$b_i=1/(1+q_i)$ with repetition from $\{7,8,9,10\}/10$ and set
+$2m=1-1/(\sum b_i-1)$ by stationarity. Also take $m=1$,
+$H/8=8(v^2-1)+v(v-3)^2$. This cubic is positive for $v\ge1$
+with only one real root since $H'>0$. On $v>1$, $(H/p)'$ has
+the sign of $(v-3)(v^3+3v^2-3v+3)$, giving a unique simple peak
+at $v_c=3$. For all 21 metrics and all three overtone pairs from
+$j=0,1,3$, \texttt{check\_cubic.py} recovered $m^2,v_c,H$ exactly.
+Zero offsets give $u=2$, $A_0=5/32$, $A_2=-3/8$.
+
+At $m=1/2$ and offsets $(0.3,1.7,4.2)$ we found
+\[
+ (\Omega,u,X_{1/2},X_{3/2})\simeq
+ (0.1749723261,1.2709134725,0.0457357062,-0.4133796278).
+\]
+Unrounded inputs gave relative errors below $10^{-10}$ in
+$m$, all offsets, $A_H$ and $T$.
+
+\subsection{Low angular degrees and sensitivity to noise}\label{app:small}
+
+For RN ($M=1$, $Q^2=3/4$) and one member of each triple of
+Proposition~\ref{prop:three}, the inputs $(m,k_0\,;\,b,p,q)$ in
+\eqref{eq:flavors} are $(1/2,25/4\,;\,2,2,5/2)$,
+$(1,84\,;\,8,9,10)$ and $(1,55\,;\,6,7,8)$. We seeded the
+continued fraction \cite[Eqs.~(5)--(6)]{famGloblek} at the orbit
+approximation, using $\kappa=2m\omega$,
+$(\mu_1,\mu_2,\mu_3)=\omega(p,q,b)$ and
+$c+\kappa\mu_3=(m^2+k_0)\omega^2-\ell(\ell+1)$.
+Across 48 roots the largest absolute component change was below
+$10^{-15}$ on doubling depth from 400 at 76 digits and below
+$10^{-45}$ on raising precision from 56 to 76 digits at depth 400.
+These differences measure numerical convergence only.
+
+For each grid $\mathcal L_1=(2,3,4,5)$ and
+$\mathcal L_2=(7,10,13,16)$ of degrees $\ell$,
+\texttt{check\_low\_degree.py} fits the twelve components $d_i$
+given by $\operatorname{Re}\omega$ for $j=0,1$ and
+$\operatorname{Im}\omega$ for $j=0$. Both spacings use the $j=0$
+intercepts. The largest linearized relative amplification is
+$\chi=\sum_i|(d_i/\widehat{\mathcal B})\partial_{d_i}\widehat{\mathcal B}|$.
+We used centered relative differences of $10^{-16}$ and $10^{-20}$
+at 70 digits. The last column gives the actual relative change
+under $d_i\mapsto(1\pm10^{-6})d_i$ with signs maximizing the linearized increase.
+\begin{center}
+\small
+\begin{tabular}{@{}lcrrrr@{}}
+\toprule
+Example & Degrees & $\widehat{\mathcal B}$ &
+ $|\widehat{\mathcal B}/\mathcal B-1|$ & $\chi$ & Change\\
+\midrule
+RN       & $\mathcal L_1$ & $0.500033840$ & $6.77\,10^{-5}$ & $34\,047$  & $3.17\%$\\
+Four charges & $\mathcal L_1$ & $1.000052752$ & $5.28\,10^{-5}$ & $60\,080$  & $5.44\%$\\
+$k_0=55$ & $\mathcal L_1$ & $1.000052551$ & $5.26\,10^{-5}$ & $47\,827$  & $4.37\%$\\
+\addlinespace[2pt]
+RN       & $\mathcal L_2$ & $0.500000061$ & $1.21\,10^{-7}$ & $305\,266$ & $14.10\%$\\
+Four charges & $\mathcal L_2$ & $1.000000096$ & $9.58\,10^{-8}$ & $539\,437$ & $18.19\%$\\
+$k_0=55$ & $\mathcal L_2$ & $1.000000097$ & $9.67\,10^{-8}$ & $429\,178$ & $15.92\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Tripling $L$ reduces the noiseless bias in each example and
+increases $\chi$ almost ninefold.
+Even on $\mathcal L_1$ the biases are below $0.007\%$ and the
+shifts exceed $3\%$. These perturbations test one direction in data
+space. They need not arise from any metric or noise model.

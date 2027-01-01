@@ -1,0 +1,239 @@
+\section{Five-dimensional cubics and finite angular data}\label{sec:cubic}
+
+There is a second dimension in which the same calculation closes
+on a polynomial. By \eqref{eq:x}, $R^{2n}\sim((n-1)x)^{2n/(n-1)}$.
+The exponent $2+2/(n-1)$ is integral only for $D=4,5$. This
+restriction concerns polynomial dependence on the specific coordinate
+$x$. It says nothing about polynomials in a different radial variable.
+
+\subsection{The cubic inverse and the number of overtones}
+
+In $D=5$ let $v=x+m$, $m>0$, and put
+\begin{equation}\label{cu:class}
+ P=4p,\qquad p=v^2-m^2,\qquad H=R^6=8(v^3+c_2v^2+c_1v+c_0),
+ \qquad U=4p/H .
+\end{equation}
+Assume $H>0$ on $[m,\infty)$ and a single nondegenerate maximum
+of $U$ with no other exterior critical point. The lapse is
+$\sqrt P/R^2$ and $\dd\tau=R\,\dd v/\sqrt P$. Since
+$v=m\cosh(2\sigma)$ and $\eta=P^{1/4}$, we have
+$V=-1/\sinh^2(2\sigma)$. The roots of $H$ miss the exterior
+interval, so these formulas give Definition~\ref{def:class} on a
+sufficiently narrow strip. In particular $C_\infty=\sqrt m$ and
+$\mathcal B=P'(m)/2=4m$.
+
+The static three-charge family has
+\begin{equation}\label{cu:stu}
+ H=8\prod_{i=1}^3(v+m+q_i),\qquad q_i\ge0 .
+\end{equation}
+Indeed, in \cite[Eqs.~(2.7)--(2.8)]{famHMS} put $r_0^2=4m$,
+$r^2=2(v+m)$ and $r_0^2\sinh^2\delta_i=2q_i$. Equal offsets give
+Reissner--Nordstr\"om, and zero offsets give Schwarzschild--Tangherlini.
+For $y=v+m$, $yU_y/U=1+y/(y-2m)-\sum_i y/(y+q_i)$ decreases
+strictly from $+\infty$ to $-1$. Thus every such triple is admissible.
+
+\begin{theorem}[Four scalar coefficients in five dimensions]\label{thm:cubic}
+Use \eqref{q:spec} with the physical $L=\ell+1$, $N=j+1/2$ and
+$u=(\lambda_c/\Omega)^2$. In \eqref{cu:class} the two spacings
+$\Omega,\lambda_c$ and the real corrections $X_N=A_0+A_2N^2$
+at two distinct specified overtones determine the entire exterior.
+In \eqref{cu:stu} they determine the unordered offsets, including
+multiplicities. Near every triple of distinct positive offsets,
+retaining just one of these real corrections allows a continuous
+family with varying $\mathcal B$.
+\end{theorem}
+
+Interpolate the two corrections in $N^2$. Define
+\begin{equation}\label{cu:data}
+ \bar s=\frac{4+2A_2+u}{6},\qquad \bar t=4A_0,\qquad
+ Z=7\bar s-5\bar t,\qquad D_5=Z^2-32(\bar s-\bar t).
+\end{equation}
+Then the maximum $v_c$, the horizon product and the cubic are
+\begin{align}
+ v_c&=\frac{uZ}{32\Omega^2},\qquad
+ \boxed{\displaystyle \mathcal B=4m=\frac{u\sqrt{D_5}}{8\Omega^2}},\label{cu:inverse}\\
+ H(v)&=\frac{4(v^2-m^2)+u(v-v_c)^2}{\Omega^2}
+                      +8(v-v_c)^3 .\label{cu:restore}
+\end{align}
+In particular $A_H=2\pi^2\sqrt{H(m)}$ and
+$\kappa_H=4m/\sqrt{H(m)}$. With the area law, $TS=\pi m/G_5$.
+
+\begin{proof}
+Divide \eqref{eq:xwave} by four. With $\bar L=L/2$,
+$\bar\omega=\omega/2$ and $\bar H=H/4$ this gives
+\[
+ (p\Phi_v)_v+\left(\frac{\bar\omega^2\bar H}{p}
+                         -\bar L^2+\frac14\right)\Phi=0 .
+\]
+Thus $p/\bar H=U$ and $\bar\omega/\bar L=\omega/L$.
+In the local calculation of Section~\ref{sec:quartic} the damping
+ratio becomes $\bar u=u/4$ and the two real coefficients become
+$\bar A_i=A_i/4$. The calculation uses a continuous large parameter,
+so the spacing of the $\bar L$ lattice is immaterial.
+
+Write $p_c=p(v_c)$, $w=(v-v_c)/\sqrt{p_c}$ and $c=v_c/\sqrt{p_c}$.
+Stationarity and $u=-4p_c U_{vv}(v_c)/(2U_c)$ give
+\[
+ \frac{\Omega^2\bar H}{p_c}=1+2cw+w^2+\bar u w^2(1+aw),
+ \qquad \bar u a=2\Omega^2\sqrt{p_c}.
+\]
+The leading coefficient of $\bar H$ fixes the local coefficient
+$a>0$ in \eqref{q:normal}. The residue calculation through \eqref{q:st}
+does not use quartic monicity. With $d=0$ it gives precisely
+\[
+ \bar s=2ca-\tfrac54a^2,\qquad \bar t=2ca-\tfrac74a^2 .
+\]
+Hence $a^2=2(\bar s-\bar t)$, $Z=4ca$ and $D_5=16a^2(c^2-1)>0$.
+Using $\sqrt{p_c}=ua/(8\Omega^2)$ and $m^2=v_c^2-p_c$ gives
+\eqref{cu:inverse}. Expanding the normalized cubic gives
+\eqref{cu:restore}. Its roots in the three-charge family are
+$-m-q_i$. The signs of the underlying physical charges are invisible
+to a neutral scalar.
+
+Finally fix $\Omega,u$ and one $X_N$. In \eqref{cu:data} vary $\bar s$
+along the line $\bar t=4X_N-12N^2\bar s+2N^2(4+u)$.
+The quadratic $D_5$ on this line has leading coefficient
+$(7+60N^2)^2>0$. For small changes, $v_c>m>0$ persists and the
+three simple roots in \eqref{cu:restore} remain real and below $-m$.
+These are admissible exteriors by the logarithmic derivative test.
+Reversing the calculation gives the specified data throughout the
+interval, while $m$ varies.
+\end{proof}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Beyond the leading spacings & Four-dimensional quartic & Five-dimensional cubic\\
+\midrule
+One real correction $X_N$ & Continuous ambiguity possible & Continuous ambiguity possible\\
+Two values of $X_N$ & Continuous ambiguity possible & Unique metric\\
+Also one damping term $Y_N$ & Unique $\mathcal B$, up to three metrics & Consistency check\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both columns assume a known dimension and common physical units.
+Globlek's relation between a five-dimensional hole and a
+four-dimensional extremal partner changes dimension and replaces
+$\ell$ by $2\ell$ \cite[Supplement, Eq.~(S30)]{famGloblek}. It
+does not give a second cubic in Theorem~\ref{thm:cubic}.
+Appendix~\ref{app:cubic} checks the inverse in tortoise coordinates.
+
+\subsection{Conditioning of the two polynomial inversions}\label{sec:conditioning}
+
+Two sources of error enter a finite calculation. The map from
+expansion coefficients to geometry can be ill-conditioned, and
+estimating the coefficients requires extrapolation. We treat them
+separately. Fix all overtone labels and use physical units throughout.
+
+For the first step, write $D_4=\delta$ from \eqref{q:one-damping}.
+The two products have logarithmic differentials
+\begin{equation}\label{cu:condition}
+ \dd\log\mathcal B_4=\tfrac12\dd\log u+\tfrac12\dd\log D_4-\dd\log\Omega,
+ \qquad
+ \dd\log\mathcal B_5=\dd\log u+\tfrac12\dd\log D_5-2\dd\log\Omega .
+\end{equation}
+They are locally Lipschitz at every admissible datum, including
+coincidences of the quartic candidates. In five dimensions this also
+holds for the coefficients of $H$ and for the area and temperature,
+by \eqref{cu:restore} and $H(m)>0$. For a particular four-dimensional
+candidate it holds locally at a simple admissible root of
+\eqref{q:cubic}, by the implicit function theorem and
+\eqref{q:params}--\eqref{q:rebuild}. These estimates need not be uniform
+as $D_4$ or $D_5$ tends to zero.
+
+Extracting the individual offsets adds a further distinction.
+Near a three-charge metric with largest root multiplicity $k$,
+the unordered offsets are locally H\"older of exponent $1/k$ in
+the four coefficients of Theorem~\ref{thm:cubic}, with distance
+given by the smallest maximum error over matchings. To see this,
+let $\epsilon$ bound the distance between two nearby data vectors.
+Their monic cubics $H/8$ differ by $O(\epsilon)$ on a fixed disk
+containing the roots. Separate the clusters of the reference cubic.
+In a cluster of size $j$, draw disks of radius $C\epsilon^{1/j}$
+about the roots of the first polynomial. On the boundary of the
+union its modulus is at least $c C^j\epsilon$, since the other
+clusters stay separated. For large $C$, Rouch\'e's theorem on each
+component gives equal counts. Each component has diameter at most
+$2jC\epsilon^{1/j}$, which gives the estimate after the Lipschitz
+shift by $m$.
+
+These exponents are sharp for pairs in a neighborhood of positive
+offsets. Replacing two equal offsets $q,q$ by $q-h,q+h$ changes
+the polynomial by $O(h^2)$. At a triple coincidence compare the
+offsets $q+h(-\sqrt3,0,\sqrt3)$ and $q+h(-1,-1,2)$, adding $q$
+componentwise. Their first two symmetric functions agree and the
+constant terms differ by $O(h^3)$. In both cases hold $m$ fixed.
+The maximum is simple and the forward coefficients depend smoothly
+on the polynomial, so the data change by at most the same order.
+The matching distance is of order $|h|$.
+
+\subsection{Estimating the product from finitely many poles}
+
+For a fixed overtone write $f_N=\operatorname{Re}\omega_{\ell j}/L$
+and $g_N=-\operatorname{Im}\omega_{\ell j}/N$. Sample $f_N$ at the
+two overtones in the inverse formula and $g_N$ at one overtone.
+In four dimensions this last label supplies $Y_N$. Put $x=L^{-2}$.
+Interpolate each series in $x$ on the same $k$ degrees, using
+polynomials of degree at most $k-1$. Use the first real intercept
+and the damping intercept for $\widehat\Omega,\widehat\lambda_c$,
+and divide the real slopes and the negative damping slope at zero
+by $\widehat\Omega$ to estimate $X_N$ and $Y_N$, respectively.
+In five dimensions the damping slope is unnecessary.
+
+\begin{theorem}[Error of finite-degree extrapolation]\label{thm:finite-fit}
+Fix an exterior in Theorem~\ref{thm:quartic} or \ref{thm:cubic} and
+$k\ge2$. Suppose $K\to\infty$ and the $k$ scaled nodes $K^2/L_i^2$
+lie in a fixed compact subinterval of $(0,\infty)$ with pairwise
+separation bounded below. For correctly labeled poles with relative
+errors at most $\varepsilon$ in each measured real and imaginary
+component, the preceding estimator satisfies
+\begin{equation}\label{cu:error}
+ \frac{|\widehat{\mathcal B}-\mathcal B|}{\mathcal B}
+ \le C\bigl(K^{-2(k-1)}+\varepsilon K^2\bigr)
+\end{equation}
+for sufficiently large $K$ and sufficiently small $\varepsilon K^2$.
+The factor $K^2$ in the sensitivity to errors is sharp for this
+estimator. The constants can depend on the exterior, labels, $k$
+and node bounds.
+\end{theorem}
+
+\begin{proof}
+The real action coefficients in \eqref{eq:BS} and the nonzero
+$J_0'(U_c)$ give $E_j(-\hbar)=\overline{E_j(\hbar)}$ as formal
+series by uniqueness of the recursion. Taking the square root
+preserves this parity. Proposition~\ref{prop:series} therefore gives
+expansions to every fixed order in integer powers of $x$ beginning
+with
+\[
+ f_N=\Omega+\Omega X_N x+O(x^2),\qquad
+ g_N=\lambda_c-\Omega Y_N x+O(x^2).
+\]
+In $y=K^2x$ the Lagrange basis polynomials and their first
+derivatives at zero are uniformly bounded. Interpolation reproduces
+the terms through $x^{k-1}$, leaving errors $O(K^{-2k}+\varepsilon)$
+in values and $y$ derivatives at zero. Conversion to $x$ derivatives
+costs $K^2$. The positive intercepts, fixed distinct real-channel
+labels and \eqref{cu:condition} now give \eqref{cu:error}.
+
+To see the sensitivity, perturb the ordinates of one interpolant
+by $\eta y_i$ with $|\eta|$ a small fixed multiple of $\varepsilon$.
+This respects the error bound and changes only its slope at zero,
+by $\eta K^2$, among the fitted intercepts and slopes. In four
+dimensions use the damping series, since
+$\partial_{Y_N}\log\mathcal B=8\sqrt u/[(28+80N^2)D_4]>0$.
+In five dimensions the two derivatives of $D_5$ in $(\bar s,\bar t)$
+are $14Z-32$ and $32-10Z$, which cannot vanish together. The two
+real slopes give an invertible affine map to $(\bar s,\bar t)$
+at fixed intercepts. Thus some slope has a nonzero derivative of
+the product. Continuity gives a change of order $\varepsilon K^2$
+relative to the unperturbed estimate.
+\end{proof}
+
+If the degrees can be chosen, $K\asymp\varepsilon^{-1/(2k)}$
+gives a relative error $O(\varepsilon^{1-1/k})$ for fixed $k$.
+Rounding distinct fixed multiples of $K$ to the angular lattice
+preserves separation for large $K$. This is a fixed-exterior
+estimate in the two polynomial families. It gives no uniform
+error bar at prescribed small degrees. Appendix~\ref{app:small}
+compares the two contributions numerically.

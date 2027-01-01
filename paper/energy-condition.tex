@@ -1,0 +1,175 @@
+\subsection{The dominant energy condition}
+
+The two obstructions persist under a pointwise energy condition.
+We also retain the metric falloff of a charged black hole.
+The stress tensors in the following proposition are
+defined by the Einstein equations for the deformed metrics. We do not
+claim that both solve a common nonlinear electromagnetic Lagrangian.
+
+\begin{proposition}\label{prop:dec}
+Both Propositions~\ref{prop:finite} and~\ref{prop:smooth} admit pairs
+satisfying the exterior dominant energy condition, with the same mass
+and the same asymptotic charge coefficient as one another.
+\end{proposition}
+
+\begin{proof}
+Fix a seed metric $g_f$ as in Proposition~\ref{prop:nled} with
+$\gamma>0$ small enough that $\gamma X<1/6$ throughout.
+Let $r_c$ be its photon radius, $s=r_h/r$, $s_c=r_h/r_c$ and
+$w=(s-s_c)/(1-s_c)$. Set
+\[
+ \bar g_\epsilon=u_\epsilon^{-2}g_f,\qquad
+ u_\epsilon=1+s^6(\delta+\epsilon b(s)),\qquad \delta>0 ,
+\]
+using either $b=w^K$ or $b=\exp(1-1/w^2)$ with value zero at $w=0$
+in the second case. Compare $\epsilon=0$ to sufficiently small
+$\epsilon\ne0$ at the same $\delta$. Both deformations preserve $U$,
+$\sigma$, $z$, $\kappa_H$ and $C_\infty$. The horizon radius is
+$r_h/(1+\delta+\epsilon)$. Corrections at infinity begin at order
+$r^{-6}$ in the conformal factor, so changing to the new areal radius
+$r/u_\epsilon$ leaves the first two inverse powers in the lapse squared
+unchanged.
+
+The analytic choice gives the finite-order construction since
+$\log(u_0/u_\epsilon)$ vanishes to order $K$ at the maximum. All
+coefficients extend to a sufficiently narrow strip by the endpoint
+expansions in Proposition~\ref{prop:nled} and compactness in between.
+For the flat choice, $w$ has a simple zero in $z$ with real nonzero
+derivative. Thus the same two-sector bounds and matching argument as
+in Proposition~\ref{prop:smooth} apply. In both cases $\epsilon$ can be
+chosen small enough to exclude zeros of $u_\epsilon$ on the relevant
+complex neighborhoods.
+
+It remains to check the energy condition uniformly up to both ends.
+With $u=u_\epsilon$, the mixed Einstein tensor transforms in four
+dimensions as
+\[
+ \bar G^a{}_b
+ =u^2 G^a{}_b+2u(\nabla^a\nabla_b u-\delta^a_b\Box u)
+                +3\delta^a_b|\nabla u|^2 ,
+\]
+where the derivatives use $g_f$. The seed has
+$\varrho+p_r=0$. Consequently
+\begin{align*}
+ 8\pi G_N(\bar\varrho+\bar p_r)&=2u f\,u_{rr},\\
+ u_{rr}&=\frac{s^6}{r^2}
+ \left[42\delta+\epsilon(42b+14s b_s+s^2 b_{ss})\right].
+\end{align*}
+The bracket is positive for $|\epsilon|$ sufficiently small compared
+with $\delta$, since $b$ is smooth on $[0,1]$ for either choice.
+For the three other inequalities the seed margins
+$\varrho-p_r$, $\varrho+p_\perp$, $\varrho-p_\perp$ are each bounded
+below by a positive constant times $r^{-8}$. In particular
+$4\pi G_N(\varrho-p_\perp)=2\gamma X^2$.
+The mixed Hessian entries are
+$f'u_r/2$, $fu_{rr}+f'u_r/2$ and $fu_r/r$ in the temporal, radial
+and angular directions. Hence the corrections to the $u^2$-scaled
+margins are uniformly $O((\delta+|\epsilon|)r^{-8})$, including at
+the horizon. First choose $\delta$ small and then $|\epsilon|$ small
+compared with it. All four inequalities follow.
+\end{proof}
+
+\subsection{An explicit smooth pair}\label{sec:explicit-dec}
+
+The preceding existence proof gives no size for the ambiguity.
+For a quantitative example we confine the deformation to the
+region between the horizon and the photon sphere. We choose a
+magnetic seed whose two characteristic cones admit a common time
+direction everywhere outside its horizon.
+
+\begin{proposition}\label{prop:explicit-dec}
+There are two smooth exteriors with the same mass, asymptotic charge
+coefficient, temperature and all scalar photon-sphere expansions for
+which both effective sources obey the dominant energy condition and
+\[
+ 1-\frac{\widetilde{\mathcal B}}{\mathcal B}
+ =1-\left(\frac{36}{37}\right)^2=\frac{73}{1369}>0.0533 .
+\]
+\end{proposition}
+
+\begin{proof}
+In \eqref{eq:nled} prescribe the outer horizon $h$ and put
+\[
+ M=1,\quad Q^2=0.999,\quad h=1.18,\quad
+ k=h^4(h^2-2h+Q^2),\quad \gamma=10k/Q^4 .
+\]
+The decimals in this proof are exact rationals.
+Then $P=r^2 f=r^2-2r+Q^2-k/r^4$ vanishes at $h$ and is strictly
+increasing for $r\ge h$. The seed has
+$\gamma X_h=157/999<1/6$, so $\chi\ge57/685>0$.
+The derivative of $f/r^2$ is $-2J(r)/r^5$ with
+$J=r^2-3r+2Q^2-4k/r^4$. On $[h,\infty)$,
+$J''=2-80k/r^6>0$ and $J(h)<0$. Substitution gives
+$J(2.016)<0<J(2.017)$, bracketing the unique exterior zero $c$.
+Thus the maximum is nondegenerate. The two endpoint expansions in
+Proposition~\ref{prop:nled} give the required analytic seed.
+
+Let $D_c=c-h$, $w=(c-r)/D_c$ and take $\widetilde g=u^{-2}g_f$, with
+\[
+ u=1+\frac1{36}
+ \begin{cases}
+  \exp(4-4/w),& w>0,\\
+  0,&w\le0 .
+ \end{cases}
+\]
+The two metrics coincide for $r\ge c$. On the inner side $w$ has a
+simple zero with positive real values as $r\uparrow c$. Hence
+$\operatorname{Re}(1/w)\ge c_0/|z|$ in a narrow sector on that side,
+with $c_0>0$. The deformation is flat at the maximum with the separate
+sector bounds used in Proposition~\ref{prop:smooth}. There are no
+zeros of $u$ on sufficiently narrow sectors by the endpoint bounds
+and compactness. This proves equality of the actual pole expansions.
+The proper distance and lapse acquire the same factor $u^{-1}$,
+so $\kappa_H$ is unchanged while $\widetilde R_h=36h/37$.
+
+We verify the energy condition inside $c$, in units $8\pi G_N=1$.
+There $u\ge1$ and
+\[
+ p=-u_r=\frac{e^{4-4/w}}{9D_c w^2},\qquad
+ u_{rr}=Zp,\qquad Z=\frac{4-2w}{D_c w^2}>0 .
+\]
+The radial null inequality follows from $u_{rr}\ge0$.
+The correction to $u^2(\varrho+p_\perp)$ is
+$u(f'-2f/r)p\ge0$, since the photon potential increases up to $c$.
+For the remaining inequalities the two exact expressions are
+\begin{align*}
+ \widetilde\varrho-\widetilde p_r
+ &=u^2(\varrho-p_r)+2uf u_{rr}-u(2f'+8f/r)p-6fp^2,\\
+ \widetilde\varrho-\widetilde p_\perp
+ &=u^2(\varrho-p_\perp)+4uf u_{rr}-u(3f'+6f/r)p-6fp^2 .
+\end{align*}
+The seed differences times $r^8$ are $2Q^2r^4-10k$ and $10k$,
+respectively. Write $A=r^8(3f'+6f/r)=6r^6(r-1)+12kr$,
+$B=r^8f=r^6P$ and $[x]_+=\max(x,0)$. Since
+$2f'+8f/r\le3f'+6f/r$, multiplication by $r^8/u$ shows it
+suffices to check
+\begin{equation}\label{eq:dec-cert}
+ Ap+6Bp^2<2Q^2h^4-10k,\qquad
+ [A-4BZ]_+p+6Bp^2<10k .
+\end{equation}
+The second bound retains the favorable $u_{rr}$ term.
+
+Here is a rational certificate. For $0\le j<200$ put
+$v=j/200$, $w_*=(j+1)/200$, $y=4/w_*-4$ and
+\[
+ \begin{aligned}
+ r_-&=2.016(1-w_*)+h w_*,& r_+&=2.017(1-v)+h v,\\
+ Z_-&=\frac{4-2w_*}{0.837 w_*^2},&
+ p_+&=\frac{1}{9(0.836)w_*^2\sum_{d=0}^4 y^d/d!}.
+ \end{aligned}
+\]
+On $v\le w\le w_*$ one has $r_-\le r\le r_+$.
+Both $A$ and $B$ increase with $r$, while $p$ increases and $Z$
+decreases with $w$. The Taylor lower bound on $e^y$ gives
+$p\le p_+$. Use $A(r_+),B(r_+),p_+$ in the positive terms and
+$B(r_-)Z_-$ in the subtracted term. Dividing by the respective
+right sides of \eqref{eq:dec-cert}, the maxima of these rational
+bounds are below $0.378$ and $0.949$, attained at $j=134$ and
+$185$. The products at $w=0$ are understood by continuity.
+\end{proof}
+
+The characteristic test applies to the magnetic seed. The second
+source is its deformed metric's Einstein tensor divided by $8\pi G_N$.
+The certificate concerns energy inequalities for these two sources.
+It gives neither a common matter Lagrangian nor a perturbative
+stability result.

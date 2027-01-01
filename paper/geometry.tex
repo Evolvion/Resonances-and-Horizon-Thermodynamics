@@ -1,0 +1,370 @@
+\section{Geometric information in the classical action}\label{sec:geometry}
+
+\subsection{Two widths and the horizon}\label{sec:width}
+
+The two inverse branches $\sigma_\pm(u)$ retain a common displacement
+that the classical action cannot see. Their difference
+$w(u)=\sigma_+(u)-\sigma_-(u)$ and the weighted width
+\[
+  W(u)=\int_{\sigma_-(u)}^{\sigma_+(u)}\sqrt{U}\,\dd\sigma
+\]
+are determined. Indeed, changing variable separately on each side of
+the maximum and applying Abel inversion gives
+\begin{align}
+ J_0(E)&=\int_E^{U_c}\sqrt{v-E}\,
+                      \frac{-w'(v)}{\sqrt v}\,\dd v,\nonumber\\
+ \frac1\pi\int_u^{U_c}\frac{-2J_0'(E)}{\sqrt{E-u}}\,\dd E
+   &=\int_u^{U_c}\frac{-w'(v)}{\sqrt v}\,\dd v,\qquad
+ W(u)=\int_u^{U_c} \sqrt v\,[-w'(v)]\,\dd v .
+ \label{eq:width}
+\end{align}
+The inner integral in the second identity is the beta integral
+$\int_u^v[(v-E)(E-u)]^{-1/2}\dd E=\pi$. Both widths vanish at
+$U_c$. In particular $W(0)=I$ in \eqref{eq:I}. For related uses of
+barrier widths in inverse scattering see \cite{Volkel}.
+
+There is a simple dimensional distinction. Let $r=C_\infty e^\sigma$
+and suppose, in addition to Definition~\ref{def:class}, that
+$1/U=r^2+2b r+o(r)$. Then
+\begin{equation}\label{eq:width-mass}
+ w(s^2)=-\log(C_\infty s)-(b+\kappa_H^{-1})s+o(s)
+ \qquad(s\downarrow0).
+\end{equation}
+The inner branch is $s/\kappa_H+O(s^3)$ and the outer one has
+$r=s^{-1}-b+o(1)$. In four dimensions the usual mass asymptotics
+$a=1-M/r+o(r^{-1})$, $R=r+M+o(1)$ give $b=2M$.
+Thus an independent mass determines the temperature. If
+$D\ge5$ and $a-1,R/r-1=O(r^{3-D})$, then $b=0$.
+In this latter class the classical action alone fixes the temperature
+and Theorem~\ref{thm:main} supplies the area. Definition~\ref{def:class}
+by itself allows slower falloff.
+
+\subsection{Area bounds and Schwarzschild--Tangherlini rigidity}
+
+\begin{theorem}[Area bound and scalar rigidity criterion]\label{thm:area}
+When $\dot R=a$ throughout the exterior, $I=1/R_h$.
+More generally, impose the Einstein equations with $\Lambda=0$,
+$\dot R/a\to 1$ at infinity and the radial null energy condition
+$\varrho+p_r\ge0$. Dots denote $\tau$ derivatives. Then
+\begin{equation}\label{eq:area-bound}
+ R_h\le I^{-1},\qquad \kappa_H\ge\mathcal B I^n.
+\end{equation}
+Equality in either is equivalent to $\varrho+p_r=0$ throughout the
+exterior. If in addition the horizon density $\varrho_h$ is
+nonnegative, then
+\begin{equation}\label{eq:vac-bound}
+ 0<\Xi:=\frac{2\mathcal B I^{n-1}}{n-1}\le1.
+\end{equation}
+If also $\varrho+p_\perp\ge0$ and $\varrho\to0$ at infinity, equality
+on the right holds precisely for Schwarzschild--Tangherlini.
+In particular this rigidity holds under the weak energy condition.
+\end{theorem}
+
+\begin{proof}
+Put $q=\dot R/a$. The radial null equation and \eqref{eq:I} give
+\[
+ \dot q=-\frac{8\pi G_D}{n}\frac{R}{a}(\varrho+p_r),
+ \qquad I=\int_0^\infty \frac{a}{R^2}\,\dd\tau.
+\]
+Thus $q\ge1$ and $1/R_h-I=\int_0^\infty (q-1)aR^{-2}\dd\tau$,
+proving \eqref{eq:area-bound} and its equality statement. This is
+the radial stress condition discussed in \cite{Jacobson}. To see the
+stronger inequality, take the horizon limit of the time component
+of the Einstein equations,
+\[
+ 2\kappa_H q(0)=\frac{n-1}{R_h}-\frac{16\pi G_D}{n}R_h\varrho_h .
+\]
+Indeed the horizon expansions give $q=q(0)+O(\tau^2)$ and
+$\ddot R(0)=\kappa_H q(0)$. The radial null equation then gives
+$\varrho+p_r=O(\tau^2)$ there. Substitution gives
+the factorization
+\[
+ \Xi=(R_h I)^{n-1}\,\frac{1}{q(0)}
+       \left(1-\frac{16\pi G_D R_h^2\varrho_h}{n(n-1)}\right).
+\]
+Each factor is positive and at most one. For the last factor use
+the horizon identity, $\kappa_H>0$ and $\varrho_h\ge0$. Equality
+therefore forces $R_hI=1$ and $\varrho_h=0$. The integral above
+gives $q=1$ everywhere, so $\dot R=a>0$ outside the horizon.
+With $p_r=-\varrho$, stress conservation becomes
+$\dd\varrho/\dd R=-n(\varrho+p_\perp)/R\le0$.
+The density starts at zero and is nonincreasing. Either a zero limit
+at infinity or nonnegativity throughout, as in the weak energy
+condition, forces $\varrho=0$. Conservation then gives
+$p_r=p_\perp=0$. Integration of the
+vacuum time equation gives $a^2=1-(R_h/R)^{n-1}$, which also verifies
+the converse.
+\end{proof}
+
+The factor $2\kappa_H R_h/(n-1)\le1$ is the spherical
+$D$-dimensional form of Visser's four-dimensional temperature
+bound \cite[Eqs.~(4.12)--(4.13)]{Visser}. Multiplication by
+$(R_h I)^{n-1}\le1$ puts both sides in scalar spectral data.
+The equality test requires no separate measurement of the area.
+For example, in a
+scalar data class containing a Reissner--Nordstr\"om representative,
+that representative has the largest allowed area and the smallest
+allowed temperature under the radial hypothesis.
+
+\begin{corollary}[Scalar spectral rigidity]\label{cor:rigidity}
+Fix $D=n+2$ and an exterior of Definition~\ref{def:class} satisfying
+the Einstein equations with $\Lambda=0$, the weak energy condition
+and $\dot R/a\to1$ at infinity. Its scalar pole expansions
+\eqref{eq:data} determine whether it is Schwarzschild--Tangherlini.
+The criterion is $\Xi=1$. In that case the same data determine
+\[
+ R_h=I^{-1},\qquad \kappa_H=\frac{n-1}{2}I,\qquad
+ a^2=1-(IR)^{1-n},\qquad \dd\tau=\frac{\dd R}{a}.
+\]
+In particular no distinct exterior in this class shares the complete
+scalar expansions of a Schwarzschild--Tangherlini black hole.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{thm:main} determines $\mathcal B$.
+Proposition~\ref{prop:actions} and \eqref{eq:I} give
+$I=(2/\pi)\int_0^{U_c}J_0(E)\,\dd E/\sqrt E$ from the same
+expansions. Hence $\Xi$ is known. The equality case of
+Theorem~\ref{thm:area} gives the criterion and the metric.
+The scale follows from $R_h I=1$ and
+$\kappa_H=\mathcal B/R_h^n$.
+\end{proof}
+
+The horizon density assumption cannot simply be dropped. In four
+dimensions take $a^2=f(R)=1-2M/R-\beta^2/R^2$ with $M,\beta>0$
+and $\dot R=a$. Then $R_h=M+\sqrt{M^2+\beta^2}$ and the radial
+null condition is saturated. The static polynomial is quadratic,
+and $R^2-3MR-2\beta^2$ has one positive simple zero outside $R_h$,
+so this is a one-barrier analytic example. Yet
+$8\pi G_N\varrho=-\beta^2/R^4$ and
+$\Xi=2\kappa_H R_h=1+\beta^2/R_h^2>1$.
+
+\subsection{Quadratic static equation}
+
+
+A simple stress condition explains why several charged solutions have
+the same static radial equation. Put $d=n-1=2\alpha$ and introduce
+\begin{equation}\label{eq:x}
+ x(0)=0,\qquad \dd x=aR^{n-2}\dd\tau,\qquad
+ P=a^2R^{2d},\qquad \xi(x)=\int_x^\infty\frac{\dd s}{P(s)} .
+\end{equation}
+Thus $\dd x/\dd\sigma=\sqrt P$ and $\dd\xi=-\dd x/P$.
+Near the horizon $P(0)=0$ and $P_x(0)=2\mathcal B$.
+At infinity $x\sim R^d/d$, by integration in $\sigma$.
+The equation for the scalar becomes
+\begin{equation}\label{eq:xwave}
+ \partial_x(P\partial_x\Phi)
+   +\left(\omega^2 R^{2n}/P-\ell(\ell+d)\right)\Phi=0 .
+\end{equation}
+The static coefficient in the harmonic coordinate $\xi$ is
+$F(\xi)=P(x(\xi))$.
+
+\begin{proposition}[Quadratic static equation]\label{prop:quadratic}
+Suppose the Einstein equations hold with zero cosmological constant
+and radial and tangential pressures satisfying $p_r+p_\perp=0$.
+Then
+\begin{align}
+ P&=d^2x^2+2\mathcal Bx
+    =\frac{\mathcal B^2}{d^2\sinh^2(\mathcal B\xi)},\qquad
+ C_\infty^d=\frac{\mathcal B}{2d},\label{eq:quad}\\
+ V&=-\frac{d^2}{4\sinh^2(d\sigma)},\qquad
+ \mathcal D(L)=\sqrt{L/d}\,
+   \frac{\Gamma(L/d)}{\Gamma(L/d+1/2)} .\label{eq:qd}
+\end{align}
+In particular the classical action germ alone fixes $\mathcal B$
+under Definition~\ref{def:class} and this pressure condition.
+\end{proposition}
+
+\begin{proof}
+For a general stress tensor
+$\operatorname{diag}(-\varrho,p_r,p_\perp,\ldots,p_\perp)$ and
+cosmological constant $\Lambda$, the trace-reversed equations give
+\begin{equation}\label{eq:stress}
+ \frac{d^2-P_{xx}/2}{R^2}
+  =\operatorname{Ric}^t{}_t+d\operatorname{Ric}^{\theta}{}_{\theta}
+  =2\Lambda-8\pi G_D(p_r+p_\perp).
+\end{equation}
+For the geometric identity let dots denote $\tau$ derivatives.
+The two Ricci components are
+\[
+ -\frac{\ddot a}{a}-n\frac{\dot a\dot R}{aR},\qquad
+ d\frac{1-\dot R^2}{R^2}-\frac{\ddot R}{R}
+                       -\frac{\dot a\dot R}{aR}.
+\]
+Differentiate $P_x/2=\dot a R^{d+1}+d a R^d\dot R$ to obtain
+\eqref{eq:stress}. Under the stated hypotheses integration gives the
+quadratic polynomial. Integrating \eqref{eq:x} yields
+\[
+ \cosh(d\sigma)=1+d^2 x/\mathcal B,\qquad
+ 2\mathcal B\xi=\log(1+2\mathcal B/(d^2x)).
+\]
+Comparison with $x\sim R^d/d$ proves \eqref{eq:quad}.
+
+Since $\eta=P^{1/4}=\sqrt{(\mathcal B/d)\sinh(d\sigma)}$, its
+logarithmic derivatives give the potential in \eqref{eq:qd}.
+For any $L>0$ the regular solution is
+\[
+ Y_L=\sqrt{\sinh(d\sigma)/d}\,
+         \mathrm P_{L/d-1/2}(\cosh(d\sigma)).
+\]
+Here $\mathrm P_\nu$ denotes the Legendre function regular at one.
+The coefficient of $e^{\nu u}$ in $\mathrm P_\nu(\cosh u)$ as
+$u\to+\infty$ is
+$\Gamma(\nu+1/2)/(\sqrt\pi\,\Gamma(\nu+1))$ for $\nu>-1/2$.
+This also follows by dominated convergence in the Laplace integral
+for $\mathrm P_\nu$ \cite[Eq.~14.12.7]{DLMF}. Equation~\eqref{st:Y} now
+gives the claimed determinant. Finally \eqref{act:classical} fixes
+$C_\infty$ from $J_0$.
+\end{proof}
+
+This mechanism includes the familiar quadratic equations in supergravity
+\cite{famHot,famCvetic}. The leading power of $R$ in the boundary
+normalization is important. Scaling $x$ by $\mathcal B$ in the static
+equation would otherwise suppress the very parameter one seeks to measure.
+
+\subsection{A nonquadratic magnetic geometry}\label{sec:nled}
+
+We next show explicitly why the quadratic formula for $C_\infty$ is
+insufficient in the general theorem. In four dimensions consider the
+magnetic field $F_{\theta\phi}=Q\sin\theta$ in Einstein gravity with
+action density $(\mathcal R-4\mathcal L(X))/(16\pi G_N)$,
+$X=F_{\mu\nu}F^{\mu\nu}/4$ and $\mathcal L=X-\gamma X^2$.
+Here $\mathcal R$ is the scalar curvature. We use a neutral test scalar,
+so the relevant null cone is that of the metric. In areal radius $r$
+take
+\begin{equation}\label{eq:nled}
+ a^2=f,\qquad \dd\tau=\frac{\dd r}{\sqrt f},\qquad
+ f=1-\frac{2M}{r}+\frac{Q^2}{r^2}-\frac{\gamma Q^4}{10r^6}.
+\end{equation}
+Indeed $X=Q^2/(2r^4)$, the magnetic ansatz solves
+$\nabla_\mu(\mathcal L_X F^{\mu\nu})=0$, and writing $f=1-2m(r)/r$
+gives $m'=r^2\mathcal L$ by the time component. The remaining components
+give
+\[
+ 4\pi G_N(\varrho,p_r,p_\perp)
+    =(\mathcal L,-\mathcal L,2X\mathcal L_X-\mathcal L).
+\]
+In particular the dominant energy condition holds on the exterior if
+$0\le\gamma X\le1/2$ there.
+
+The characteristic cones impose a stronger restriction on the
+magnetic field itself. One polarization follows the metric. In the
+other, the inverse metric on the spheres acquires the factor
+\[
+ \chi=1+\frac{2X\mathcal L_{XX}}{\mathcal L_X}
+      =\frac{1-6\gamma X}{1-2\gamma X}.
+\]
+Indeed the magnetic field has squared magnitude $2X$, and its
+contraction in the characteristic tensor is supported on the
+angular plane \cite[Eq.~(58)]{magneticCones}. For
+$\mathcal L_X>0$ the additional requirement $\chi>0$ gives
+$\gamma X<1/6$. At equality the characteristic form degenerates,
+and for $\chi<0$ the two cones have no common timelike covector
+\cite[Theorem~1]{nonlinearHyper}. These conditions refer to the
+matter equations. The neutral scalar always uses the spacetime cone.
+
+\begin{proposition}\label{prop:nled}
+For fixed $0<|Q|<M$ and all sufficiently small $\gamma>0$,
+\eqref{eq:nled} satisfies Definition~\ref{def:class} and the exterior
+dominant energy condition. Its horizon product satisfies
+$\mathcal B>2C_\infty$ and $\mathcal D(1/2)^2<\pi/2$.
+\end{proposition}
+
+\begin{proof}
+The simple outer root $r_h$ persists for small $\gamma$.
+In $s=1/r$, $U=s^2 f$ and
+\[
+ U_s=s\bigl(2-6Ms+4Q^2s^2-4\gamma Q^4s^6/5\bigr).
+\]
+At $\gamma=0$ the bracket has just one simple zero on $[0,1/r_h]$,
+with nonzero endpoint values. Compactness and the implicit function
+theorem preserve this count and the simple exterior horizon for
+small $\gamma$. For small enough $\gamma$ even $\gamma X_h<1/6$
+holds, where $X_h=X(r_h)$ is the exterior maximum.
+Since $x=r-r_h$ and $P=r^2 f$, the coordinate
+$\dd\sigma=\dd r/\sqrt P$ makes $r-r_h$ analytic in $\sigma^2$ at zero.
+At infinity $\sigma-\log r$ is analytic in $1/r$ with a finite limit,
+so $1/r$ is analytic in $e^{-\sigma}$ near zero. These expansions give
+the required pole of $V$ and \eqref{eq:tail}. Analytic inversion on the
+compact intervening interval and reflection across zero give one strip
+after reducing its width.
+
+In this example $P_{xx}=2-2\gamma Q^4/r^6<2$.
+Hence $0<P(x)<x^2+2\mathcal B x$ for $x>0$, by comparing horizon
+values and slopes. The difference
+\[
+ \sigma(x)-\operatorname{arcosh}(1+x/\mathcal B)
+   =\int_0^x\left(\frac1{\sqrt{P(t)}}-
+                       \frac1{\sqrt{t^2+2\mathcal B t}}\right)\dd t
+\]
+is strictly increasing from zero and tends to
+$\log(\mathcal B/(2C_\infty))$ at infinity. This proves the first
+inequality. Equation~\eqref{st:recovery} gives the second.
+\end{proof}
+
+This example rules out the formula $\mathcal B=2C_\infty$ even
+under the dominant energy condition. For the numerical examples below
+one can go beyond a perturbative choice of coupling. At $M=1$,
+$Q^2=3/4$ and $0<\gamma\le 7$, $f$ decreases in $s=1/r$ on
+$0\le s\le2/3$, starting positive and ending negative. The photon
+bracket in $U_s/s$ decreases strictly there and is negative at the
+outer horizon. These statements give the two simple roots needed
+above. For $\gamma=7$ one has $1.562<r_h<1.563$, so
+$\gamma X_h<0.441$. The horizon equation gives
+$\gamma X_h=5(r_h^2-2Mr_h+Q^2)/Q^2$, which increases with
+$r_h>M$. The outer root increases with $\gamma$, so this bound
+applies on the whole indicated interval. The matter threshold occurs at
+\[
+ r_* = 1+\sqrt{11/40},\qquad
+ \gamma_* = r_*^4/(3Q^2)\simeq 2.400039 .
+\]
+Thus $\gamma=2$ gives a nonquadratic example with both cones
+hyperbolic in the exterior. At $\gamma=7$ one has $\chi<0$ for
+$r_h<r<(3\gamma Q^2)^{1/4}\simeq1.992141$. We retain this value in
+Appendix~\ref{app:mag-check} only as a neutral-scalar test of the
+geometry. The explicit pair in Section~\ref{sec:explicit-dec}
+uses a different seed with $\chi$ bounded strictly away from zero.
+
+\subsection{An inverse result for the magnetic example}
+
+The length $C_\infty$ is only one part of $J_0$. The rest separates
+the temperature and area on a larger class containing \eqref{eq:nled}.
+
+\begin{proposition}\label{prop:odd-width}
+In four dimensions suppose $\dot R=a$, and in the areal coordinate
+let $a^2=f(R)$ with
+\[
+ f(R)=1-2M/R+Q^2/R^2+O(R^{-5}),\qquad M>0,\quad Q^2\ge0.
+\]
+Under Definition~\ref{def:class}, $J_0$ determines $R_h$, $M$, $Q^2$
+and $\kappa_H$. In the magnetic model \eqref{eq:nled} it determines
+the whole metric.
+\end{proposition}
+
+\begin{proof}
+Put $y=1/R$. Then $\dd y=-\sqrt U\,\dd\sigma$, so $W(s^2)$
+in \eqref{eq:width} is the inner value of $y$ minus its outer value.
+The inner value is analytic in $s^2$ near zero since $\sqrt U$ is
+odd analytic in $\sigma$ there with a simple zero. Its expansion
+starts with $R_h^{-1}-s^2/(2\kappa_H)$. The outer value inverts
+$s=y\sqrt{f(1/y)}$. Its first two terms are $s+Ms^2$.
+For its cubic and quintic coefficients formal series inversion gives
+\[
+ c_3=\frac{5M^2-Q^2}{2},\qquad
+ c_5=\frac7{8}(33M^4-18M^2Q^2+Q^4).
+\]
+Indeed the coefficient at order $j$ is
+$[y^{j-1}](1-2My+Q^2y^2)^{-j/2}/j$ through order five,
+since the omitted terms affect $s$ only at order six.
+The negatives of $c_3,c_5$ occur unchanged in $W(s^2)$.
+For $A=2c_3$, $X=M^2$ we have
+$8c_5/7=-32X^2+8AX+A^2$. The right side decreases strictly on
+$X>0$, $5X\ge A$, so both $M$ and $Q^2$ are determined. The constant
+and quadratic coefficients of $W(s^2)$ now give $R_h$ and $\kappa_H$.
+Finally $f(r_h)=0$ fixes the coefficient $\gamma Q^4$ in
+\eqref{eq:nled}, including its zero value at $Q=0$.
+\end{proof}
+
+The absence of $R^{-3}$ and $R^{-4}$ terms is used in the quintic
+coefficient. The argument does not infer a general matter equation
+from a barrier width.

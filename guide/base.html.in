@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Jan Vorel">
+  <title>@@TITLE@@</title>
+  <link rel="stylesheet" href="guide/core.css">
+  <link rel="stylesheet" href="guide/@@NAME@@.css">
+  @@SCRIPT@@
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+@@HEADER@@
+@@BODY@@
+</body>
+</html>

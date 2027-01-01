@@ -1,0 +1,182 @@
+abstract|Start here|The data are asymptotic coefficients of outgoing poles. Read the opening table for the extra assumptions that turn recovery of one product into recovery of a metric.
+sec:intro|The inverse question|A symmetry may preserve a quantity on one orbit. An inverse theorem compares every pair in a specified class with the same observations.
+sec:setting|Normalization|Fix dimension, time units and the clock at infinity. The geometric conclusions can then be read independently of a choice of entropy law.
+eq:geometry|What the scalar sees|The area contains the unit sphere factor. Only the conversion of the geometric product to temperature times entropy uses the area law.
+eq:coords|Two radial coordinates|Static continuation uses σ from the horizon. Outgoing waves use z, whose two ends lie at infinite distance. The optical barrier U connects them.
+eq:potentials|Scalar rescaling|Multiplication by η eliminates the first derivative. The remaining potential V carries information beyond the optical barrier.
+def:class|Where uniqueness applies|Check the horizon expansion, the common strip of analyticity and the unique nondegenerate maximum separately. Smoothness alone loses the continuation argument.
+eq:tail|Scale at infinity|The leading exponential fixes the length C∞. Uniform control away from the real axis allows the integration contour to move.
+eq:wave|Large angular momentum|The expansion parameter is the inverse shifted angular degree. Setting energy to zero exposes the static operator governed by V.
+eq:transfer|Boundary normalization|Set the regular horizon value to one before measuring growth at infinity. For the monopole the solution is constant, so H₀ equals one.
+thm:main|Scalar reconstruction|Agreement to every order at each fixed overtone determines a function of the angular parameter, all static transfer coefficients and one horizon product.
+eq:data|Meaning of agreement|Every fixed overtone and every inverse power of L enter the hypothesis. The frequencies themselves can differ beyond all algebraic orders.
+eq:mainformula|Product from two inputs|The classical action supplies C∞. Higher actions supply the displaced static inverse transmission at α. Its value supplies the second piece of the normalization.
+sec:resonances|From poles to local actions|First isolate actual outgoing poles. The formal transport calculation can then be used to read off their series and invert the quantization identity.
+lem:distort|Outgoing continuation|Tilting the contour makes the outgoing solutions decay at both ends. This identifies the relevant poles with discrete eigenvalues on the tilted contour.
+eq:tortoise|Schrödinger form|Both fields encounter the same optical barrier at leading order. The order ℏ² correction can carry different information for each field.
+eq:right-sector|The asymptotically flat end|The inverse square decay in z controls the distortion at infinity. The same estimate must hold throughout the chosen sector.
+eq:left-sector|Horizon decay|The exponent of the left tail contains κ. Analytic continuation allows the argument to use it along a tilted ray.
+lem:isolate|One pole per level|On compact sets away from the complex oscillator levels, the rescaled resolvent is bounded uniformly. Integrating on each isolating circle preserves the rank of the projection.
+eq:coercive|Localization estimate|The derivative term controls oscillation and the weighted term suppresses escape to the ends. Both are needed for the rescaled compactness argument.
+prop:series|Local coefficients of actual poles|Local solutions give quasimodes. The isolated spectral projection is what connects their coefficients to the actual outgoing pole.
+eq:transport|Transport recursion|At each step regularity at the maximum fixes the next energy coefficient. Any finite step requires only finitely many derivatives there.
+prop:recognition|Recovering labels at fixed degree|The real spacing and the ordered damping ladder identify the relevant branches once the degree and the complete specified pole set are available.
+eq:orbit-spacing|Frequency and damping|The leading real spacing gives Ωc. The spacing in damping between neighboring overtones gives λc. Two such numbers are usually insufficient.
+eq:riccati|Recursive momentum|The leading square root selects the sheet. The lower potential V enters directly at order two, then propagates through the recursion.
+eq:actions|Barrier periods|Integrating the even coefficients around the turning points gives functions of energy. Their Taylor coefficients at the top are the local data to be continued.
+prop:actions|Invert the quantization rule|At a given order, dependence on the overtone splits the Taylor coefficients of the different actions. Repeating this recovers all the germs.
+eq:BS|Formal quantization|Match equal powers of ℏ for each fixed j. The half shift on the right records the contribution of the turning points.
+rem:sparse|Sparse observations|With labels available one may extract coefficients along unbounded subsequences. Recognizing labels inside a catalogue is a separate problem.
+act:section|Approaching zero energy|The outer turning point escapes to infinity. Its contribution must be retained when taking the static limit.
+act:limits|Two endpoint contributions|The classical limit measures a length. Each higher action contains a static term plus a universal contribution from the distant turning point.
+act:classical|Recovering C∞|Subtracting the logarithmic divergence through this limit leaves the physical scale of the flat end. The constant 2/e matters.
+act:quantum|Removing the universal term|Subtract the Bernoulli correction and double the result to obtain Kₘ. A pointwise zero-energy substitution would miss that correction.
+act:shift|Moving above the horizon|The displaced line avoids the critical singularity. Symmetry converts its full integral into the real part of a half-line integral.
+act:bound|Uniform tail control|The moving weight follows the outer turning point. This bound separates a fixed near region from the translating far region.
+act:split|The moving endpoint|The first term comes from the fixed static potential. Translating with the outer turning point isolates the universal exponential model.
+st:inverse|From coefficients to a function|The static operator has a singular endpoint. Comparison with a critical Bessel operator fixes the normalization needed at finite L.
+st:det|Relative determinant|The reference operator already contains the critical inverse square singularity. Its resolvent is paired only with the remaining perturbation.
+st:regular|Regular solution|The solution without a logarithmic branch gives the physical regular boundary condition and fixes the determinant at large positive L.
+st:Y|Growth at infinity|The determinant measures the growing coefficient of the regular solution relative to the Bessel comparison. It tends to one at large L.
+st:recovery|Using the monopole|At L = α the scalar field is constant in physical normalization. Comparing its two ends turns the squared determinant into the horizon product.
+st:mono|Passage above the pole|Analytic continuation of the logarithmic solution through the upper half-plane relates the two-sided problem to the regular one-sided determinant.
+st:square|Why a square appears|The displaced inverse transmission is a square. Analyticity and normalization at large positive L select the determinant even if it has zeros.
+st:volterra|Left-normalized solution|After extracting exponential growth the integral only depends on earlier points of the contour. Iteration gives an analytic kernel.
+st:transmission|A static transmission coefficient|This is a coefficient of a displaced static equation. A physical real-frequency transmission probability is a different observable.
+st:uniqueness|Why every trace term suffices|Analyticity of the Volterra kernel turns its complete Taylor data into a unique function. An arbitrary asymptotic expansion would allow smaller undetected terms.
+st:trace|All trace coefficients|The inverse odd powers in the logarithm encode Kₘ. A finite truncation gives no exact evaluation at the physical monopole.
+st:laplace|The uniqueness mechanism|The large-L coefficients determine the Taylor data of Ψ at zero. Continuation determines the kernel along the integration ray, then its Laplace integral.
+eq:H|All static multipoles|Evaluate the recovered determinant at each shifted angular degree. Its factors convert the normalized radial solution back to the physical transfer.
+sec:probes|A second field|An independent transverse Maxwell wave has the same principal barrier and a different horizon normalization. Coupled gravitational perturbations require separate equations.
+eq:probeMaster|A common radial equation|This form separates the shared angular barrier from the field-dependent potential. The hypotheses on the latter allow the same determinant argument.
+prop:probeMaster|Reusable part of the proof|A radial channel satisfying the stated analytic conditions yields its own determinant. Turning it into a geometric quantity still requires a distinguished solution.
+eq:I|Weighted optical width|Integrating the classical action against the inverse square root of energy recovers I. The same number enters the area bound and the four-dimensional vector formula.
+eq:probeF|Wronskian normalization|A zero of this Wronskian means the regular and decaying solutions agree up to scale. The displayed factor translates between Wronskian and determinant conventions.
+eq:probeSlope|Slope at a bound state|Differentiating at a determinant zero relates its slope to a squared norm and the coefficient of the decaying tail.
+eq:probeVector|A different radius power|The vector normalization uses two fewer powers of the radius. Dividing the scalar product by the vector product therefore gives the squared radius.
+thm:probes|Separate the two factors|Two complete sets of expansions determine the radius and surface gravity individually. Converting those to entropy still requires an entropy law.
+eq:probeD|Three dimensional regimes|The distinguished vector solution decays in four dimensions, is at threshold in five, and grows in higher dimensions. This explains the derivative, limit and value respectively.
+eq:probeSlopePair|Two vector normalizations|The ratio of squared slopes is 4MΔ divided by (M + Δ)². It reaches one only in the common uncharged limit.
+eq:probeSplit|An early distinction|The first channel-dependent splitting is positive for the charged pair. It quantifies a difference in the large-degree energy expansion.
+eq:probeAxial|Conditional axial probe|This example needs a specified decoupled radial equation. One cannot assume the same potential describes arbitrary perturbations of charged matter.
+sec:thresholds|A separate experiment|These data are real-frequency transmission probabilities. Their low-frequency behavior gives another route to static transfers without continuing pole expansions.
+thm:ratios|Scattering to static transfers|First take the frequency limit at fixed angular degree. Only then take a sequence of increasing degrees to read off the horizon product.
+eq:threshold|Suppression of higher waves|Each additional unit of angular degree costs two powers of frequency. Higher waves can become hard to measure long before the formula loses asymptotic accuracy.
+eq:thresholdH|Cancel the common area|Dividing by the monopole cancels the horizon factor. The square root and the angular prefactor restore the normalization of the static solution.
+eq:thresholdB|Separate growth and prefactor|The exponential growth rate yields the length. Removing that growth leaves the horizon product in the remaining normalization.
+prop:two|Two-degree estimate|A weighted comparison at ℓ and twice ℓ eliminates the unknown length. The next comparison cancels a systematic leading bias.
+eq:pair-est|Cancel C∞ directly|The exponents in the ratio make the powers of C∞ cancel exactly. The resulting estimator still contains finite-degree determinant terms.
+eq:bias|Why the estimate drifts|The first trace coefficient multiplies a known function of the two shifted degrees. The next surviving terms are cubic in inverse degree.
+eq:extrap|Cancel the leading error|Combine estimates built from ℓ, 2ℓ and 4ℓ. The weights remove the K₁ contribution in the logarithm.
+sec:geometry|Geometric constraints|Classical data measure the separation of optical branches. Field equations and energy inequalities can convert those widths into bounds or rigidity.
+eq:width|What an Abel transform gives|The two inverse branches can move together while their separation stays fixed. The same separation fixes the weighted width.
+eq:width-mass|Contribution of both ends|In four dimensions the linear coefficient combines a mass term and the inverse surface gravity. Faster decay can remove the mass term.
+thm:area|Two distinct equality tests|The radial null condition bounds the radius. Add nonnegative horizon density for Ξ ≤ 1. For rigidity add the transverse null condition and density tending to zero, or impose the weak energy condition throughout.
+eq:area-bound|Radius and temperature bounds|Under the radial null condition, equality is equivalent to saturation of the radial stress inequality throughout the exterior. Charged examples may saturate it.
+eq:vac-bound|A dimensionless diagnostic|Multiplying Visser’s temperature bound in spherical symmetry by the width factor gives an inequality in scalar data. The example with negative horizon density shows why the radial null condition alone is insufficient.
+cor:rigidity|Recognizing the vacuum exterior|The scalar data give both factors in Ξ. Once equality identifies the vacuum solution, the measured width fixes its scale.
+eq:x|Horizon-based radial variable|The coordinate x starts at the horizon. Its reciprocal-weight integral gives the inward harmonic coordinate ξ with origin at infinity.
+eq:xwave|Static versus dynamical terms|At zero frequency the entire radius-dependent frequency term disappears. Sharing P can make the static equations identical while dynamics differ.
+prop:quadratic|A solvable reference class|For quadratic P the potential and its determinant have explicit forms. Only in this restricted situation does a simple length formula follow directly.
+eq:quad|Universal quadratic form|With a fixed dimension the linear coefficient is twice the horizon product. Its value appears as the scale of the hyperbolic argument in harmonic coordinates.
+eq:qd|Gamma-function check|The regular Legendre solution gives an explicit comparison determinant. Its large-L limit and its value at the monopole check the normalization.
+eq:stress|A matter condition|In Einstein gravity the departure of P from the quadratic law is tied to a sum of radial and transverse stresses and to the cosmological constant.
+eq:nled|A magnetic deformation|The inverse sixth power makes the determinant essential. The matter cone also requires γX < 1/6 on the positive kinetic branch. The neutral scalar follows the metric cone.
+prop:nled|Failure of the length shortcut|Small positive coupling already makes the product greater than twice the asymptotic length even with the dominant energy condition.
+prop:odd-width|Extra tail information|A specified asymptotic expansion and the radial stress condition allow successive coefficients of a weighted width to recover the magnetic parameters.
+sec:metric|Reconstructing the exterior|The target is the entire lapse and radius in the chosen clock and radial convention. Recovering a horizon normalization alone would leave functional freedom.
+thm:metric|When two fields suffice|The result is unconditional within the analytic class for dimensions four through six. Above six, check the tail decay or the finite list of common determinant zeros.
+eq:metric-falloff|A sufficient tail assumption|The usual asymptotically flat decay and two derivative bounds imply the required vector decay. Slower tails need a separate check.
+eq:branch-actions|Information in the second action|The classical action sees inverse slopes. The next action mixes the slopes themselves with the field-specific lower potential.
+prop:optical|The vector channel in four dimensions|Its lower tortoise potential is fixed by the optical barrier. Two actions then give the branch slopes, and the inequivalent tails resolve reflection.
+lem:normings|The missing spectral weights|The normalized determinant gives the boundary modulus and negative levels. The cross integral gives equality of the missing weights for 2λ < r. All levels must be covered to apply the half-line inverse theorem.
+eq:metric-Vp|Comparing different fields|Writing X as the logarithm of the radius isolates the linear and quadratic dependence on the field exponent p. This lets two channels test the same deformation.
+eq:first-disagreement|The first unequal term|Analyticity gives a first nonzero coefficient if the geometries differ near the horizon. Equality of widths ties the two branch displacements together.
+eq:STbranches|Transporting a mismatch|Expressing both branch sums in s = √u carries a near-horizon series into an asymptotic condition at the other end.
+eq:abel-difference|Cancel the measured actions|Apply Abel inversion to the difference between the two metrics. The second derivative term is common to both channels.
+eq:tail-difference|A forced tail|An unequal horizon jet predicts a particular leading perturbation at infinity. Its coefficient depends on the field, which makes the joint test possible.
+eq:tail-residue|Where a common zero matters|If the leading coefficient is nonzero, a vanishing Wronskian factor is necessary. A common zero leaves uniqueness open.
+prop:scalar-metric|One-field rigidity|When the derivative of R in proper distance equals the lapse, the radius is tied to the optical profile. The scalar data alone then suffice.
+eq:radial-primitive|Recover the radius by integration|The boundary condition at infinity fixes the integration constant. In this class a change in the optical profile forces a related change in radius.
+prop:static-miss|Information lost in the static limit|Distinct exteriors can have the same optical profile, determinant, static transfers and horizon data. Their second scalar actions still differ.
+fam:examples|A controlled comparison|Charge parameters change R while the quadratic coefficient P keeps a common form. This separates conclusions about the whole family from special identities for one pair.
+fam:stu|Four charge offsets|The offsets enter symmetrically in the area radius. Permuting those offsets alone simply rewrites the very same metric.
+fam:scale|Classical recovery in this family|Here the quadratic static equation makes twice the classical length equal to the nonextremality parameter. The magnetic example explains why this shortcut is restricted.
+fam:dipole|The static dipole|In four dimensions with this quadratic coefficient, the first nonconstant static transfer equals m. The factorial prefactor fixes the higher transfers.
+fam:orbit|The dimensionless damping ratio|The optical maximum gives Ωc, while a normalized curvature measures the squared ratio u. The radial derivatives here refer to y.
+fam:pair|The RN and KK pair|Knowing that the spacetime belongs to this pair lets the two leading observables fix the product without identifying the representative.
+fam:inverse|Closed two-number formula|Use the positive root in the subextremal range. At u = 1 the two representatives coincide. The extremal endpoint is excluded.
+fam:failure|Why two spacings fail in general|Within the larger four-charge family it is possible to keep both leading observables fixed while changing the horizon product.
+fam:absorption|Two low-frequency routes|The thermally weighted monopole route uses the absorption-area relation. The dipole ratio avoids supplying the temperature in this quadratic family.
+fam:ds|A different outer endpoint|In the stated de Sitter correspondence the horizon products change in the clock of the mode map. The asymptotically flat theorem does not apply.
+sec:quartic|Finite-order inversion|A monic quartic reduces the inverse problem to a finite calculation. Its inputs are limiting expansion coefficients, even when only a few of them are required.
+q:spec|Which numbers are used|The real correction X and the signed damping correction Y are affine in N². Two different overtone labels determine both coefficients of X.
+thm:quartic|Five numbers in four dimensions|Two leading spacings, two real corrections and one signed damping correction fix the product. At most three exterior metrics remain.
+q:invariants|Change of variables|The real data fix r, s and t. The intermediate C₀ still involves the unknown damping slope, which must be eliminated.
+q:delta|A dimensionless scale|This combination is positive for an admissible exterior. It packages the square of the unknown scale with the two measured spacings.
+q:one-damping|Use one damping correction|The denominator is positive even for the fundamental overtone. The division-free identity checked in Lean isolates the squared scale from this measurement.
+q:normal|Center the polynomial|Use a dimensionless variable about the maximum. The height and stationarity conditions force agreement of the first two Taylor terms in the scaled polynomials.
+q:scale|Where monicity enters|Fixing the leading coefficient removes a rescaling. The remaining shape parameters carry the dimensionless nonextremality.
+q:J0|Classical Taylor coefficients|The local residue expansion expresses derivatives of the first action in the unknown polynomial parameters. These coefficients also occur in the pole series.
+q:J2|The next action at the peak|The lower potential contributes alongside the shape of the principal barrier. Retaining both is essential to interpret the real correction.
+q:st|Two shape constraints|The real corrections constrain combinations of three local parameters. This leaves room for a family until the damping information is used.
+q:params|Reduction to a single unknown|Use the positive choice for c and require d to be positive. The original signed equation for a must still hold after solving the squared relation.
+q:cubic|Why three candidates|Elimination gives a cubic in a². Count only roots that pass the sign, positivity and single-maximum conditions after reconstruction.
+q:rebuild|Return to the radial coordinate|Each admissible root fixes the peak and the polynomial H. The physical checks apply on the entire exterior interval.
+q:B0|A relation for the intercept|Combining this with the damping slope separates the measured Y from the two auxiliary quantities that depend on δ.
+prop:quartic-Maxwell|One extra measurement|In this polynomial class a single independent vector correction resolves the remaining scalar ambiguity. This is stronger than the all-orders statement in the general class.
+q:probe|Local channel difference|The channel difference isolates the ratio of the squared horizon parameter to the peak value of P. The scalar inverse has already fixed its numerator.
+eq:flavors|Three lengths with different roles|Only the last two lengths enter symmetrically in this displayed profile. Swapping the first length with another can change the geometry.
+eq:flavor-ends|A preserved product|A different first length changes the mass and the sum of the other two changes the area. Surface gravity varies reciprocally, leaving m fixed.
+prop:three|Sharp threefold ambiguity|The three representatives can share exact scalar poles in the stated sector. Their raw transmissions can differ even when the thermally divided quantities agree.
+eq:swap|Connection identity|The compensating factors have no zeros or poles in the common positive-frequency sector. The relevant connection coefficients therefore have the same zeros there.
+fig:triple|Common peak height|On the left, the maxima occur at different radial positions. On the right, the raw flux ratios approach different limits at zero frequency.
+eq:embed-stu|Extracting the signed parameters|Use the positive square root at the outer horizon. If H(−m) is negative, the other two parameters are complex conjugates and the metric is unique.
+thm:classify|Counting the metrics|The five coefficients and the classical action germ each give the same list as the scalar poles. For a real triple, count distinct entries strictly below the sum of all three. Every such exchange preserves admissibility.
+eq:peak-cubic|Locating the photon sphere|The variable Y is the squared peak coordinate. This cubic rewrites the original inversion in a coordinate that makes the exchange symmetry visible.
+eq:peak-factor|A unique quartic at each peak|Stationarity makes the difference from P divided by the peak height vanish twice. Positivity of the residual quadratic rules out the wrong sign for a third root.
+eq:width-two|The second endpoint coefficient|The inner branch contributes only odd powers. The quadratic term at the other end recovers k₀, which fixes the remaining shape parameter using the local classical action.
+sec:cubic|A dimensional change|In five dimensions the lower degree of H removes a free shape coefficient. Estimating the required data from finitely many poles remains a separate problem.
+cu:class|Normalization in five dimensions|The factors four and eight are fixed by the coordinate and asymptotic normalization. Here the geometric product is 4m.
+cu:stu|Three-charge example|The cubic factors determine an unordered triple. Nonnegative offsets ensure an admissible example, including repeated charges.
+thm:cubic|Four numbers in five dimensions|The leading spacings and two real corrections now determine the metric. One real correction can leave a continuous ambiguity near distinct positive offsets.
+cu:data|Construct the discriminant|Interpolate X in N² first. The barred combinations use the five-dimensional angular normalization. Their difference measures the square of a local shape coefficient.
+cu:inverse|Recover the peak and product|The positive square root is selected by m greater than zero. Lean verifies the squared relation and the peak identity from the displayed local constraints.
+cu:restore|Reconstruct the cubic|The peak value, stationarity and curvature specify the first three Taylor terms. The prescribed leading coefficient supplies the last one.
+cu:condition|Sensitivity of the inversion|A small discriminant makes a fixed absolute error produce a large relative error. The frequency scale carries a different power in the two dimensions.
+thm:finite-fit|From coefficients to finite measurements|The estimate is for a fixed exterior, correct labels, separated scaled nodes and sufficiently small combined error. The constant need not be uniform over all metrics.
+cu:error|A tradeoff in degree|Increasing K suppresses truncation but magnifies component errors through the slope estimate. The two effects can favor different angular ranges.
+sec:obstructions|Stress tests for uniqueness|Finite jets can miss an analytic deformation. Infinitely many jets can miss a smooth deformation that is flat at the maximum.
+eq:conf|Change the radius and lapse together|A common conformal factor preserves the optical ratio and the unparametrized null rays. It changes the area through its horizon value.
+eq:confB|A hidden horizon change|The optical barrier and surface gravity stay fixed in this example. The scalar product is multiplied by the exponential of twice the deformation amplitude.
+eq:confV|Where the scalar can notice|The lower scalar potential involves the derivatives of the deformation. Making them vanish to high order hides the change from a finite local calculation.
+prop:finite|Any preassigned finite order|Choose a new analytic deformation for the order being tested. The pair may depend on that order, so this does not contradict all-orders uniqueness.
+prop:smooth|Beyond the analytic hypothesis|A single smooth pair agrees through all algebraic orders in the outgoing pole expansions. This claim leaves room for differences smaller than every inverse power.
+eq:flat|A flat perturbation|Every derivative vanishes at the maximum, although the function has value one at the horizon. Smoothness permits this behavior.
+prop:dec|Adding an energy inequality|Using a magnetic background with suitable stress inequalities preserves the obstruction even after mass and the leading charge coefficient are held fixed.
+prop:explicit-dec|A quantitative smooth example|Both effective sources obey the dominant energy condition. The temperature stays fixed while area and product decrease by 73/1369, about 5.33%. The characteristic test applies to the magnetic seed.
+eq:dec-cert|Two certified margins|The second inequality keeps a favorable second derivative. Rational upper bounds on 200 intervals certify both signs. The pointwise scan checks the stress calculation separately.
+sec:discussion|What remains open|Distinguish uniqueness in the analytic class from stability for a finite catalogue, and a permutation identity from a general statement about transmission probabilities.
+app:unmarked|Recovering missing labels|The input here is complete at large real part in every fixed damping strip. A short list of individual frequencies lacks that completeness.
+prop:unmarked|Angular and overtone labels|Known dimension fixes the shift in L. The asymptotic spacings then recover the large-degree labels from a complete single-field catalogue.
+lem:strip-trapping|Exclude extra sequences|Any sequence in the strip moving far to the right must approach the barrier energy on the scaled frequency axis.
+eq:strip-ratio|Relative damping becomes small|The strip bounds the imaginary part while the real part grows. After scaling, this limits how much nonreal energy can enter the estimates.
+eq:graph-form|Integrated outgoing equation|The distorted graph makes the endpoint contributions vanish. Integration by parts leaves a kinetic term and a potential term with different complex weights.
+eq:graph-bound|Localize to the barrier|Combining the real and imaginary parts controls the derivative. The sign of the remaining term rules out concentration away from the top.
+prop:merged|Both fields in one catalogue|In four dimensions the asymptotic channel split permits identification without supplied field labels. The complete-strip assumption still applies.
+app:checks|Independent numerical comparisons|These calculations test formulas, signs and normalization choices. The analytic conclusions rely on the proofs in the main text.
+app:flux|Direct wave comparison|Integrating the wave equation at real frequency provides a check independent of the complex pole calculation.
+app:mag-check|The missing normalization|The monopole has a closed form. At angular parameters 3/2 and 5/2, compare the displaced transmission calculation with a separate real-axis solution for γ = 2 and 7.
+app:cubic|A dimensional check|Independent five-dimensional computations test the angular shift, four-number inverse and sensitivity near repeated offsets.
+app:small|Finite-degree benchmark|The second grid improves noiseless truncation error and increases susceptibility to small coordinated measurement errors. Compare both grids in the guide.
+references|Sources|Citation links in the text jump to this bibliography. External source links require a connection only if you choose to open them.
+sec:distort|Analytic continuation|The outgoing problem is first posed above the real frequency axis. A single tilted contour then provides the common sector used for comparison.
+sec:width|Branch separation|Measure the difference of the two inverse radii at fixed height. Their sum would require additional information.
+sec:nled|Beyond quadratic P|The magnetic example changes the radial stress combination that fixes the second derivative of P. Its determinant also changes.
+sec:second|The second action|Look for the two different symmetric combinations of slopes. Together they determine each branch in the four-dimensional vector problem.
+sec:commutation|Static ambiguity|Changing a bound-state normalization preserves some spectral data. This example tests why the proof uses the second dynamical action.
+sec:one-damping|Eliminating the slope|The next term in the second action supplies one more linear constraint. It allows a single observed damping correction to fix δ.
+sec:triples|Examples attaining the bound|Each example has three distinct choices for the distinguished length b. Permuting the two remaining lengths keeps the profile fixed.
+sec:classify|The converse question|For admissible real monic quartics the forward transform exhausts the ambiguity. The sign of the sum of the two horizon parameters decides which exchanges work.
+sec:conditioning|Sensitivity|Separate the stability of the algebraic inverse from the sensitivity of the extrapolation used to estimate its inputs.
+sec:explicit-dec|Energy inequalities|The common temperature and fixed asymptotic coefficients make this pair a direct test of the role of analyticity.

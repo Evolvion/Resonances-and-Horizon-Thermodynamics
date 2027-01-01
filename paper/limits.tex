@@ -1,0 +1,144 @@
+\section{What the hypotheses exclude}\label{sec:obstructions}
+
+A useful test is to keep every unparametrized null geodesic and its
+Killing-time trajectory fixed. In four dimensions start
+with Schwarzschild of mass one. In the coordinate $\sigma$ one has
+\[
+ R_0=1+\cosh\sigma,\quad a_0=\tanh(\sigma/2),\quad
+ \eta_0=\sqrt{\sinh\sigma},\quad V_0=-\frac{1}{4\sinh^2\sigma}.
+\]
+Put $g=\operatorname{sech}^2(\sigma/2)$, so $g(0)=1$ and
+$g(\sigma_c)=2/3$. For a real function $v$ and a real parameter $\epsilon$
+take
+\begin{equation}\label{eq:conf}
+ R=R_0 e^{\epsilon v},\qquad a=a_0 e^{\epsilon v},\qquad
+ \dd\tau=R\,\dd\sigma .
+\end{equation}
+This multiplies the entire metric by $e^{2\epsilon v}$. If $v$ is
+even at zero, $v(0)=1$ and $v$ decays at infinity, then
+\begin{align}
+ U&=U_0,\qquad z=z_0,\qquad C_\infty=1/2,\qquad
+ \kappa_H=1/4,\qquad \mathcal B=e^{2\epsilon},\label{eq:confB}\\
+ V&=V_0+\epsilon(v''+\coth\sigma\,v')+\epsilon^2(v')^2 .
+ \label{eq:confV}
+\end{align}
+In particular the entire classical action $J_0$ is unchanged.
+These examples concern the geometric class. No matter equation of
+state is imposed.
+
+\begin{proposition}[Finite data within the analytic class]\label{prop:finite}
+For every finite expansion order, two analytic exteriors in
+Definition~\ref{def:class} can agree in the full classical action and in
+every fixed-overtone expansion through that order, yet have different
+$\mathcal B$.
+\end{proposition}
+
+\begin{proof}
+Take $v=g(3g-2)^K$ with $K$ a positive integer. Its value at the
+horizon is one and it vanishes to order $K$ at $\sigma_c$.
+It is holomorphic on a strip, with exponentially decaying derivatives at
+infinity. Equation~\eqref{eq:confV} shows that the change in $\mathsf W$
+vanishes to order at least $K-2$ at $z=0$. Each fixed coefficient in
+the transport calculation requires only a finite jet. To see the bound
+independently of $j$, the coefficient of degree $k$ in $u_r$ is determined
+by the right side of \eqref{eq:transport} through degree $k$ and the
+normalization at degree $j$ if $k\ge j$. The vanishing orders there are
+at least $\max(0,j-2r)$. To compute $e_{r+1}$ one needs the right side
+through degree $j$, so each step back costs at most two more degrees.
+More directly, if $\mathsf W-\mathsf W_0=O(z^d)$ with $d>2r$, then
+for $1\le k\le r$ the changes in the right side at step $k$ and in $u_k$
+are $O(z^{j+d-2(k-1)})$ by induction. This order exceeds $j$, so the
+residue fixing $e_{k+1}$ is unchanged. Choose $K$ sufficiently large
+and compare $\epsilon=0$ to any nonzero $\epsilon$ in \eqref{eq:confB}.
+\end{proof}
+
+The finite-jet and smooth formal obstructions were identified by
+Lobos and Rodulfo \cite{LR}. The next construction verifies equality
+to all algebraic orders for the \emph{actual} outgoing poles of a smooth
+example. The proof uses the fact that a flat function can admit two
+separate complex sectors even when it has no holomorphic germ at the
+joining point. The poles here are the poles of the radial Green kernel
+on compact real intervals continued from $\operatorname{Im}\omega>0$.
+We construct the continuation by matching the Cauchy data of the two
+outgoing solutions at $z=0$.
+
+\begin{proposition}[Smooth exteriors]\label{prop:smooth}
+If strip analyticity at the maximum is dropped, there exist smooth
+one-barrier exteriors with \eqref{eq:data} and different $\mathcal B$.
+\end{proposition}
+
+\begin{proof}
+Use \eqref{eq:conf} with
+\begin{equation}\label{eq:flat}
+ v=g\exp\!\left(1-\frac{1}{(3g-2)^2}\right)
+   \quad(\sigma\ne\sigma_c),\qquad v(\sigma_c)=0 .
+\end{equation}
+The function is even at the horizon, with $v(0)=1$, decays at infinity
+and is flat at the maximum. All the quantities in \eqref{eq:confB} are
+as stated. We justify using outgoing poles, since equality of formal
+coefficients alone would not ensure \eqref{eq:data}.
+
+In the unchanged tortoise coordinate $3g-2=c z+O(z^2)$ at $z=0$
+with $c$ real and nonzero. On each of the two narrow punctured sectors
+of Lemma~\ref{lem:distort}, with half-angle strictly less than $\pi/4$,
+$\operatorname{Re}(3g-2)^{-2}\ge c_1/|z|^2$ near the vertex.
+Consequently $\mathsf W-\mathsf W_0$ is holomorphic on each sector
+and $O_N(|z|^N)$ for every $N$ at the vertex, uniformly on slightly
+smaller sectors. At either end the earlier estimates still hold.
+The sectors can be made narrow enough on the intervening compact
+intervals to avoid any other zero of $3g-2$.
+
+Deform the two outgoing half-rays separately as in
+Lemma~\ref{lem:distort}, first stopping a positive distance from the
+vertex. In each punctured sector the solution vector
+$F=(Z,\partial_z Z)^\top$ obeys
+\[
+ \partial_z F=
+ \begin{pmatrix}
+ 0&1\\
+ \hbar^{-2}(\mathsf U-E)+\mathsf W&0
+ \end{pmatrix}F .
+\]
+For fixed $\hbar$ the matrix is bounded near the vertex, locally
+uniformly in $E$. Integrating from a short arc of fixed radius down
+each radial segment, Gronwall's inequality gives a uniform bound on
+$F$ and hence on $\partial_z F$. Radial limits therefore exist, and
+the difference between the values at any two angles on the same
+side is $O(r)$ on a circle of radius $r$. The limiting Cauchy data
+are independent of the angle on each side and holomorphic in $E$ by
+locally uniform convergence.
+
+For $\operatorname{Im} k>0$ these limits coincide with the corresponding
+real outgoing data. Their determinant thus continues the real Wronskian,
+and its zeros give the poles by the same Green kernel argument.
+On the tilted line the pairs $(Z,\partial_t Z)$ agree at zero exactly
+when the pairs $(Z,\partial_z Z)$ do, since the factor $e^{i\theta}$
+for the derivative is common to both halves. A function in $H^2$ on
+each half-line belongs to $H^2(\mathbb R)$ precisely when its value
+and first derivative match. This gives the same tilted domain and
+pole correspondence. The proof of Lemma~\ref{lem:isolate} requires
+only boundedness of the lower-order coefficient on the tilted line
+and applies unchanged.
+
+Finally use the Schwarzschild trial states $w_N$ in
+Proposition~\ref{prop:series}. For every integer $q\ge0$, the extra
+residual in the scaled equation satisfies
+\[
+ \frac{\|\hbar^2(\mathsf W-\mathsf W_0)w_N\|_2}
+      {\hbar\|w_N\|_2}
+ \le C_{q,N,j}\frac{\hbar^2\||t|^q e^{-ct^2/\hbar}\|_2}
+                       {\hbar\,\hbar^{j/2+1/4}}
+ =O_{q,N,j}(\hbar^{1+(q-j)/2}).
+\]
+Given any desired power, take $N$ and $q$ sufficiently large at fixed
+$j$ to bound both the original and the extra residual by that power.
+The projection estimate gives equality of the pole expansions in $E$,
+hence \eqref{eq:data} after taking the positive square root and
+dividing by $\hbar$. Equation~\eqref{eq:confB} gives unequal products.
+\end{proof}
+
+Proposition~\ref{prop:smooth} leaves room for differences smaller than
+every power of $1/L_\ell$. It makes no claim of exact isospectrality at
+finite $\ell$. The example keeps the surface gravity fixed while changing
+the area. The charged pair in Section~\ref{fam:examples} displays a
+different ambiguity, in which both factors change at fixed product.

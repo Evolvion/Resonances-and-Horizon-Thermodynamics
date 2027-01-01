@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Jan Vorel">
+  <title>Photon spheres · An interactive guide to black-hole resonances</title>
+  <meta name="description" content="Change the charge, switch fields and reconstruct a horizon product from photon-sphere data. An interactive guide to the article by Jan Vorel.">
+  <link rel="stylesheet" href="guide/core.css">
+  <link rel="stylesheet" href="guide/labs.css">
+  <script defer src="guide/data.js"></script>
+  <script defer src="guide/labs.js"></script>
+</head>
+<body id="start">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="frame bar">
+    <a class="brand" href="index.html#start" aria-label="Photon spheres, guide home"><svg width="35" height="35" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="13" fill="currentColor"/><circle cx="21" cy="21" r="17" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="21" cy="21" rx="22" ry="6.8" transform="rotate(-25 21 21)" fill="none" stroke="#c4823e" stroke-width="2.2"/></svg>Photon spheres</a>
+    <nav aria-label="Main"><a href="index.html" aria-current="page">Interactive guide</a><a href="letter.html">Article</a><a href="lean.html">Checks</a></nav>
+    <a class="pdf" href="Resonances-and-Horizon-Thermodynamics.pdf">Paper PDF <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="main">
+<section class="hero frame">
+  <div class="opening">
+    <div class="eyebrow"><span></span> An interactive research guide</div>
+    <h1>Can two black holes <em>sound the same?</em></h1>
+    <p class="dek">Two black holes can have different horizon areas and temperatures, yet share the same scalar resonances. Change the charge to see what the frequencies leave undecided.</p>
+    <div class="links"><a class="button" href="#fields">Explore the result <span>↓</span></a><a href="letter.html">Read the article →</a></div>
+    <p class="credit">Jan Vorel <span>·</span> Mathematical physics <span>·</span> 1 January 2027</p>
+  </div>
+  <div class="cosmos">
+    <div class="sky-head"><span>Horizon radii <b>·</b> same scale</span><span>M = G₄ = 1</span></div>
+    <canvas id="orbits" width="1000" height="454" role="img" aria-label="Two horizon disks compared at the same scale"></canvas>
+    <div class="names"><div>Reissner–Nordström</div><div>Kaluza–Klein</div></div>
+    <div class="twin table-num" aria-live="polite">
+      <div><small>Area</small><span id="area1"></span><small>Temperature</small><span id="temp1"></span></div>
+      <div><small>Area</small><span id="area2"></span><small>Temperature</small><span id="temp2"></span></div>
+    </div>
+    <div class="common"><span></span><div>Shared <i>TS</i> <output id="product"></output></div><span></span></div>
+    <div class="charge">
+      <label for="q">Charge ratio <i>|Q| / M</i></label><output id="q-value" for="q"></output>
+      <input id="q" type="range" min="0" max="0.995" step="0.005" value="0.985">
+      <button type="button" data-q="0">Uncharged</button><button type="button" data-q="0.995">Near extremality</button>
+    </div>
+  </div>
+</section>
+<nav class="chapters" aria-label="Guide chapters">
+  <div class="frame"><a href="#fields">01 &nbsp; Two fields</a><a href="#inverse">02 &nbsp; The proof</a><a href="#triple">03 &nbsp; Three metrics</a><a href="#cubic">04 &nbsp; Five dimensions</a><a href="#noise">05 &nbsp; Noise</a><a href="#limits">06 &nbsp; Limits</a><a href="#map">07 &nbsp; Results</a></div>
+</nav>
+<noscript><p class="frame">Enable JavaScript for the experiments. The complete <a href="letter.html">article</a> and <a href="Resonances-and-Horizon-Thermodynamics.pdf">PDF</a> are readable without it.</p></noscript>
+<section id="fields" class="chapter frame">
+  <div class="essay">
+    <div class="minor">01 &nbsp; / &nbsp; Two fields</div>
+    <h2>Which part of the horizon can we hear?</h2>
+    <p>A photon sphere traps light on an unstable circular orbit. At large angular degree, the spacing of ringing frequencies gives the orbital frequency Ω<sub>c</sub>. The spacing in damping gives the instability rate λ<sub>c</sub>.</p>
+    <p>Globlek’s charged pair shares scalar pole locations in the common positive-frequency sector. The disks above compare areal radii on the same scale. The shared parameter M is the mass of the Reissner–Nordström representative.</p>
+    <p>In four dimensions the geometric product is <i>ℬ = κ<sub>H</sub>R<sub>h</sub>²</i>. With the area law, <i>TS = ℬ / (2G₄)</i>. An independent Maxwell field can tell the two geometries apart.</p>
+    <div class="refs"><a href="letter.html#fam-pair">Proposition 13</a><a href="letter.html#eq-probeSplit">Equation 39</a><a href="letter.html#thm-probes">Theorem 3</a></div>
+  </div>
+  <div class="lab">
+    <div class="lab-top"><h3>Switch the probe</h3><div class="tabs" id="probe"><button type="button" data-value="scalar" aria-pressed="true">Scalar</button><button type="button" data-value="maxwell" aria-pressed="false">Test Maxwell</button></div></div>
+    <label class="control" for="field-q">Charge ratio <i>|Q| / M</i> <output id="field-charge" for="field-q"></output></label>
+    <input id="field-q" type="range" min="0" max="0.995" step="0.005" value="0.985">
+    <div class="columns numbers"><div><small>Ω<sub>c</sub></small><output id="freq"></output></div><div><small>λ<sub>c</sub></small><output id="damping"></output></div><div><small>u = (λ<sub>c</sub>/Ω<sub>c</sub>)²</small><output id="ratio"></output></div></div>
+    <div class="plot" id="split-chart"></div>
+    <div class="key-line"><span>Scaled energy gap &nbsp; Δe₂ / U<sub>c</sub></span><output id="gap"></output></div>
+    <p class="answer" id="probe-answer" aria-live="polite"></p>
+    <details><summary>Derive TS from the two leading spacings</summary>
+      <p>Use the RN orbit radius <i>r<sub>c</sub> = (3M + √(9M² − 8Q²)) / 2</i>. Then <i>u = 1 − 2Q²/r<sub>c</sub>²</i> and <i>Ω<sub>c</sub>² r<sub>c</sub>² = (1 + u)/6</i>. Eliminating the radius yields</p>
+      <p class="mathline">TS = (1 + u)√(2u − 1) / (12√3 G₄ Ω<sub>c</sub>) = <output id="orbit-ts"></output></p>
+      <p>The formula assumes membership in this pair. In the full four-charge family the same two leading observables can occur with different products. See <a href="letter.html#fam-failure">Proposition 14</a>.</p>
+    </details>
+  </div>
+</section>
+<section id="inverse" class="band">
+  <div class="frame">
+    <div class="chapter">
+      <div class="essay">
+        <div class="minor">02 &nbsp; / &nbsp; The proof</div>
+        <h2>From the barrier to the horizon</h2>
+        <p>Fix the spacetime dimension and the clock at infinity. Assume a static, spherical, asymptotically flat exterior with a nonextremal horizon, one nondegenerate optical maximum and the analytic conditions in <a href="letter.html#def-class">Definition 1</a>.</p>
+        <p>In this class the complete large-degree scalar expansions determine ℬ = κ<sub>H</sub>R<sub>h</sub><sup>D−2</sup>. The proof follows the data from a small region near the maximum to the two ends of the exterior.</p>
+        <div class="refs"><a href="letter.html#thm-main">Theorem 1</a><a href="letter.html#st-uniqueness">Theorem 2</a><a href="letter.html#thm-ratios">Theorem 4</a></div>
+      </div>
+      <div class="walk">
+        <div id="steps" class="steps" aria-label="Proof steps">
+          <button type="button" data-value="0" aria-pressed="true">1<span>Poles</span></button>
+          <button type="button" data-value="1" aria-pressed="false">2<span>Actions</span></button>
+          <button type="button" data-value="2" aria-pressed="false">3<span>Limits</span></button>
+          <button type="button" data-value="3" aria-pressed="false">4<span>Determinant</span></button>
+          <button type="button" data-value="4" aria-pressed="false">5<span>Horizon</span></button>
+        </div>
+        <div class="step" aria-live="polite"><h3 id="step-title"></h3><p class="mathline" id="step-math"></p><p id="step-prose"></p><div class="lab-top"><a id="step-link" href="letter.html#eq-data"></a><button type="button" id="step-next">Next step →</button></div></div>
+      </div>
+    </div>
+    <section class="mag">
+      <div><h3>Does the length alone suffice?</h3>
+        <p>For quadratic static equations in four dimensions, ℬ = 2C<sub>∞</sub>. Pick a magnetic coupling γ from Appendix B.6 and test that shortcut against the determinant formula. The table uses rounded values at M = 1 and Q² = ¾.</p>
+        <div class="tabs" id="mag-choice" aria-label="Magnetic coupling"><button type="button" data-value="0" aria-pressed="false">γ = 0</button><button type="button" data-value="1" aria-pressed="false">0.1</button><button type="button" data-value="2" aria-pressed="true">2</button><button type="button" data-value="3" aria-pressed="false">7</button></div>
+        <details class="caveat"><summary>Why distinguish γ = 2 and γ = 7?</summary>
+          <p>One magnetic polarization has angular factor χ = (1 − 6γX) / (1 − 2γX), with X = Q²/(2r⁴). For these parameters the threshold is γ ≈ 2.400039. At γ = 2 the factor stays positive outside the horizon. At γ = 7 it is negative between r ≈ 1.56223 and 1.99214. The dominant energy condition alone does not ensure hyperbolicity. See <a href="letter.html#sec-nled">Section 8.4</a>.</p>
+        </details>
+      </div>
+      <div>
+        <div class="key-line"><span>Length alone &nbsp; 2C<sub>∞</sub></span><output id="mag-length"></output></div>
+        <div class="key-line"><span>With determinant &nbsp; πC<sub>∞</sub> / a<sub>s</sub>(½)</span><output id="mag-det"></output></div>
+        <div class="key-line"><span>From geometry &nbsp; κ<sub>H</sub> R<sub>h</sub>²</span><output id="mag-geom"></output></div>
+        <div class="key-line"><span>Magnetic factor at the horizon &nbsp; χ<sub>h</sub></span><output id="mag-chi"></output></div>
+        <p id="mag-note" class="answer" aria-live="polite"></p>
+        <details class="caveat" id="higher-modes"><summary>Check the two higher angular modes</summary>
+          <p>The monopole has a closed form. Here the last column compares a displaced contour with an independent real solution at step 0.001. The differences are numerical diagnostics.</p>
+          <div class="data-table"><table><thead><tr><th>L</th><th>a<sub>s</sub>(L)</th><th>Absolute difference</th></tr></thead><tbody id="higher-values"></tbody></table></div>
+        </details>
+        <a href="letter.html#app-mag-check" class="arrow">See the independent calculation →</a>
+      </div>
+    </section>
+  </div>
+</section>
+<section class="chapter frame" id="triple">
+  <div class="essay">
+    <div class="minor">03 &nbsp; / &nbsp; Four dimensions</div>
+    <h2>One scalar spectrum, three geometries</h2>
+    <p>In the monic quartic family, two leading spacings, two real corrections and one damping correction determine the same list of metrics as the full scalar poles in a common positive-frequency sector. There can be as many as three.</p>
+    <p>With real parameters, choose a first entry <i>b</i>. The other two, <i>p</i> and <i>q</i>, must have a positive sum. Then R<sub>h</sub>² = m(p + q) and κ<sub>H</sub> = 1/(p + q). Here <i>m = 1</i>. Try the signed example and move the third parameter through −1.</p>
+    <p>Each allowed permutation also preserves Γ<sub>ℓ</sub> / (1 − e<sup>−ω/T</sup>). The raw transmission can distinguish the metrics. A single measurement of mass, horizon area or temperature also selects one representative.</p>
+    <div class="refs"><a href="letter.html#thm-quartic">Theorem 7</a><a href="letter.html#prop-three">Proposition 17</a><a href="letter.html#thm-classify">Theorem 8</a></div>
+  </div>
+  <div class="lab">
+    <div class="lab-top">
+      <label for="orbit-choice">Quartic example</label>
+      <select id="orbit-choice"><option value="55">6, 7, 8 · Figure 1</option><option value="84">8, 9, 10 · four charges</option><option value="20">1, 2, q · signed</option><option value="unique">H(−m) &lt; 0 · unique</option></select>
+    </div>
+    <div id="sign-test" hidden>
+      <label class="control" for="signed-q">Third parameter q <output id="signed-number" for="signed-q"></output></label>
+      <input id="signed-q" type="range" min="-1.75" max="3" step="0.05" value="-0.5">
+      <div class="range-ends"><button type="button" data-sign="-1.5">Wrong sign</button><button type="button" data-sign="-0.5">Three metrics</button><button type="button" data-sign="2">Repeated entry</button></div>
+      <p class="sign-message" id="sign-message" aria-live="polite"></p>
+    </div>
+    <div class="tabs" id="triple-mode"><button type="button" data-value="profile" aria-pressed="true">Optical potential</button><button type="button" data-value="raw" aria-pressed="false">Raw flux</button><button type="button" data-value="weighted" aria-pressed="false">Thermal ratio</button></div>
+    <div id="triple-plot" class="plot"></div>
+    <label class="control" for="slice"><span id="slice-axis">Position σ</span><output id="slice-read" for="slice"></output></label>
+    <input id="slice" type="range" min="0" max="500" step="1" value="140">
+    <div class="data-table"><table><thead><tr><th>b</th><th>R<sub>h</sub>²</th><th>κ<sub>H</sub></th><th>ℬ</th><th id="slice-column">U / U<sub>c</sub></th></tr></thead><tbody id="triples"></tbody></table></div>
+    <p class="answer" id="triple-answer" aria-live="polite"></p>
+    <details><summary>What does the converse prove?</summary><p>Use v = m cosh σ and H = R⁴. If H(−m) &lt; 0 the metric is unique. Otherwise each distinct entry strictly below the sum of the three gives one allowed metric. The sign test also guarantees a single exterior maximum. The same list follows from the classical action germ with its height.</p><p>For (1, 2, q) we use k₀ = 20. Through the whole slider range, the original profile with b = 1 is admissible. In <a href="letter.html#eq-flavors">equation (86)</a> the negative term has magnitude at most 225/64 and its second derivative has magnitude at most 225/128, less than 2. A negative first entry means negative ADM mass. This signed example imposes no energy condition. The single-metric example uses H(v) = v(v + 2)³.</p></details>
+  </div>
+</section>
+<section class="band" id="cubic"><div class="chapter frame">
+  <div class="essay">
+    <div class="minor">04 &nbsp; / &nbsp; Five dimensions</div>
+    <h2>One fewer coefficient fixes the metric</h2>
+    <p>Here the radial polynomial is cubic. The first real correction to the frequency is <i>X<sub>N</sub> = A₀ + A₂N²</i>, with <i>N = j + ½</i>. Two overtone values fix its intercept and slope.</p>
+    <p>Change an offset or the scale. The calculator finds the photon sphere, computes the two spacings and two real corrections, then passes just those four numbers to the inverse.</p>
+    <p>Try withholding one overtone. Near distinct positive offsets, a continuous family can then fit the remaining information while the product varies.</p>
+    <div class="refs"><a href="letter.html#thm-cubic">Theorem 9</a><a href="letter.html#cu-restore">Equation 97</a><a href="lean.html#cubicProduct">Lean check</a></div>
+  </div>
+  <div class="lab">
+    <div class="lab-top"><h3>Reconstruct a cubic</h3><button class="link-button" id="cubic-reset" type="button">Reset</button></div>
+    <div class="sliders">
+      <div><label for="cm">Scale m <output for="cm"></output></label><input id="cm" type="range" min="0.2" max="2" step="0.05" value="0.5"></div>
+      <div><label for="cq1">Offset q₁ <output for="cq1"></output></label><input id="cq1" type="range" min="0" max="5" step="0.1" value="0.3"></div>
+      <div><label for="cq2">Offset q₂ <output for="cq2"></output></label><input id="cq2" type="range" min="0" max="5" step="0.1" value="1.7"></div>
+      <div><label for="cq3">Offset q₃ <output for="cq3"></output></label><input id="cq3" type="range" min="0" max="5" step="0.1" value="4.2"></div>
+    </div>
+    <div id="overtone" class="tabs"><button type="button" data-value="one" aria-pressed="false">j = 0 only</button><button type="button" data-value="two" aria-pressed="true">j = 0 and 1</button></div>
+    <div class="numbers columns four"><div><small>Ω</small><output id="c-om"></output></div><div><small>λ<sub>c</sub></small><output id="c-lam"></output></div><div><small>X<sub>½</sub></small><output id="c-x"></output></div><div><small>X<sub>3/2</sub></small><output id="c-y"></output></div></div>
+    <div class="key-line"><span>Input geometry &nbsp; 4m</span><output id="c-true"></output></div>
+    <div class="key-line accent"><span>Recovered ℬ</span><output id="c-fit"></output></div>
+    <p id="c-answer" class="answer" aria-live="polite"></p>
+    <details><summary>Inspect the recovered polynomial</summary><p id="c-poly" class="mathline"></p><p>The inverse also gives the peak location v<sub>c</sub>. Substitution into <a href="letter.html#cu-restore">equation (97)</a> fixes the cubic everywhere, including at the horizon.</p></details>
+  </div>
+</div></section>
+<section class="chapter frame" id="noise">
+  <div class="essay">
+    <div class="minor">05 &nbsp; / &nbsp; Finite measurements</div>
+    <h2>Small errors can grow with angular degree</h2>
+    <p>Theorems about exact expansion coefficients have a practical limitation. Estimating a slope in 1/L² magnifies the measurement errors as the degrees increase.</p>
+    <p>Repeat the four-dimensional fit from Appendix B.8. Each grid uses twelve real components of computed scalar poles. The perturbation changes their relative values along the signs of the local sensitivity gradient.</p>
+    <p>This is a deliberately sensitive direction. It gives a reproducible stress test, without prescribing a statistical model for experimental noise.</p>
+    <div class="refs"><a href="letter.html#thm-finite-fit">Theorem 10</a><a href="letter.html#app-small">Appendix B.8</a><a href="checks/check_low_degree.py">Source ↗</a></div>
+  </div>
+  <div class="lab">
+    <div class="lab-top"><label for="model">Geometry</label><select id="model"><option value="rn">Reissner–Nordström</option><option value="stu">Four charges</option><option value="dec">Quartic · k₀ = 55</option></select></div>
+    <label for="ppm" class="control">Relative perturbation <output id="ppm-val" for="ppm"></output></label>
+    <input type="range" id="ppm" min="0" max="1" step="0.01" value="1">
+    <div class="range-ends"><button type="button" data-ppm="0">No noise</button><button type="button" data-ppm="1">One part per million</button></div>
+    <div id="noise-plot" class="plot"></div>
+    <div class="data-table"><table><thead><tr><th>Degrees ℓ</th><th>Original ℬ fit</th><th>New fit</th><th>Shift</th></tr></thead><tbody id="fits"></tbody></table></div>
+    <p id="fit-note" class="answer" aria-live="polite"></p>
+    <details><summary>Inspect the measured inputs</summary>
+      <p>Entries are unperturbed continued-fraction values. Each sign shows the direction of relative change of that component.</p>
+      <div class="data-table"><table><thead><tr><th>ℓ</th><th>Re ω₀</th><th>Re ω₁</th><th>Im ω₀</th></tr></thead><tbody id="samples"></tbody></table></div>
+    </details>
+  </div>
+</section>
+<section class="band" id="limits"><div class="chapter frame">
+  <div class="essay">
+    <div class="minor">06 &nbsp; / &nbsp; Counterexamples</div>
+    <h2>Why analyticity matters</h2>
+    <p>In the first two examples start with Schwarzschild at unit mass. Multiply both the lapse and the radius by e<sup>εv</sup>. The optical potential U, its peak and the surface gravity stay fixed. The product changes to e<sup>2ε</sup>.</p>
+    <p>The scalar field also senses derivatives of the deformation. An analytic function can hide a change from any preassigned finite set of derivatives. A smooth function flat at the maximum can hide it at every order.</p>
+    <p>Matching every asymptotic coefficient still allows differences smaller than every inverse power. The smooth example makes no claim of exact pole equality.</p>
+    <p>Choose <strong>Energy bounds</strong> to inspect a separate pair with the same temperature, mass and asymptotic charge coefficient. The area decreases by 73/1369, about 5.33%, while both effective sources obey the dominant energy condition.</p>
+    <div class="refs"><a href="letter.html#prop-finite">Proposition 18</a><a href="letter.html#prop-smooth">Proposition 19</a><a href="letter.html#prop-explicit-dec">Energy conditions</a></div>
+  </div>
+  <div class="lab">
+    <div class="lab-top"><h3>Deform the exterior</h3></div>
+    <div id="smooth" class="tabs"><button type="button" data-value="analytic" aria-pressed="false">Analytic · K = 8</button><button type="button" data-value="flat" aria-pressed="true">Smooth · flat</button><button type="button" data-value="cert" aria-pressed="false">Energy bounds</button></div>
+    <div id="limit-plot" class="plot"></div>
+    <div id="ordinary-controls">
+      <label class="control" for="epsilon">Amplitude ε <output id="eps-val" for="epsilon"></output></label>
+      <input type="range" id="epsilon" min="-0.15" max="0.15" step="0.005" value="0.08">
+      <div class="key-line"><span>Surface gravity</span><output>0.25000</output></div>
+    </div>
+    <div id="bounds-controls" hidden>
+      <label class="control" for="interval">Interval j <output id="index-val" for="interval"></output></label>
+      <input type="range" id="interval" min="0" max="199" step="1" value="185">
+      <div class="range-ends"><button type="button" data-bound="0">Radial maximum</button><button type="button" data-bound="1">Transverse maximum</button></div>
+      <div class="key-line"><span><span class="swatch" style="--swatch:#08645d"></span>Radial upper bound</span><output id="radial-bound"></output></div>
+      <div class="key-line"><span><span class="swatch" style="--swatch:#b15426"></span>Transverse upper bound</span><output id="transverse-bound"></output></div>
+    </div>
+    <div class="key-line"><span>Product relative to the original</span><output id="conf-b"></output></div>
+    <p id="limit-answer" class="answer" aria-live="polite"></p>
+    <details id="ordinary-details"><summary>What is plotted?</summary><p>The horizontal variable is the compact coordinate x = 1 − g, with g = sech²(σ/2). The plot shows R/R₀ = exp(εv). The analytic choice is v = g(3g − 2)⁸. The flat choice is <a href="letter.html#eq-flat">equation (103)</a>. These illustrative deformations impose no matter equation.</p></details>
+    <details id="bounds-details" hidden><summary>How can a finite check prove the signs?</summary><p>In <a href="letter.html#eq-dec-cert">equation (104)</a> divide each left side by its positive right side. The two upper bounds must stay below 1. Each value bounds a whole interval of w between the photon sphere at 0 and the horizon at 1. The curve shows the 200 interval bounds, rounded upward to six decimals.</p><p>The seed has horizon radius 1.18, Q² = 0.999 and χ ≥ 57/685. Its deformed partner has radius 36/37 times the original. The proof checks the Einstein stress tensors of both metrics. It assumes no common matter Lagrangian. <a href="checks/check_geometry.py">Inspect the exact rational calculation ↗</a></p></details>
+  </div>
+</div></section>
+<section class="frame" id="map">
+  <div class="chapter">
+    <div class="essay">
+      <div class="minor">07 &nbsp; / &nbsp; Results</div>
+      <h2>How much geometry follows?</h2>
+      <p>Assume the analytic exterior of Definition 1 and complete photon-sphere expansions at every fixed overtone in common physical units. Choose the independently observed fields and any extra information.</p>
+      <p>The weak energy criterion assumes the Einstein equations, zero cosmological constant and the normalization of Theorem 5. The bound Ξ ≤ 1 itself only needs the radial null condition and nonnegative horizon density under those same background assumptions.</p>
+      <div class="refs"><a href="letter.html#thm-area">Theorem 5</a><a href="letter.html#thm-metric">Theorem 6</a><a href="letter.html#prop-merged">Unlabeled poles</a></div>
+    </div>
+    <div class="lab">
+      <div class="lab-top"><label for="dimension">Spacetime dimension</label><select id="dimension"><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7 or higher</option></select></div>
+      <label class="choice"><input type="checkbox" checked disabled> Neutral massless scalar</label>
+      <label class="choice"><input id="vector" type="checkbox"> Independent transverse Maxwell field</label>
+      <label class="choice"><input id="stress" type="checkbox"> Radial condition &nbsp; dR/dτ = a</label>
+      <label class="choice"><input id="wec" type="checkbox"> Weak energy hypotheses and Ξ = 1</label>
+      <label class="choice" id="tail-row" hidden><input id="tails" type="checkbox"> Sufficient falloff or no common exceptional zero</label>
+      <div id="conclusion" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="catalogue">
+    <div class="minor">Reading paths</div>
+    <details><summary>The ten theorems</summary>
+      <ol class="theorems">
+        <li><a href="letter.html#thm-main">The scalar horizon product</a></li><li><a href="letter.html#st-uniqueness">Uniqueness from the trace sequence</a></li>
+        <li><a href="letter.html#thm-probes">Separate area and temperature</a></li><li><a href="letter.html#thm-ratios">Recover transfers by scattering</a></li>
+        <li><a href="letter.html#thm-area">Area bounds and vacuum rigidity</a></li><li><a href="letter.html#thm-metric">Recover the metric from two fields</a></li>
+        <li><a href="letter.html#thm-quartic">Four-dimensional quartics</a></li><li><a href="letter.html#thm-classify">The converse to flavor exchange</a></li>
+        <li><a href="letter.html#thm-cubic">Five-dimensional cubics</a></li><li><a href="letter.html#thm-finite-fit">Error of finite-degree extrapolation</a></li>
+      </ol>
+    </details>
+    <details><summary>What counts as spectral data?</summary>
+      <p>The input is the expansion of the positive-frequency photon-sphere poles as angular degree ℓ grows, separately at fixed overtone j. For some labeled sequences a sparse subset suffices. Recognition without labels uses a complete catalogue in every bounded damping strip sufficiently far to the right. In four dimensions the combined catalogue can even omit field labels. See <a href="letter.html#app-unmarked">Appendix A</a>.</p>
+    </details>
+    <details><summary>What changes in a scattering experiment?</summary>
+      <p>At low real frequency take the ratio of a partial transmission probability to the monopole probability. Dividing by the correct power of frequency and taking a square root gives a static transfer after normalization. An unbounded sequence of degrees then gives ℬ. For the quadratic four-dimensional case the dipole alone gives ℬ = 3 lim<sub>ω→0</sub> √(Γ₁/Γ₀) / ω. See <a href="letter.html#eq-thresholdH">equation (42)</a> and <a href="letter.html#fam-absorption">equation (71)</a>.</p>
+    </details>
+    <details><summary>Which cases remain outside the result?</summary>
+      <p>Rotation, extremal horizons and cosmological outer boundaries change the separation or endpoint problem. The conversion from geometry to TS needs an entropy law. An exact common determinant zero in the specified higher-dimensional range leaves the slow-decay case open. See the <a href="letter.html#sec-discussion">discussion</a>.</p>
+    </details>
+  </div>
+</section>
+</main>
+<footer><div class="frame"><div class="minor">The article · Jan Vorel</div>
+  <h2>What Photon-Sphere Resonances Determine About Black-Hole Geometry and Thermodynamics</h2>
+  <div class="links"><a href="letter.html">Read the article →</a><a href="Resonances-and-Horizon-Thermodynamics.pdf">PDF ↗</a><a href="lean.html">Algebra and checks →</a><a href="#start">Back to top ↑</a></div>
+</div></footer>
+</body>
+</html>

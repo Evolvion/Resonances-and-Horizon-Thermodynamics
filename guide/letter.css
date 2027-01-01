@@ -1,0 +1,125 @@
+/* Native MathML stays selectable. Only long displays and tables scroll locally. */
+:root {--tools:51px;scroll-padding-top:calc(var(--tools) + 1.2rem)}
+body {background:#fffefa}
+.read-tools {display:flex;align-items:center;gap:12px;padding:0 3vw;background:var(--paper);height:var(--tools);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:8}
+.read-tools button {border:none;padding:.45rem .68rem;color:var(--teal);font-size:.84rem;white-space:nowrap}
+.read-tools [aria-expanded=true] {background:#dce9e3}
+#trail {font-size:.825rem;text-align:center;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--slate)}
+kbd {border:1px solid var(--rule);padding:2px 6px;font-size:.73rem;border-radius:4px;margin-left:4px}
+.track {position:absolute;inset:auto 0 -1px 0}
+#progress {background:var(--teal);height:2px}
+.reading {display:grid;--l:0px;--r:0px;grid-template-columns:var(--l) minmax(0,1fr) var(--r);max-width:1710px;margin:auto}
+.show-outline .reading {--l:clamp(241px,20vw,311px)}
+.show-notes .reading {--r:clamp(266px,21vw,322px)}
+#outline,#inspector {display:none;position:sticky;top:var(--tools);align-self:start;max-height:calc(100dvh - var(--tools));overflow:auto;padding:2rem clamp(17px,1.8vw,33px) 2.8rem;scrollbar-width:thin;scrollbar-color:#b9c9c4 transparent}
+#outline {grid-column:1;border-right:1px solid var(--rule);overscroll-behavior:contain}
+.show-outline #outline,.show-notes #inspector {display:block}
+#outline a {display:grid;grid-template-columns:1.55rem 1fr;gap:3px;font-size:.86rem;font-weight:550;line-height:1.43;text-decoration:none;padding:.33rem .36rem;color:var(--text);border-left:2px solid transparent;letter-spacing:-.012em}
+#outline a span {color:var(--teal);font-variant-numeric:tabular-nums}
+#outline a.level-2 {margin-top:.5rem}
+#outline a.level-3 {font-weight:400;font-size:.795rem;color:var(--slate);grid-template-columns:2rem 1fr}
+#outline a[aria-current],#outline a:hover {color:var(--teal);border-left-color:var(--teal);background:var(--pale)}
+#outline .minor {padding-left:6px}
+#paper {grid-column:2;width:100%;max-width:900px;min-width:0;margin-inline:auto;padding:3rem clamp(30px,3.8vw,64px) 3.75rem;font:400 clamp(18px,1.38vw,21px)/1.62 var(--serif);font-size:calc(clamp(18px,1.38vw,21px) * var(--reading-scale,1));color:#1d333e;overflow-wrap:break-word}
+#paper>* {font-size:var(--reading-size,1em)}
+#paper p {color:inherit;line-height:1.62}
+#paper p+p {margin-top:.8em}
+#paper #abstract {font-size:.94em;margin:2.1rem 0 3rem}
+#paper h1 {margin:0 0 .55em;font-size:clamp(32px,2.85vw,48px);line-height:1.15;letter-spacing:-.028em;text-align:center;text-wrap:balance}
+#paper .author {text-align:center;font-size:1.1em;line-height:1.55}
+#paper .author a {display:block;width:fit-content;margin:auto;font:400 .9rem/1.6 var(--sans)}
+#paper .author time {display:block;margin-top:.45rem;font-size:.85em}
+#paper h2 {border-top:1px solid var(--rule);margin:2.15em 0 .66em;padding-top:.82em;font-size:1.87em;letter-spacing:-.038em;line-height:1.15}
+#paper #abstract h2 {font:600 .77rem/1.25 var(--sans);text-transform:uppercase;letter-spacing:.13em;color:var(--teal);border:0;padding:0;margin:0 0 .85rem}
+#paper h3 {margin:1.65em 0 .75em;font-size:1.35em;line-height:1.28}
+#paper h2 a,#paper h3 a {margin-right:.25em}
+#paper a {text-decoration:none}
+#paper a:hover {text-decoration:underline}
+#paper .marker {color:var(--teal);font-variant-numeric:lining-nums}
+#paper .formula {display:flex;align-items:center;gap:.45rem;max-width:100%;padding:.4em 0;margin:.38em 0}
+#paper .scroll-math {flex:1;overflow:auto;min-width:0;padding:.3em .16em;scrollbar-width:thin}
+#paper math[display=block] {width:max-content;margin:auto;min-width:0;font-size:.97em}
+#paper math[display=inline] {font-size:.98em;max-width:100%;overflow-x:auto;vertical-align:baseline}
+#paper .formula .marker {font:500 .93rem var(--sans);padding:.45rem .15rem;white-space:nowrap}
+#paper .statement {background:#edf4ef;border-left:3px solid #337c72;margin:1.45em 0 1.15em;padding:1.1em 1.2em}
+#paper .statement h4 {font:550 .98rem/1.55 var(--sans);color:var(--ink);margin:0 0 .6em}
+#paper .theorem {background:#e2f0eb;border-left-color:#08655e}
+#paper .remark,#paper .definition {background:#f7f2e7;border-left-color:#bc8d4c}
+#paper .proof {margin:1.2em 0 1.9em}
+#paper .proof h4 {font:italic 600 1em var(--serif);margin-bottom:.55em}
+#paper .qed {display:block;text-align:right;font-size:1.15em;color:var(--teal)}
+#paper .scroll-table {overflow:auto;margin:1.15em 0;scrollbar-width:thin}
+#paper table {font:400 .82em/1.45 var(--sans);text-align:left}
+#paper th {border-top:1.5px solid var(--teal);border-bottom:1px solid #628780;color:var(--teal)}
+#paper td,#paper th {padding:.6em;vertical-align:top}
+#paper tr:last-child td {border-color:#628780}
+#paper tr:nth-child(even) {background:#f3f6f1}
+#paper #table-1 table {min-width:510px}
+#paper #table-1 td:last-child {white-space:nowrap}
+#paper #table-1 td:first-child {width:39%}
+#paper ol {padding-left:1.4em}
+#paper li {padding-left:.4em}
+#paper li+li {margin-top:.6em}
+#paper figure {margin:1.85em 0;font:400 .86em/1.6 var(--sans);overflow:auto}
+#paper figure svg {display:block;width:100%;min-width:510px;margin-bottom:1em}
+#paper .references {font-size:.88em}
+#paper .references li::marker {color:var(--teal)}
+#paper .back {font:500 .9rem var(--sans)}
+#paper .inspected,#paper :target {background-color:#fff1cf;box-shadow:0 0 0 4px #fff1cf}
+#paper :target .inspected {box-shadow:none}
+#paper #abstract.inspected,#paper #abstract:target {background:none;box-shadow:none}
+#inspector {grid-column:3;border-left:1px solid var(--rule);background:var(--paper);padding-top:1.7rem;min-height:calc(100dvh - 130px)}
+.note-top,.step-controls {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.note-top .minor {margin:0}
+.note-top button {font-size:1.35rem;line-height:1;border:none;padding:.35rem .48rem}
+#target-title {font-size:1.45rem;font-weight:400;line-height:1.24;letter-spacing:-.025em;margin:.9rem 0 .72rem}
+#target-note {font-size:.88rem;line-height:1.6}
+#target-links {margin-top:.9rem;display:flex;gap:.7rem;flex-wrap:wrap;font-size:.8rem;font-weight:500}
+.step-controls {margin:1.4rem 0;padding-bottom:1.3rem;border-bottom:1px solid var(--rule)}
+.step-controls button {font-size:.81rem}
+#inspector label {margin-bottom:.64rem}
+#comment {font-size:.9rem;line-height:1.5;resize:vertical;padding:.65rem}
+#note-status,#note-list {font-size:.77rem;line-height:1.5;color:var(--slate);margin-bottom:.95rem}
+#inspector summary,#export {font-size:.84rem}
+#export {width:100%;font-size:.785rem}
+#note-list a {display:block;margin-bottom:1em}
+#note-list span {display:block;color:var(--text);overflow-wrap:anywhere}
+#finder {color:var(--ink);background:var(--white);width:min(90vw,600px);padding:1.6rem;border:none;border-radius:12px;box-shadow:0 10px 40px #0f243338}
+#finder::backdrop {background:#05252a77}
+#finder h2 {font-size:1.85rem}
+#finder label,#matches {display:block;font-size:.88rem;color:var(--slate);margin:1.1rem 0 .65rem}
+#hits {height:43vh;overflow:auto;overscroll-behavior:contain}
+#hits a {display:flex;gap:1em;justify-content:space-between;border-top:1px solid var(--rule);padding:.8rem .35rem;line-height:1.45;text-decoration:none;font-size:.93rem}
+#hits a:hover {background:var(--pale)}
+#hits a span {font-size:.82rem;color:var(--slate);white-space:nowrap}
+@media(max-width:1150px){
+  .show-notes .reading {--r:0px}
+  #inspector {position:fixed;right:0;width:min(90vw,337px);box-shadow:-12px 12px 32px #1f3b401e;z-index:6;border-bottom:1px solid var(--rule);max-height:calc(100dvh - var(--tools));overscroll-behavior:contain}
+}
+@media(max-width:870px){
+  .show-outline .reading {--l:0px}
+  #outline {position:fixed;left:0;top:var(--tools);width:min(90vw,320px);background:var(--paper);box-shadow:12px 12px 32px #1f3b401e;z-index:6}
+  #paper {padding:2rem 5%}
+  #paper .statement {padding:.95em}
+}
+@media(max-width:600px){
+  #trail,kbd {display:none}
+  .read-tools {gap:2px;justify-content:space-between;padding:0 2vw}
+  .read-tools button {font-size:.78rem;padding:.45rem .4rem}
+  #paper h1 {font-size:clamp(26px,7.2vw,40px);text-wrap:pretty}
+  #paper h2 {font-size:1.55em}
+  #paper h3 {font-size:1.28em}
+  #paper .formula {font-size:.95em;gap:.24em}
+  #paper .formula .marker {font-size:.8rem}
+  #paper .statement {padding:.82em}
+  #paper math[display=block] {font-size:.95em}
+  #paper table {font-size:.8em}
+  #paper td,#paper th {padding:.56em .7em}
+}
+@media print{
+  .read-tools,#inspector,#outline {display:none!important}
+  .reading {display:block}
+  #paper {font-size:11pt;padding:0;max-width:none}
+  #paper .inspected,#paper :target {background:white;box-shadow:none}
+  #paper .formula,#paper .statement {break-inside:avoid}
+}

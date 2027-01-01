@@ -1,0 +1,296 @@
+\section{Finite-order recovery in the quartic family}\label{sec:quartic}
+
+Proposition~\ref{fam:failure} shows that the two leading orbit
+observables leave the nonextremality parameter undetermined. For the
+monic quartic family the ambiguity in that parameter ends at order
+$L^{-2}$ in the scalar frequency. A residual ambiguity in the geometry
+can be counted by a cubic.
+
+Write $v=x+m$, so $P=v^2-m^2$ and $U=P/H$. We first allow any real
+monic quartic $H(v)=R^4$ positive on $[m,\infty)$, with $m>0$. We
+require $U$ to have exactly one critical point on $(m,\infty)$,
+a nondegenerate maximum. The metric has
+$\dd\tau=R\,\dd v/\sqrt P$ and lapse $\sqrt P/R$. In particular
+$v=m\cosh\sigma$, so the analyticity and endpoint conditions of
+Definition~\ref{def:class} follow by narrowing the strip.
+The STU subclass \eqref{fam:stu} has
+\[
+ H(v)=\prod_{i=1}^{4}(v+m+q_i),\qquad q_i\ge0 .
+\]
+We count metrics, identifying permutations of the $q_i$. A neutral
+scalar cannot identify independent signs of the underlying charges.
+
+Let $v_c$ be the maximum, $P_c=P(v_c)$, $\Omega=\Omega_c=\sqrt{U_c}$
+and $u=(\lambda_c/\Omega)^2>0$ as in \eqref{fam:orbit}.
+With $L=\ell+1/2$ and $N=j+1/2$, define real coefficients by
+\begin{equation}\label{q:spec}
+ \frac{\omega_{\ell j}}{\Omega}
+ =L-i\sqrt u\,N+\frac{A_0+A_2N^2}{L}
+    +\frac{iN(B_0+B_2N^2)}{L^2}+O_j(L^{-3}).
+\end{equation}
+The data are coefficients in the limit $\ell\to\infty$ at fixed
+overtone. Write $X_N=A_0+A_2N^2$ and $Y_N=B_0+B_2N^2$.
+The first is the real correction and $N Y_N$ is the signed
+correction to the imaginary part, both in units of $\Omega$.
+We use a neutral minimally coupled massless scalar and the clock
+normalized at flat infinity.
+
+\begin{theorem}[Finite-order quartic inversion]\label{thm:quartic}
+The leading spacings $\Omega,\lambda_c$, two values of $X_N$ at
+distinct specified overtones and \emph{one} value of $Y_N$ at any
+specified overtone determine $\mathcal B=m$, hence $TS=m/(2G_N)$
+under the area law. These data leave at most three candidate metrics
+in the whole quartic class.
+Near every STU exterior with four distinct positive $q_i$,
+the coefficients through order $L^{-1}$ at \emph{all} fixed overtones
+allow a continuous family with varying $m$.
+\end{theorem}
+
+To recover $m$ from these five numbers, interpolate the two values
+of $X_N$ as an affine function of $N^2$ and put
+\begin{equation}\label{q:invariants}
+ r=-2A_2-u,\qquad s=\frac{2(1-r)}3,\qquad t=16A_0,\qquad
+ C_0=r^2-2\sqrt u\,B_2 .
+\end{equation}
+Here $r,s,t$ are known. The auxiliary quantity $C_0$ initially
+involves the unknown slope $B_2$. The first identity we prove is
+\begin{equation}\label{q:delta}
+ \delta:=\frac{m^2\Omega^2}{u}
+     =\frac{1-5t+\tfrac{35}{16}(4st-s^2-t^2)-C_0}{10}.
+\end{equation}
+To eliminate $C_0$ define
+\[
+ C_* = 1-5t+\tfrac{35}{16}(4st-s^2-t^2),\qquad
+ K_* = 5t-3s+\tfrac18(35s^2-70st+15t^2).
+\]
+At the overtone with known $Y_N$ the result is
+\begin{equation}\label{q:one-damping}
+ \boxed{\displaystyle
+ \delta=\frac{16\sqrt u\,Y_N+r(t+2)-2C_*-6K_*
+                   -8N^2(r^2-C_*)}{28+80N^2},\qquad
+ m=\frac{\sqrt{u\delta}}{\Omega}.}
+\end{equation}
+The denominator is at least $48$ for every overtone. We
+first derive \eqref{q:delta} and the cubic, then prove
+\eqref{q:one-damping} in Section~\ref{sec:one-damping}.
+
+\subsection{Local action coefficients}
+
+\begin{proof}[Proof of the inversion formula]
+Use $w=(v-v_c)/\sqrt{P_c}$, $c=v_c/\sqrt{P_c}>1$ and define
+\begin{equation}\label{q:normal}
+ \begin{aligned}
+ p(w)&=P/P_c=1+2cw+w^2,\\
+ h(w)&=\Omega^2 H/P_c=p(w)+uw^2 F(w),\qquad
+ F(w)=1+aw+dw^2 .
+ \end{aligned}
+\end{equation}
+Here $a,d$ are local polynomial coefficients. Stationarity gives the
+double zero of $h-p$ and \eqref{fam:orbit} fixes its quadratic term.
+Monicity of $H$ and $P_c=v_c^2-m^2$ give
+\begin{equation}\label{q:scale}
+ d=\frac{\Omega^2 P_c}{u}>0,\qquad \delta=d(c^2-1).
+\end{equation}
+
+Set $\epsilon=E/\Omega^2-1$, $\hbar=1/L$ and $y=\sqrt P\,\Phi$.
+Removing the first derivative in \eqref{eq:xwave} gives
+\[
+ \hbar^2 y_{ww}=(Q+\hbar^2 W)y,\quad
+ Q=-\frac{uw^2F+\epsilon h}{p^2},\qquad
+ W=-\frac1{4p}-\frac{c^2-1}{p^2}.
+\]
+The actions in \eqref{eq:BS} are unchanged by this coordinate
+and amplitude change. Indeed $y=P^{1/4}Y$, and the added logarithmic
+differential is regular inside the small circle. Write
+$\mathcal J_k(\epsilon)=J_k(\Omega^2(1+\epsilon))$ and use
+$[w^j]$ for the coefficient of $w^j$. On the circle the branch of
+$\sqrt Q$ at $\epsilon=0$ is $-i\sqrt u\,w\sqrt F/p$ with
+$\sqrt F(0)=1$. For $k\ge1$ expansion of the root gives
+\[
+ [\epsilon^k]\mathcal J_0
+ =-\pi u^{1/2-k}\binom{1/2}{k}
+   [w^{2k-2}]\frac{h^k}{pF^{k-1/2}} .
+\]
+Introduce
+$\widehat r=[w^2]pF^{-3/2}$ and
+$\widehat C=[w^4]p^2 F^{-5/2}$. The first three orders yield
+\begin{equation}\label{q:J0}
+ \mathcal J_0=-\frac{\pi}{2\sqrt u}
+ \left(\epsilon-\frac{\widehat r+2u}{4u}\epsilon^2
+       +\frac{\widehat C+3u\widehat r+3u^2}{8u^2}\epsilon^3\right)
+       +O(\epsilon^4).
+\end{equation}
+
+For the first quantum correction put $g=p/\sqrt F$ and
+$g_k=[w^k]g$. Modulo a total derivative, the second Riccati
+coefficient for $p_0=\sqrt Q$ is
+$W/(2p_0)+(p_0')^2/(8p_0^3)$, with primes in $w$.
+Since $p_0(w,0)=-i\sqrt u\,w/g$, taking the residue gives
+\begin{equation}\label{q:J2}
+ \frac{\sqrt u}{\pi}\mathcal J_2(0)
+    =\frac{W(0)}{2}+\frac{g_1^2-3g_2}{8}.
+\end{equation}
+Through order $\hbar^3$ the quantization identity is
+$\mathcal J_0+\hbar^2\mathcal J_2=i\pi N\hbar+O(\hbar^4)$.
+Its real Taylor coefficients give the form \eqref{q:spec}
+by successive inversion and taking the positive square root.
+In detail, squaring \eqref{q:spec} gives
+\begin{align*}
+ \epsilon={}&-2i\sqrt u\, N\hbar+
+  [2A_0+(2A_2-u)N^2]\hbar^2\\
+ &+2iN\left[B_0-\sqrt u\,A_0+(B_2-\sqrt u\,A_2)N^2\right]\hbar^3
+   +O_j(\hbar^4).
+\end{align*}
+Matching the two coefficients at order $\hbar^2$ and the coefficient
+of $N^3\hbar^3$ gives
+\[
+ A_0=\frac{\sqrt u}{\pi}\mathcal J_2(0),\qquad
+ r=\widehat r,\qquad C_0=\widehat C.
+\]
+Only the linear term in $N$ at order $\hbar^3$ uses
+$\mathcal J_2'(0)$.
+
+Expanding \eqref{q:J2} with $W(0)=3/4-c^2$, $g_1=2c-a/2$,
+$g_2=1-ca-d/2+3a^2/8$ now gives
+\begin{equation}\label{q:st}
+ s=2ca+d-\tfrac54 a^2,\qquad t=2ca+3d-\tfrac74 a^2 .
+\end{equation}
+The binomial expansion of $[w^4]p^2F^{-5/2}$ gives
+\[
+ \begin{aligned}
+ C_0={}&1-10ca+(2+4c^2)\left(\tfrac{35}8a^2-\tfrac52d\right)
+ +4c\left(\tfrac{35}4ad-\tfrac{105}{16}a^3\right)\\
+ &+\tfrac{35}8 d^2-\tfrac{315}{16}a^2d+\tfrac{1155}{128}a^4 .
+ \end{aligned}
+\]
+Substituting \eqref{q:st} reduces this to
+$1-5t+\tfrac{35}{16}(4st-s^2-t^2)-10d(c^2-1)$,
+which proves \eqref{q:delta}.
+\end{proof}
+
+\subsection{The admissible roots}
+
+\begin{proof}[Proof of the multiplicity and ambiguity assertions]
+Write $X=a^2$. Equations~\eqref{q:st} and \eqref{q:scale} give
+\begin{equation}\label{q:params}
+ d=\frac{t-s}{2}+\frac X4,\qquad
+ c=\sqrt{1+\frac{\delta}{d}},\qquad 4ca=3s-t+2X .
+\end{equation}
+Squaring the last identity and clearing $d$ yields the cubic
+\begin{equation}\label{q:cubic}
+ (X+2(t-s))\big[(3s-t+2X)^2-16X\big]=64\delta X .
+\end{equation}
+For $\Omega,u,\delta>0$ retain distinct nonnegative real roots with
+$d>0$. Each gives a unique $c>1$ and a unique signed $a$ by
+\eqref{q:params}, with $a^2=X$ by the cubic. In particular $X=0$
+is usable only if $s=d>0$ and $t=3d$, in which case $a=0$.
+For each retained root reconstruct
+\begin{equation}\label{q:rebuild}
+ P_c=\frac{ud}{\Omega^2},\qquad v_c=c\sqrt{P_c},\qquad
+ H(v)=\frac{P_c}{\Omega^2}
+ h\left(\frac{v-v_c}{\sqrt{P_c}}\right)
+\end{equation}
+using \eqref{q:normal} and $m=\sqrt{u\delta}/\Omega$.
+Keep $H$ if it is positive on $[m,\infty)$ and $P'H-PH'$ has no
+zero on $(m,\infty)$ other than $v_c$. The prescribed negative
+curvature at $v_c>m$ follows from \eqref{q:normal}. The cubic has
+leading coefficient four, proving the upper bound. The additional
+coefficient $B_0$ is checked below.
+
+For the STU subclass require in addition that all four zeros $v_i$
+of $H$, counted with multiplicity, be real and satisfy $v_i\le-m$.
+Then $q_i=-m-v_i$. These root conditions already imply both exterior
+tests by Proposition~\ref{fam:failure}. In this subclass $a>0$, since
+the cubic Taylor coefficient of $H(v_c+\sqrt{P_c}w)$ is positive.
+
+Now start at any exterior with distinct strictly positive $q_i$.
+Hold $(\Omega,u,s,t)$ fixed and vary $X$ in a small open interval
+about its original value. Take $a=\sqrt X$, $d=(t-s)/2+X/4$ and
+$c=(3s-t+2X)/(4\sqrt X)$. Use \eqref{q:rebuild} with
+$m=\sqrt{ud(c^2-1)}/\Omega$ varying. The inequalities on $c,d$
+remain strict. All four simple real zeros persist and remain strictly
+below $-m$ by continuity. The data through order $L^{-1}$ are unchanged
+for every $j$ by \eqref{q:invariants} and \eqref{q:st}. Meanwhile
+$d(c^2-1)$ cannot be constant on any interval, since \eqref{q:cubic}
+would then be a polynomial identity in $X$ with nonzero cubic term.
+Thus $m$ varies continuously with the same data through $L^{-1}$.
+\end{proof}
+
+\subsection{Why one damping correction suffices}\label{sec:one-damping}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:quartic}]
+With $K=K_*+8\delta$, the consistency relation is
+\begin{equation}\label{q:B0}
+ 16\sqrt u\,B_0=-rt+2C_0+6K-2r .
+\end{equation}
+To verify this, put $D=p^2 F^{-5/2}$, $b=(\log(w/g))'$ and
+$M=h/(w^2F)$. Differentiate the integrated second Riccati coefficient
+at $\epsilon=0$ using
+$\partial_\epsilon\log p_0=M/(2u)$ there. Integration by parts of the
+term containing $M'$ gives
+\[
+ \frac{\sqrt u}{\pi}\mathcal J_2'(0)
+ =\frac{1}{16u}[w^0]\,gM(-4W+b^2-2b')
+ =-\frac{A_0}{2}+\frac{r-C_0-3[w^3]F'D}{16u}.
+\]
+For the last equality split $M=u+p/(w^2 F)$. The first term rescales
+$p_0$ by a constant and contributes $-A_0/2$. For the second, the
+identity
+\[
+ w^2 FD(-4W+b^2-2b')=
+ 3FD-w(FD)'-\tfrac12 w F'D
+ +w^2\left(pF^{-3/2}-\tfrac12(F'D)'-\tfrac12 F''D\right)
+\]
+gives the claimed coefficient of $w^4$. Expanding $[w^3]F'D$ by
+\eqref{q:st} and \eqref{q:scale} gives $K$. Comparing the term in
+$N\hbar^3$ proves \eqref{q:B0}. Now
+\[
+ 16\sqrt u\,Y_N=-r(t+2)+2C_0+6K+8N^2(r^2-C_0).
+\]
+Substituting $C_0=C_*-10\delta$ gives \eqref{q:one-damping}.
+Conversely the recovered $\delta$ fixes $C_0$, hence $B_2$ by
+\eqref{q:invariants} and $B_0$ by \eqref{q:B0}. Every admissible
+root of \eqref{q:cubic} therefore matches the full expansion
+through $L^{-2}$ at every fixed overtone. The other damping
+corrections provide consistency tests.
+\end{proof}
+
+As a check, for Schwarzschild the scalar coefficients of
+\cite[Eqs.~(17)--(20)]{Dolan} are
+\[
+ u=1,\quad A_0=\frac{29}{432},\quad A_2=-\frac5{36},\qquad
+ B_0=\frac{1415}{15552}-\frac19,\quad B_2=-\frac{235}{3888}.
+\]
+They satisfy \eqref{q:B0} and give $m^2\Omega^2=1/27$ as required.
+
+\subsection{One additional coefficient from the test Maxwell field}
+
+\begin{proposition}\label{prop:quartic-Maxwell}
+In the whole quartic class, the scalar data of Theorem~\ref{thm:quartic}
+and the order-$\hbar^2$ energy coefficient of a test Maxwell field
+at one known overtone determine the metric uniquely.
+\end{proposition}
+
+\begin{proof}
+Use the same clock, $L$, and overtone $j$ in the two channels. Denote by
+$e_2^{(s)}$ and $e_2^{(M)}$ the second coefficients of
+$E=\hbar^2\omega^2$ from Proposition~\ref{prop:series}. The scalar
+coefficient is $\Omega^2[2A_0+(2A_2-u)N^2]$. Only the value of the
+lower-order potential at the maximum enters their difference. Indeed in
+\eqref{eq:transport} with $r=1$ the residue from a change of $\mathsf W$
+is cancelled precisely by the same change in $e_2$ at $z=0$.
+In four dimensions the test Maxwell potential in tortoise distance is
+$\ell(\ell+1)\mathsf U$. In $\sigma$ the corresponding coefficient is
+$V_M=b'+b^2-1/4$ with $b=U'/(4U)$ as in \eqref{eq:tortoise}.
+At $\sigma_c$ one has $b=0$, $b'=-u/2$ and the scalar coefficient
+$V_s=-m^2/(4P_c)$ by \eqref{eq:qd}. Consequently
+\begin{equation}\label{q:probe}
+ e_2^{(s)}-e_2^{(M)}
+   =\Omega^2\left(\frac{1-m^2/P_c}{4}+\frac u2\right).
+\end{equation}
+Since $m>0$ is known, this fixes $P_c>0$, hence $d$ and
+$X=4d-2(t-s)$. Equations~\eqref{q:params} and \eqref{q:rebuild}
+then leave only one candidate. This probe is an independent Maxwell
+field. Coupled perturbations of the charged background obey different
+radial systems.
+\end{proof}

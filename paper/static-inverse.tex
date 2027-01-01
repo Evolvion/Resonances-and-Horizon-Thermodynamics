@@ -1,0 +1,241 @@
+\section{From the static trace coefficients to the horizon}\label{st:inverse}
+
+We now use only the static data $C_\infty$ and $K_m$, $m\geq 1$.
+The relevant assumptions from Definition~\ref{def:class} are that $V$ is
+real on the positive axis, even and meromorphic in a strip
+$|\operatorname{Im}\sigma|<\delta_0$, that $V+1/(4\sigma^2)$ is holomorphic
+there, and that $V$ decays exponentially at both ends on each closed
+substrip. We first identify the determinant that carries the horizon
+normalization. A contour displacement then turns its square into a
+transmission coefficient whose full asymptotic expansion determines its
+value at finite argument.
+
+\subsection{The critical Bessel comparison}
+
+On $(0,\infty)$ take the Friedrichs realization
+$H_*=-\partial_\sigma^2-1/(4\sigma^2)$ and put $W=V+1/(4\sigma^2)$.
+For $L>0$ define the relative Fredholm determinant
+\begin{equation}\label{st:det}
+ \mathcal D(L)=\det\!\left(I+\operatorname{sgn}(W)|W|^{1/2}
+           (H_*+L^2)^{-1}|W|^{1/2}\right).
+\end{equation}
+We give the normalization explicitly since the comparison operator has
+a singular endpoint. For the corresponding Jost--Pais formulas with
+free comparison operators see Ref.~\cite{GM}, Theorems 4.3 and 4.6.
+
+\begin{lemma}\label{st:regular}
+Let $Y_L''=(L^2+V)Y_L$ with $Y_L/\sqrt{\sigma}\to1$ at zero.
+The determinant in \eqref{st:det} exists and satisfies
+\begin{equation}\label{st:Y}
+ \mathcal D(L)=\sqrt{2\pi L}\lim_{\sigma\to\infty}
+                  e^{-L\sigma}Y_L(\sigma),\qquad
+ \mathcal D(L)=1+O(L^{-1})\quad(L\to+\infty).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $u(s)=\sqrt{s}\,I_0(Ls)$ and $v(s)=\sqrt{s}\,K_0(Ls)$.
+With $\operatorname{Wr}(u,v)=uv'-u'v=-1$, the comparison Green kernel is
+\[
+ g(s,t)=u(\min(s,t))v(\max(s,t))
+       =v(s)v(t)\int_0^{\min(s,t)}v(r)^{-2}\,\dd r .
+\]
+The second equality uses $(u/v)'=v^{-2}$ and $u/v\to0$ at zero.
+The Bessel asymptotics give $g(s,s)\leq C/L$ for all $s>0$
+and $u(s)\sim e^{Ls}/\sqrt{2\pi L}$ at infinity
+\cite[\S\S10.28, 10.30, 10.40]{DLMF}.
+The operator $|W|^{1/2}(H_*+L^2)^{-1}|W|^{1/2}$ factors as $AA^*$,
+where
+\[
+ A(s,r)=|W(s)|^{1/2}v(s)\mathbf 1_{0<r<s}/v(r),\qquad
+ \|A\|_{\mathrm{HS}}^2=\int_0^\infty |W(s)|g(s,s)\,\dd s .
+\]
+This integral is finite since $W\in L^1$.
+
+The order-$j$ Fredholm term is the integral over $0<s_1<\cdots<s_j$
+of $\prod_i W(s_i)$ times
+\[
+ \det[g(s_i,s_k)]_{i,k=1}^j
+ =u(s_1)v(s_j)\prod_{i=1}^{j-1}D(s_{i+1},s_i),
+\]
+where $D(s,t)=u(s)v(t)-v(s)u(t)$.
+The factorization follows by successive differences in the integral
+representation of $g$. For the expansion one can first project the
+rows $A(s,\cdot)$ onto a finite orthonormal system and use the finite
+Gram determinant formula. Along an increasing sequence with dense
+union the operators converge in trace norm, and the absolute integrands
+are bounded by $\prod_i |W(s_i)|g(s_i,s_i)$ by Hadamard's inequality.
+The ordered integrals of these bounds sum to at most
+$\exp(C\|W\|_1/L)$ including the constant term.
+
+Variation of constants gives
+\[
+ Y_L(s)=u(s)+\int_0^s D(s,t)W(t)Y_L(t)\,\dd t .
+\]
+Here $0\leq D(s,t)\leq u(s)v(t)$ for $s\geq t$, so $Y_L/u$ is bounded
+by the same exponential. Dividing by $u(s)$ and taking the limit gives
+$1+\int_0^\infty v(t)W(t)Y_L(t)\,\dd t$. Iteration yields exactly
+the ordered integrals above. This proves \eqref{st:Y}. Differentiating
+the integral equation also gives $Y_L'(s)/u'(s)\to\mathcal D(L)$,
+since $|v'(s)/u'(s)|\leq C_L v(s)/u(s)$ for large $s$.
+\end{proof}
+
+For $L_\ell=\ell+\alpha$ let $\Phi_\ell$ be the static scalar with
+unit horizon value and $A_\ell=\lim_{R\to\infty}R^{-\ell}\Phi_\ell$.
+The relations $\eta\sim\sqrt{\mathcal B\sigma}$ at zero and
+$\eta\sim C_\infty^\alpha e^{\alpha\sigma}$ at infinity imply
+\[
+ Y_{L_\ell}=\frac{\eta\Phi_\ell}{\sqrt{\mathcal B}},
+ \qquad
+ A_\ell=\frac{\sqrt{\mathcal B}\,\mathcal D(L_\ell)}
+                 {\sqrt{2\pi L_\ell}\,C_\infty^{L_\ell}} .
+\]
+In particular $\Phi_0=1$, so $\mathcal D(\alpha)>0$ and
+\begin{equation}\label{st:recovery}
+ \mathcal B=\frac{2\pi\alpha C_\infty^{2\alpha}}{\mathcal D(\alpha)^2}.
+\end{equation}
+
+\subsection{The upper contour and the logarithmic endpoint}
+
+On $\gamma_\delta=\mathbb R+i\delta$, $0<\delta<\delta_0$, define
+$f_\pm$ by $f''=(L^2+V)f$ and $f_\pm(s)\sim e^{\mp Ls}$ as
+$\operatorname{Re}s\to\pm\infty$. The auxiliary inverse transmission
+coefficient is
+\[
+ a_s(L)=-\frac{\operatorname{Wr}(f_-,f_+)}{2L}.
+\]
+This coefficient belongs to the displaced static equation. Its argument
+$L$ is the shifted angular parameter.
+
+\begin{lemma}\label{st:mono}
+The function $a_s$ is holomorphic for $\operatorname{Re}L>0$ and
+independent of $\delta$. For real $L>0$,
+\begin{equation}\label{st:square}
+ a_s(L)=\mathcal D(L)^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $m(s,L)=e^{-Ls}f_-(s,L)$. On a horizontal line the equation is
+\begin{equation}\label{st:volterra}
+ m(s,L)=1+\int_0^\infty
+ \frac{1-e^{-2Lu}}{2L}V(s-u)m(s-u,L)\,\dd u .
+\end{equation}
+Iteration converges locally uniformly for $\operatorname{Re}L>0$.
+Indeed the $j$th correction has absolute value at most
+$(\int_0^\infty |V(s-u)|\,\dd u)^j/(j!|L|^j)$.
+The analogous construction from the right gives $f_+$. These integrals
+are holomorphic in $s$ throughout the upper half-strip and extend to
+the corresponding real half-axes. The Wronskian is constant there.
+At the right end $m'\to0$, by differentiating \eqref{st:volterra}
+in its form with integration from $-\infty+i\delta$ to $s$. Thus
+\begin{equation}\label{st:transmission}
+ a_s(L)=\lim_{x\to+\infty}m(x+i\delta,L)
+       =1+\frac1{2L}\int_{\gamma_\delta} V(s)m(s,L)\,\dd s .
+\end{equation}
+
+For real $L>0$ write $Y=Y_L=\sqrt{s}\,b(s)$ near zero.
+The equation $b''+b'/s=(L^2+W)b$ gives an even holomorphic $b$
+with $b(0)=1$. Choose the second solution
+\[
+ Z=Y\left[\log s+\int_0^s
+      \left(\frac1{Y(t)^2}-\frac1t\right)\dd t\right],
+ \qquad \operatorname{Wr}(Y,Z)=1 .
+\]
+The integral is even and holomorphic. Write $f_+=cY+eZ$ on the
+positive axis. At infinity Lemma~\ref{st:regular} gives
+\[
+ e=\operatorname{Wr}(Y,f_+)=-\frac{2L}{\sqrt{2\pi L}}\mathcal D(L).
+\]
+Evenness gives $f_-(s)=f_+(-s)$ on the negative axis. In the upper
+half-disk take $0<\arg s<\pi$, so that
+$\log(-s)=\log s-i\pi$ on the reflected branch. Hence
+$f_-=-i[(c-i\pi e)Y+eZ]$, and
+$\operatorname{Wr}(f_-,f_+)=-\pi e^2$. This gives \eqref{st:square}.
+\end{proof}
+
+\subsection{Determination from the entire sequence of coefficients}
+
+\begin{theorem}[Uniqueness from the static trace coefficients]\label{st:uniqueness}
+Under the static assumptions above, the numbers
+$K_m=\int_{\gamma_\delta}p_{2m}(s,0)\,\dd s$, $m\geq1$, determine
+$a_s(L)$ for $\operatorname{Re}L>0$. For the scalar equation
+\eqref{eq:wave}, together with $C_\infty$ they determine $\mathcal B$.
+\end{theorem}
+
+\begin{proof}
+First we justify the integrated expansion. All norms in this step are
+on $\gamma_\delta$ and $L$ is real and positive. For large $L$,
+\eqref{st:volterra} gives $\|m-1\|_\infty=O(L^{-1})$.
+Define $G_Lg(s)=\int_0^\infty e^{-2Lu}g(s-u)\,\dd u$.
+Since $m'=G_L(Vm)$, the logarithmic derivative $w=m'/m$ satisfies
+\[
+ \|w\|_1+\|w\|_\infty=O(L^{-1}),\qquad
+ w'+2Lw+w^2=V,\qquad
+ \log a_s(L)=\int_{\gamma_\delta}w(s)\,\dd s ,
+\]
+with the branch tending to zero. At $E=0$ the recursion
+\eqref{eq:riccati} starts with $p_0=1$, $p_1=0$ and $p_2=V/2$.
+Set $T_N=\sum_{j=2}^N L^{1-j}p_j(s,0)$. Cauchy estimates on a
+slightly wider strip about the line give exponential decay of every
+derivative of $V$. Thus $R_N=T_N'+2LT_N+T_N^2-V$ satisfies
+$\|R_N\|_1=O_N(L^{1-N})$. Applying $G_L$ to the difference equation
+gives
+\[
+ \|w-T_N\|_1\leq
+ \frac{\|R_N\|_1}{2L-\|w+T_N\|_\infty}=O_N(L^{-N}).
+\]
+For the formal even and odd parts of $p$ in $\hbar$,
+$p_{\rm odd}=-(\hbar/2)\partial_s\log p_{\rm even}$.
+At $E=0$ each odd term integrates to zero because $p_{\rm even}$
+tends coefficientwise to $1$ at both ends. Taking $N=2M+1$ proves
+\begin{equation}\label{st:trace}
+ \log a_s(L)=\sum_{m=1}^M K_m L^{1-2m}+O_M(L^{-2M-1}).
+\end{equation}
+
+To pass from this expansion to the function, choose
+$0<r<\min(\delta,\delta_0-\delta)$ and set
+$B=\sup_{|y-\delta|\le r}\int_{\mathbb R}|V(x+iy)|\,\dd x<\infty$.
+The positive separation from the pole at zero is essential.
+Writing the kernel in \eqref{st:volterra} as
+$\int_0^u e^{-2Lt}\,\dd t$ leads to
+\begin{align*}
+ P_1(s,t)&=\int_0^\infty V(s-t-u)\,\dd u,\\
+ P_{j+1}(s,t)&=\int_0^t\!\dd v\int_0^\infty
+ V(s-v-u)P_j(s-v-u,t-v)\,\dd u .
+\end{align*}
+Use the straight segment from $0$ to $t$. On
+$|\operatorname{Im}s-\delta|+|\operatorname{Im}t|<r$
+the two arguments of $P_j$ stay in the same domain, since
+$|\operatorname{Im}v|+|\operatorname{Im}(t-v)|=|\operatorname{Im}t|$.
+Local uniform convergence of the integrals and induction give
+holomorphy and
+\[
+ |P_j(s,t)|\leq B^j\frac{|t|^{j-1}}{(j-1)!}.
+\]
+Thus $P=\sum_{j\geq1}P_j$ satisfies $|P(s,t)|\leq Be^{B|t|}$.
+For $2L>B$, Fubini's theorem applied to the successive Volterra
+integrals gives $m(s,L)=1+\int_0^\infty e^{-2Lt}P(s,t)\,\dd t$ on
+$\gamma_\delta$. Inserting this into \eqref{st:transmission} yields
+\begin{align}
+ a_s(L)&=1+\frac1{2L}\left(\int_{\gamma_\delta}V(s)\,\dd s
+            +\int_0^\infty e^{-2Lt}\Psi(t)\,\dd t\right),
+                 \label{st:laplace}\\
+ \Psi(t)&=\int_{\gamma_\delta}V(s)P(s,t)\,\dd s .\nonumber
+\end{align}
+The function $\Psi$ is holomorphic for $|\operatorname{Im}t|<r$
+and bounded there by $B^2e^{B|t|}$. Taylor expansion on a fixed
+short interval and the exponential bound on its complement give
+\[
+ \int_0^\infty e^{-2Lt}\Psi(t)\,\dd t
+ =\sum_{j=0}^{N-1}\frac{\Psi^{(j)}(0)}{(2L)^{j+1}}
+      +O_N(L^{-N-1}).
+\]
+Exponentiating \eqref{st:trace} therefore fixes $\int_{\gamma_\delta}V$
+and every derivative of $\Psi$ at zero. For two potentials with the
+same $K_m$ the two kernels agree by analytic continuation along the
+positive axis. Equation~\eqref{st:laplace} gives equality of $a_s$
+for large positive $L$, and holomorphy extends it to the right
+half-plane. Equations~\eqref{st:square} and \eqref{st:recovery}
+give the last assertion.
+\end{proof}

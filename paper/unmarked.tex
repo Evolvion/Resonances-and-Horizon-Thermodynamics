@@ -1,0 +1,254 @@
+\section{Recognizing poles without angular labels}\label{app:unmarked}
+
+Suppose the data give only the union
+$\Sigma=\bigcup_{\ell\ge0}\Sigma_\ell$ of the outgoing radial pole
+locations of Proposition~\ref{prop:recognition}. In each strip
+$|\operatorname{Im}\omega|\le M$ we use this set only for sufficiently
+large positive real part, so the sector of Lemma~\ref{lem:distort}
+suffices. We discard multiplicities. This formulation concerns a union
+of radial pole sets and requires no assertion about continuation of a
+sum of resolvents over angular degrees.
+
+\begin{proposition}\label{prop:unmarked}
+For an exterior of Definition~\ref{def:class} in known dimension,
+the sets just described for all fixed $M>0$ determine $\Omega_c$,
+$\lambda_c$ and the labels $(\ell,j)$ of all poles sufficiently far
+to the right in each fixed strip. In particular, equality of these
+sets for two exteriors in common units and dimension implies the
+conclusions of Theorem~\ref{thm:main}.
+\end{proposition}
+
+The point requiring a uniform argument is the exclusion of other
+poles in the strip, even when $\ell$ is much larger than
+$\operatorname{Re}\omega$. For the related counting problem on
+Schwarzschild see \cite{Stucker}. Here we give a direct contour
+estimate using the two different tails of \eqref{eq:tortoise}.
+
+\begin{lemma}\label{lem:strip-trapping}
+Fix $M>0$ and let $\omega\in\Sigma_\ell$ with
+$|\operatorname{Im}\omega|\le M$. Set
+$E=e+i b_E=\hbar^2\omega^2$, $\hbar=L_\ell^{-1}$. Uniformly in $\ell$,
+for $\operatorname{Re}\omega$ sufficiently large one has
+\[
+ |e-U_c|\le C_M(|b_E|+\hbar^2).
+\]
+In particular $\hbar\to0$ and $|E-U_c|=O_M(\hbar)$ as
+$\operatorname{Re}\omega\to+\infty$ in the strip.
+\end{lemma}
+
+\begin{proof}
+Put $x=\operatorname{Re}\omega$. For $x>M$ we have $e>0$ and
+\begin{equation}\label{eq:strip-ratio}
+ \frac{|b_E|+\hbar^2}{e}\le\frac{2Mx+1}{x^2-M^2}.
+\end{equation}
+All constants below are independent of $\ell$ and $x$.
+
+\emph{The contour identity.}
+Take a continuous piecewise linear graph $z(t)=t+i\theta f(t)$ with
+$f(0)=0$, finitely many corners, $0\le d=f'\le3$ off the corners
+and $d=3$ near both infinities. Fix $\theta>0$ sufficiently small that
+$\arctan(3\theta)<\theta_0$. The graph
+lies in the double sector of Lemma~\ref{lem:distort} since
+$|f(t)|\le3|t|$. Its two ends are translated rays with
+$\operatorname{Im}(\omega(1+3i\theta))>0$ for large $x$.
+At a pole the common outgoing solution $Z$ decays on these ends,
+as does its derivative. Indeed the translated-ray construction in
+Lemma~\ref{lem:distort} identifies the decaying solutions first for
+$\operatorname{Im}\omega>0$ by deformation and then by continuation
+in $\omega$. One holds the graph fixed in that argument, even when
+choosing it separately for each proposed pole. On a translated end
+the points $z+v(1+3i\theta)$, $v\ge0$, stay in the right sector,
+after reflection for the left end. Thus the same Volterra iteration
+identifies the end solutions with the continued Cauchy data at zero.
+This only establishes decay for the individual pole. All uniform
+constants below come from the sector estimates on the coefficients
+and the bound on $d$, independently of the intercepts of the rays.
+
+Normalize $u(t)=Z(z(t))$ in $L^2(\mathbb R,\dd t)$. Both $u$ and
+$u'/z'$ are continuous across each corner, so integration by parts
+gives
+\begin{equation}\label{eq:graph-form}
+ 0=\int_{\mathbb R}\left\{
+ \frac{\hbar^2|u'|^2}{1+i\theta d}
+ +(1+i\theta d)(\mathsf U(z)+\hbar^2\mathsf W(z)-E)|u|^2
+ \right\}\,\dd t .
+\end{equation}
+Multiply by $1-i\gamma\theta$ with $\gamma=1$ or $2$ and take
+imaginary parts. The coefficient of $\hbar^2|u'|^2$ is
+$-\theta(d+\gamma)/(1+\theta^2d^2)$. The contribution from
+$\mathsf U-e$ has coefficient
+\[
+ F(t)=(1+\gamma\theta^2d)\operatorname{Im}\mathsf U(z)
+       +\theta(d-\gamma)(\operatorname{Re}\mathsf U(z)-e).
+\]
+Since $\mathsf W$ is uniformly bounded in the sector, we obtain
+\begin{equation}\label{eq:graph-bound}
+ c\theta\hbar^2\|u'\|_2^2-\int_{\mathbb R}F(t)|u(t)|^2\,\dd t
+       \le C(|b_E|+\hbar^2).
+\end{equation}
+
+\emph{Small positive $e$.}
+Choose $B$ large with $\kappa_H B>3$ and with the tail estimates
+below valid for $|t|\ge B$. Put
+$e_0=\tfrac14\min_{[-B,B]}\mathsf U>0$. For $0<e<e_0$ let $T<-B$
+be the unique point with $\mathsf U(T)=2e$. Use $\gamma=2$ and
+\[
+ f(t)=
+ \begin{cases}
+ 3(t-T)-B & t\le T,\\
+ -B & T\le t\le-B,\\
+ t & -B\le t\le B,\\
+ 3t-2B & t\ge B .
+ \end{cases}
+\]
+We verify $F(t)\le-c\theta e$ on every piece for $\theta$ sufficiently
+small depending on $B$.
+
+On $[-B,B]$ the imaginary part of $\mathsf U(z)$ is
+$\theta t\mathsf U'(t)+O_B(\theta^3)\le O_B(\theta^3)$, while the
+real part is at least $4e_0-O_B(\theta^2)$. Here $d-\gamma=-1$,
+so $F\le-3\theta e_0+O_B(\theta^3)$. Choose $\theta$ after fixing
+$B$, independently of how small $e$ becomes.
+On $[T,-B]$ the imaginary part is nonpositive and the real part is
+at least $0.9\mathsf U(t)\ge1.8e$. Indeed
+$\mathsf U'(t)/\mathsf U(t)\to 2\kappa_H$ at the left end and
+\eqref{eq:left-sector} bounds the derivatives on vertical segments
+of bounded length by constants times $\mathsf U(t)$. This gives
+the stated inequalities by Taylor expansion at $t$ with increment
+$-i\theta B$.
+
+For $t\ge B$, $1\le f(t)/t\le3$ and
+$t\mathsf U'(t)/\mathsf U(t)\to-2$. The derivative bounds from
+\eqref{eq:right-sector} give
+\[
+ \operatorname{Im}\mathsf U(z)
+ \le-\tfrac32\theta(f(t)/t)\mathsf U(t),\qquad
+ \operatorname{Re}\mathsf U(z)\le1.1\mathsf U(t).
+\]
+Here and on the far left $d-\gamma=1$. If $0\le T-t\le\theta^{-1/2}$,
+then $\theta|f(t)|\le\theta B+3\sqrt\theta$. The same left-end Taylor
+estimate gives
+\[
+ \operatorname{Im}\mathsf U(z)
+    \le-\kappa_H\theta|f(t)|\mathsf U(t),\qquad
+ \operatorname{Re}\mathsf U(z)\le1.1\mathsf U(t).
+\]
+Use $|f(t)|\ge B$ on this piece. Finally for $T-t\ge\theta^{-1/2}$,
+\eqref{eq:left-sector} gives
+$|\mathsf U(z)|\le C e\exp(-2\kappa_H/\sqrt\theta)$, so the term
+$-\theta e$ dominates. Indeed $\mathsf U(T)=2e$ and the leading
+left exponential has modulus independent of the vertical shift.
+This proves the claimed sign throughout. Since $\|u\|_2=1$,
+\eqref{eq:graph-bound} and \eqref{eq:strip-ratio} would imply
+\[
+  c\theta\le C\,\frac{|b_E|+\hbar^2}{e}
+       \le C\,\frac{2Mx+1}{x^2-M^2}.
+\]
+This fails for large $x$ even along a sequence with $e\to0$.
+
+\emph{All $e\ge e_0$.}
+Take $\gamma=1$, $f(t)=t$ for $|t|\le B_1$ and
+$f(t)=3t-2B_1\operatorname{sgn}t$ outside, with $B_1$ sufficiently
+large depending on $e_0$. In the exterior we can arrange
+\[
+ |\operatorname{Re}\mathsf U(z)|+
+ \theta^{-1}|\operatorname{Im}\mathsf U(z)|\le e_0/4 .
+\]
+Indeed the second term is bounded by $3|t|$ times the supremum of
+$|\partial_z\mathsf U|$ on the vertical segment from $t$ to $z(t)$.
+Both terms tend uniformly to zero by \eqref{eq:right-sector}
+and \eqref{eq:left-sector}. Hence $F\le-c\theta e$ outside.
+Inside, $d=\gamma$ and $t\mathsf U'(t)\le-c_{B_1}t^2$ by the
+single nondegenerate maximum. The imaginary part of $\mathsf U(z)$
+there equals $\theta t\mathsf U'(t)+O_{B_1}(\theta^3t^2)$.
+Taking $\theta$ small after fixing $B_1$ gives $F\le-c'\theta t^2$
+inside. Therefore
+\[
+ \hbar^2\|u'\|_2^2+
+ \int_{|t|\le B_1}t^2|u|^2\,\dd t+
+ e\int_{|t|>B_1}|u|^2\,\dd t\le C(|b_E|+\hbar^2).
+\]
+Now take real parts in \eqref{eq:graph-form}. The contribution from
+the constant $U_c-e$ is exactly $U_c-e$. The difference
+$\mathsf U(z)-U_c$ is $O_{B_1}(t^2)$ inside and bounded outside.
+Since $e\ge e_0$, the last estimate bounds all remaining terms by
+$C(|b_E|+\hbar^2)$. Both contour choices use one sufficiently small
+fixed $\theta$ after $B,e_0,B_1$ have been chosen. Dividing the
+result by $e$ and applying \eqref{eq:strip-ratio} gives
+$|1-U_c/e|=O_M(1/x)$ uniformly in $\ell$, including when
+$e$ was initially unbounded. Thus $\hbar x\to\sqrt{U_c}$
+and $|b_E|\le 2M\hbar^2 x=O_M(\hbar)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:unmarked}]
+By Lemma~\ref{lem:strip-trapping} the scaled energies
+$(E-U_c)/\hbar$ stay in a compact disk for each fixed strip.
+Removing the isolating disks of Lemma~\ref{lem:isolate} leaves a
+compact subset of the limiting resolvent set. Thus every sufficiently
+far right pole in that strip belongs to one of finitely many fixed
+overtones. Conversely each fixed overtone occurs for every sufficiently
+large $\ell$ in a wide enough strip.
+
+By \eqref{eq:orbit-spacing}, the set of finite limits of
+$-\operatorname{Im}\omega$ along sequences in $\Sigma$ with
+$\operatorname{Re}\omega\to+\infty$ is precisely
+$\{(j+\tfrac12)\lambda_c:j\ge0\}$. Its minimum gives $\lambda_c/2$.
+In the band $\lambda_c/4<-\operatorname{Im}\omega<3\lambda_c/4$
+only $j=0$ occurs sufficiently far to the right, with one pole for
+every sufficiently large $\ell$. Consecutive real parts there are
+eventually strictly increasing in $\ell$ and have gaps tending to
+$\Omega_c$. This recovers $\Omega_c$ from the set. Finally round
+\[
+ \frac{\operatorname{Re}\omega}{\Omega_c}-\alpha,\qquad
+ \frac{-\operatorname{Im}\omega}{\lambda_c}-\frac12
+\]
+to the nearest integers. Equation~\eqref{eq:orbit-spacing} makes the
+rounding unique and correct sufficiently far to the right in each
+strip, since only finitely many $j$ occur there. This also excludes
+coincidences of distinct labels in that region. Equality of the unions
+therefore gives \eqref{eq:data} for every fixed $j$.
+\end{proof}
+
+\subsection{A single set containing both fields in four dimensions}
+
+\begin{proposition}\label{prop:merged}
+In $D=4$ the union of the scalar and transverse test Maxwell radial
+pole sets, given sufficiently far to the right in every fixed strip,
+determines the exterior of Definition~\ref{def:class}. No multiplicity,
+angular degree, overtone or field label is required. The data must
+include both channels and contain no other channel.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:strip-trapping} applies to both channels by
+\eqref{eq:probeMaster}. The scalar channel begins at $\ell=0$ and
+the transverse Maxwell channel at $\ell=1$. Both have the common
+lattice $L=\ell+1/2$ for $\ell\ge1$. By Lemma~\ref{lem:strip-trapping}
+the scalar monopole cannot occur sufficiently far to the right in a
+fixed strip. The channels have common leading spacings, so
+the limiting damping set still fixes $\lambda_c$. The lowest band
+has one or two locations near each
+$(\ell+1/2)\Omega_c-i\lambda_c/2$. Within a cluster the real parts
+differ by $o(1)$, while successive clusters have gaps tending to
+$\Omega_c$. Thus the upper limit of adjacent real gaps gives
+$\Omega_c$. Rounding recovers $(\ell,j)$. At fixed $j$ take a wide
+enough strip to include both poles eventually. Count a singleton
+twice, since each field has exactly one pole there.
+
+At each $(\ell,j)$ take the sum and product of the two scaled
+energies. Their expansions follow from the sets without choosing
+a field. By \eqref{eq:BS} the coefficients of each individual
+expansion are polynomials in $j$, by induction using
+$J_0'(U_c)\ne0$. Therefore every coefficient of the sum and product
+is a polynomial known at all nonnegative integers. The two individual
+series are the roots of the resulting monic quadratic over the
+integral domain $\mathbb C[j][[\hbar]]$. They are determined up to
+a \emph{single} interchange. Indeed, substituting any proposed root
+into the product of the two linear factors makes one factor zero.
+This rules out independent choices at different overtones.
+
+Proposition~\ref{prop:probeMaster} assigns a determinant to each
+series. At $1/2$ only the vector determinant vanishes, by
+\eqref{eq:probeD} and \eqref{st:recovery}. This identifies the
+fields, and Theorem~\ref{thm:metric} now gives the metric.
+\end{proof}

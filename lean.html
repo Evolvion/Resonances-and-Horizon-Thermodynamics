@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Jan Vorel">
+  <title>Algebra and numerical checks · Photon spheres</title>
+  <link rel="stylesheet" href="guide/core.css">
+  <link rel="stylesheet" href="guide/lean.css">
+  <script src="guide/lean.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="frame bar">
+    <a class="brand" href="index.html#start" aria-label="Photon spheres, guide home"><svg width="35" height="35" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="13" fill="currentColor"/><circle cx="21" cy="21" r="17" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="21" cy="21" rx="22" ry="6.8" transform="rotate(-25 21 21)" fill="none" stroke="#c4823e" stroke-width="2.2"/></svg>Photon spheres</a>
+    <nav aria-label="Main"><a href="index.html">Interactive guide</a><a href="letter.html">Article</a><a href="lean.html" aria-current="page">Checks</a></nav>
+    <a class="pdf" href="Resonances-and-Horizon-Thermodynamics.pdf">Paper PDF <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="main" class="frame">
+<section class="check-intro">
+  <div class="minor">Verification · Sections 11 and 12</div>
+  <h1>What the checks cover</h1>
+  <p class="dek">Three short Lean proofs check the algebra used to recover the horizon product. The analytic arguments, the physical assumptions and the choice of a positive root remain in the article.</p>
+  <div class="links"><a href="lean/Inverse.lean">Read the Lean source ↗</a><a href="#replay">Run locally ↓</a><a href="#numerical">Numerical checks ↓</a></div>
+</section>
+<nav class="proof-index" aria-label="Checked identities">
+<a href="#twoOvertones">01 &nbsp; Interpolation</a><a href="#quarticProduct">02 &nbsp; Quartic</a><a href="#cubicProduct">03 &nbsp; Cubic</a>
+</nav>
+<section class="law" id="twoOvertones">
+<div class="law-summary">
+  <div class="minor">Identity 01</div>
+  <h2>Two overtone labels</h2><p>Take two distinct values of N². If two affine expressions agree at both, their constant and linear coefficients coincide. This justifies interpolating X in either dimension.</p>
+  <p class="scope">The existence of the expansion and its affine dependence on N² are inputs.</p>
+  <a class="arrow" href="letter.html#q-spec">Read equation (72) →</a>
+</div>
+<div class="code">
+  <div class="code-top"><a href="lean/Inverse.lean">Inverse.lean · line 10</a>
+  <button type="button" class="copy">Copy code</button></div>
+  <pre tabindex="0"><code>theorem twoOvertones [Field R] (x y a b c d : R) (hne : x ≠ y)
+    (hx : a + b*x = c + d*x) (hy : a + b*y = c + d*y) :
+    a = c ∧ b = d := by
+  grind</code></pre>
+</div>
+</section>
+
+<section class="law" id="quarticProduct">
+<div class="law-summary">
+  <div class="minor">Identity 02</div>
+  <h2>One damping correction</h2><p>Substitute the identities for C₀ and K into the measured damping relation. The result isolates (28 + 80N²) Ω²m², where m is the four-dimensional product.</p>
+  <p class="scope">The hypotheses supply the local residue identities. Selecting a physical positive root and checking the admissible metrics are separate steps.</p>
+  <a class="arrow" href="letter.html#q-one-damping">Read equation (75) →</a>
+</div>
+<div class="code">
+  <div class="code-top"><a href="lean/Inverse.lean">Inverse.lean · line 16</a>
+  <button type="button" class="copy">Copy code</button></div>
+  <pre tabindex="0"><code>theorem quarticProduct [CommRing R] (r t z q y u w m δ C₀ Cs K Ks : R)
+    (hδ : w*m^2 = u*δ)
+    (hC : C₀ = Cs - 10*δ) (hK : K = Ks + 8*δ)
+    (hY : 16*q*y = -r*t + 2*C₀ + 6*K - 2*r + 8*z*(r^2-C₀)) :
+    (28 + 80*z)*(w*m^2) =
+      u*(16*q*y + r*(t+2) - 2*Cs - 6*Ks - 8*z*(r^2-Cs)) := by
+  rw [hδ, hY, hC, hK]
+  grind</code></pre>
+</div>
+</section>
+
+<section class="law" id="cubicProduct">
+<div class="law-summary">
+  <div class="minor">Identity 03</div>
+  <h2>Peak and product in five dimensions</h2><p>Eliminate the local coefficients c and a to recover the peak and the square of the five-dimensional product. Here p denotes the positive square root of the peak value of p(v).</p>
+  <p class="scope">The hypotheses include stationarity, the coefficient relations and the normalization B = 4m. The code proves the identities after clearing denominators.</p>
+  <a class="arrow" href="letter.html#cu-inverse">Read equation (96) →</a>
+</div>
+<div class="code">
+  <div class="code-top"><a href="lean/Inverse.lean">Inverse.lean · line 27</a>
+  <button type="button" class="copy">Copy code</button></div>
+  <pre tabindex="0"><code>theorem cubicProduct [CommRing R] [NoNatZeroDivisors R] (s t c a w u p v m B : R)
+    (hs : 4*s = 8*c*a - 5*a^2) (ht : 4*t = 8*c*a - 7*a^2)
+    (ha : u*a = 8*w*p) (hv : v = c*p) (hm : m^2 = v^2 - p^2) (hB : B = 4*m) :
+    u*(7*s - 5*t) = 32*w*v ∧
+    u^2*((7*s - 5*t)^2 - 32*(s-t)) = 64*w^2*B^2 := by
+  have hZ : 7*s - 5*t = 4*c*a := by
+    clear ha hv hm hB
+    grind
+  have hd : 2*(s-t) = a^2 := by
+    clear ha hv hm hB
+    grind
+  clear hs ht
+  grind</code></pre>
+</div>
+</section>
+
+<section id="replay" class="replay">
+  <div><div class="minor">Optional · Lean 4</div><h2>Replay the proofs</h2>
+  <p>The three statements use the standard library. The source file supplies the namespace and common type variable. Run the command from the repository root with the pinned Lean toolchain installed.</p>
+  <p class="scope">The article builds independently. There are no Lean dependencies to install for reading or typesetting it.</p></div>
+  <div><div class="code"><div class="code-top"><span>leanprover/lean4:v4.35.0-rc3</span><button type="button" class="copy">Copy code</button></div><pre><code>python3 -B verify.py --lean</code></pre></div>
+  <details><summary>Shared Lean declarations</summary><pre><code>import Std
+
+/-! Division-free algebra from the finite-order inverses in Sections 11 and 12.
+The spectral and geometric inputs are hypotheses. No analytic result is imported. -/
+namespace PhotonSphere
+open Lean.Grind
+variable {R : Type}</code></pre></details></div>
+</section>
+<section id="numerical">
+  <div class="minor">Reproducibility · Appendix B</div>
+  <h2>Numerical and symbolic checks</h2>
+  <p>The Python suite tests special cases, identities and numerical estimates. Use <code>python3 -B verify.py</code> to run the comparisons and check local links. See <a href="letter.html#app-checks">Appendix B</a> for the tolerances and limitations.</p>
+  <label for="filter">Find a check</label><input id="filter" type="search" placeholder="Try poles, static or noise">
+  <ul id="check-list"><li><a href="checks/checks.py"><code>checks.py</code> ↗</a><a href="letter.html#app-mag-check">Controls, static limits and magnetic example →</a></li>
+<li><a href="checks/check_poles.py"><code>check_poles.py</code> ↗</a><a href="letter.html#part-B-1">Outgoing poles and local coefficients →</a></li>
+<li><a href="checks/check_probes.py"><code>check_probes.py</code> ↗</a><a href="letter.html#thm-probes">Vector and axial normalizations →</a></li>
+<li><a href="checks/check_quartic.py"><code>check_quartic.py</code> ↗</a><a href="letter.html#thm-quartic">Four-dimensional inverse and permutations →</a></li>
+<li><a href="checks/check_cubic.py"><code>check_cubic.py</code> ↗</a><a href="letter.html#app-cubic">Five-dimensional inverse and extrapolation →</a></li>
+<li><a href="checks/check_low_degree.py"><code>check_low_degree.py</code> ↗</a><a href="letter.html#app-small">Finite-degree noise experiment →</a></li>
+<li><a href="checks/check_geometry.py"><code>check_geometry.py</code> ↗</a><a href="letter.html#prop-explicit-dec">Signed exchanges, peak cubic and energy inequalities →</a></li>
+<li><a href="checks/check_static.py"><code>check_static.py</code> ↗</a><a href="letter.html#part-B-3">Displaced transmission and trace terms →</a></li>
+<li><a href="checks/check_metric.py"><code>check_metric.py</code> ↗</a><a href="letter.html#part-B-4">Optical profile and norming data →</a></li>
+<li><a href="checks/check_scattering.py"><code>check_scattering.py</code> ↗</a><a href="letter.html#app-flux">Real-frequency scattering and threshold ratios →</a></li></ul><p id="empty" hidden>No matching check. Try a different keyword.</p>
+</section>
+<div class="back"><a href="index.html">Interactive guide</a><a href="letter.html">Read the article →</a></div>
+</main>
+
+</body>
+</html>

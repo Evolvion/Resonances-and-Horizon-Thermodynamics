@@ -1,0 +1,13 @@
+<section class="law" id="@@ID@@">
+<div class="law-summary">
+  <div class="minor">Identity @@INDEX@@</div>
+  <h2>@@TITLE@@</h2><p>@@CLAIM@@</p>
+  <p class="scope">@@SCOPE@@</p>
+  <a class="arrow" href="letter.html#@@ANCHOR@@">Read equation (@@EQ@@) →</a>
+</div>
+<div class="code">
+  <div class="code-top"><a href="lean/Inverse.lean">Inverse.lean · line @@LINE@@</a>
+  <button type="button" class="copy">Copy code</button></div>
+  <pre tabindex="0"><code>@@CODE@@</code></pre>
+</div>
+</section>

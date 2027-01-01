@@ -1,0 +1,134 @@
+\section{The geometric class and the inverse problem}\label{sec:setting}
+
+In $D=n+2$ spacetime dimensions, $n\ge2$, use proper distance $\tau$ on a
+static slice. The horizon is at $\tau=0$ and time is normalized at infinity.
+Write
+\begin{equation}\label{eq:geometry}
+ \dd s^2=-a^2\dd t^2+\dd\tau^2+R^2\dd\Omega_n^2,\qquad
+ \mathcal B=\kappa_H R_h^n,\qquad
+ T=\frac{\kappa_H}{2\pi},\quad
+ TS=\frac{|\mathbb S^n|}{8\pi G_D}\mathcal B .
+\end{equation}
+Here $\dd\Omega_n^2$ is the unit sphere metric, $R_h$ is the horizon
+radius, and $|\mathbb S^n|$ is the area of that unit sphere.
+The last equality assumes the Einstein entropy $S=A_H/(4G_D)$.
+The geometric quantity $\mathcal B$ does not require field equations.
+
+Two coordinates separate the roles of the static wave and the outgoing
+wave. Let $\sigma$ increase from the horizon and let $z$ denote tortoise
+distance. Define
+\begin{align}
+ \dd\sigma&=\dd\tau/R,\qquad \dd z=\dd\tau/a=U^{-1/2}\dd\sigma,
+ \qquad U=a^2/R^2, \label{eq:coords}\\
+ \alpha&=(n-1)/2,\qquad
+ \eta=\sqrt{aR^{n-1}},\qquad V=\eta''/\eta-\alpha^2 .
+ \label{eq:potentials}
+\end{align}
+Primes in \eqref{eq:potentials} mean $\sigma$ derivatives.
+
+\begin{definition}[Analytic exterior with one photon sphere]\label{def:class}
+We impose the following hypotheses.
+\begin{enumerate}
+\item The functions $a,R$ are smooth and positive for $0<\tau<\infty$.
+Near zero $a/\tau$ and $R$ are smooth even functions with values
+$\kappa_H>0$ and $R_h>0$. At infinity $a\to1$, $\sigma\to\infty$ and
+$R e^{-\sigma}\to C_\infty\in(0,\infty)$.
+\item The functions $U$ and $V+1/(4\sigma^2)$ extend to even holomorphic
+functions on $|\operatorname{Im}\sigma|<\delta_0$ for some $\delta_0>0$.
+There $U$ has no zero except its double zero at zero. For some $\rho>0$,
+uniformly on closed substrips as $\operatorname{Re}\sigma\to+\infty$,
+\begin{equation}\label{eq:tail}
+ U=C_\infty^{-2} e^{-2\sigma}
+ (1+O(e^{-\rho\operatorname{Re}\sigma})),\qquad
+ V=O(e^{-\rho\operatorname{Re}\sigma}).
+\end{equation}
+\item On the positive axis $U$ has one critical point $\sigma_c$,
+with $U''(\sigma_c)<0$. Write $U_c=U(\sigma_c)$ and set $z(\sigma_c)=0$.
+\end{enumerate}
+\end{definition}
+
+The horizon assumptions imply
+\[
+ U=\kappa_H^2\sigma^2(1+O(\sigma^2)),\qquad
+ \eta=\sqrt{\mathcal B\sigma}\,(1+O(\sigma^2)),\qquad
+ V=-1/(4\sigma^2)+O(1).
+\]
+In particular $V$ is meromorphic, and bounds on displaced lines will
+always keep a positive distance from its pole. Two-sided smoothness
+at the horizon alone would give no uniform strip of holomorphy.
+
+\subsection{Data and conclusion}
+
+Separate the neutral, minimally coupled massless scalar as
+$e^{-i\omega t}\Phi(\tau)$ times a spherical harmonic of degree $\ell$.
+The equation in proper distance is
+\[
+ \partial_\tau(aR^n\partial_\tau\Phi)
+   +aR^n\left(\omega^2/a^2-\ell(\ell+n-1)/R^2\right)\Phi=0 .
+\]
+With $L_\ell=\ell+\alpha$, $\hbar=L_\ell^{-1}$ and $E=\hbar^2\omega^2$
+it becomes
+\begin{equation}\label{eq:wave}
+ \hbar^2 Y''=(1-E/U+\hbar^2 V)Y,\qquad Y=\eta\Phi.
+\end{equation}
+The small parameter $\hbar$ here is dimensionless.
+Quasinormal frequencies are poles of the outgoing radial Green function
+continued from $\operatorname{Im}\omega>0$. The radial waves $R^{n/2}\Phi$
+are ingoing at the future horizon and outgoing at infinity, with factors
+$e^{-i\omega z}$ and $e^{i\omega z}$, respectively. We use the branch
+with $\operatorname{Re}\omega>0$ near the maximum defined precisely
+in Lemma~\ref{lem:isolate}.
+
+At $\omega=0$ write $\Phi_\ell$ for the regular solution with
+$\Phi_\ell(0)=1$. The static transfer coefficients in physical units are
+\begin{equation}\label{eq:transfer}
+ A_\ell=\lim_{\sigma\to\infty}R^{-\ell}\Phi_\ell,\qquad H_\ell=A_\ell^{-1}.
+\end{equation}
+For instance $A_0=1$. The static equation
+$(\eta^2\Phi_\ell')'=\ell(\ell+n-1)\eta^2\Phi_\ell$
+shows that the regular solution is positive and nondecreasing. At infinity its
+growing coefficient exists by Lemma~\ref{st:regular}. If that coefficient
+vanished, $Y$ would be proportional to the decaying solution there,
+incompatible with $\Phi_\ell\ge1$.
+
+\begin{theorem}[Recovery from scalar resonances]\label{thm:main}
+Consider two exteriors of Definition~\ref{def:class} in the same dimension,
+in common units. Suppose their positive-frequency photon-sphere poles obey
+\begin{equation}\label{eq:data}
+  \omega_{\ell j}^{(1)}-\omega_{\ell j}^{(2)}
+     =O_{j,N}(L_\ell^{-N})\qquad(\ell\to\infty)
+\end{equation}
+for each fixed $j=0,1,\ldots$ and every $N\ge1$.
+Then $C_\infty$, the static relative determinant $\mathcal D(L)$
+of \eqref{st:det} for every $L>0$, all $H_\ell$, and $\mathcal B$
+are equal. In particular the products $TS$ agree under the area law
+with the same $G_D$.
+\end{theorem}
+
+The data can equivalently be given as the complete fixed-$j$
+asymptotic series. The proof uses no pole residues or continuation
+of measured frequencies to zero. Proposition~\ref{prop:recognition}
+identifies each fixed overtone from the pole sets at known degree.
+Proposition~\ref{prop:unmarked} also recovers the angular labels
+from the union of the radial sets sufficiently far to the right in every
+fixed horizontal strip. These are sufficient descriptions of the data.
+Remark~\ref{rem:sparse} gives a sparser option when labels are known.
+No stability estimate for finitely many noisy measurements follows.
+
+\subsection{How the recovery works}
+
+The proof will use three objects, each a function of one variable.
+The barrier actions $J_{2m}(E)$ are contour integrals defined near
+$U_c$ by \eqref{eq:actions}. Their separate limits as $E\downarrow0$
+supply $C_\infty$ and a sequence of static integrals $K_m$.
+These integrals determine a holomorphic coefficient $a_s(L)$ of an
+auxiliary scattering problem in the angular variable. Finally, the
+critical singularity at the horizon gives $a_s(L)=\mathcal D(L)^2$.
+The normalization of the constant scalar then yields
+\begin{equation}\label{eq:mainformula}
+ \boxed{\displaystyle
+ \mathcal B=\frac{2\pi\alpha\, C_\infty^{2\alpha}}{a_s(\alpha)} .}
+\end{equation}
+Thus the continuation in energy is carried out separately for each
+coefficient of the large-$\ell$ expansion. The outgoing resolvent at
+the asymptotically flat threshold never enters this step.

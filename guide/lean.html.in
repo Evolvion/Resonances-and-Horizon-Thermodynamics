@@ -1,0 +1,27 @@
+<main id="main" class="frame">
+<section class="check-intro">
+  <div class="minor">Verification · Sections 11 and 12</div>
+  <h1>What the checks cover</h1>
+  <p class="dek">Three short Lean proofs check the algebra used to recover the horizon product. The analytic arguments, the physical assumptions and the choice of a positive root remain in the article.</p>
+  <div class="links"><a href="lean/Inverse.lean">Read the Lean source ↗</a><a href="#replay">Run locally ↓</a><a href="#numerical">Numerical checks ↓</a></div>
+</section>
+<nav class="proof-index" aria-label="Checked identities">
+<a href="#twoOvertones">01 &nbsp; Interpolation</a><a href="#quarticProduct">02 &nbsp; Quartic</a><a href="#cubicProduct">03 &nbsp; Cubic</a>
+</nav>
+@@CARDS@@
+<section id="replay" class="replay">
+  <div><div class="minor">Optional · Lean 4</div><h2>Replay the proofs</h2>
+  <p>The three statements use the standard library. The source file supplies the namespace and common type variable. Run the command from the repository root with the pinned Lean toolchain installed.</p>
+  <p class="scope">The article builds independently. There are no Lean dependencies to install for reading or typesetting it.</p></div>
+  <div><div class="code"><div class="code-top"><span>@@TOOLCHAIN@@</span><button type="button" class="copy">Copy code</button></div><pre><code>python3 -B verify.py --lean</code></pre></div>
+  <details><summary>Shared Lean declarations</summary><pre><code>@@INTRO@@</code></pre></details></div>
+</section>
+<section id="numerical">
+  <div class="minor">Reproducibility · Appendix B</div>
+  <h2>Numerical and symbolic checks</h2>
+  <p>The Python suite tests special cases, identities and numerical estimates. Use <code>python3 -B verify.py</code> to run the comparisons and check local links. See <a href="letter.html#app-checks">Appendix B</a> for the tolerances and limitations.</p>
+  <label for="filter">Find a check</label><input id="filter" type="search" placeholder="Try poles, static or noise">
+  <ul id="check-list">@@CHECKS@@</ul><p id="empty" hidden>No matching check. Try a different keyword.</p>
+</section>
+<div class="back"><a href="index.html">Interactive guide</a><a href="letter.html">Read the article →</a></div>
+</main>

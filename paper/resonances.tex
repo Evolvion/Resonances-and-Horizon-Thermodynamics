@@ -1,0 +1,485 @@
+\section{From outgoing poles to action germs}\label{sec:resonances}
+
+The input consists of poles of a continued radial Green function.
+We first justify the use of local series to describe these poles. We give
+the argument in one dimension so that the analytic domain, angular
+parameter and normalization of the action are explicit.
+For related barrier results see \cite{BFRZ,IantBH,HZ}. The argument
+uses only the hypotheses on $U,V$ in Definition~\ref{def:class} and
+the form of \eqref{eq:wave}. In particular $V$ can be any real
+coefficient with the indicated pole, parity, analyticity and decay.
+
+\subsection{Continuation at positive energy}\label{sec:distort}
+
+Set $\mathsf U(z)=U(\sigma(z))$, $b=U'/(4U)$ and
+$\mathsf W(z)=U(V-b'-b^2)$, with the right side evaluated at $\sigma(z)$.
+Primes on $U,V,b$ denote $\sigma$ derivatives. For $Z=R^{n/2}\Phi$ the
+radial equation becomes
+\begin{equation}\label{eq:tortoise}
+ P_\hbar Z=E Z,\qquad P_\hbar=-\hbar^2\partial_z^2+
+ \mathsf U(z)+\hbar^2\mathsf W(z),\qquad Y=U^{1/4}Z .
+\end{equation}
+The origin of $z$ is the maximum. Write
+$\beta=\sqrt{-\mathsf U''(0)/2}$, where the derivative is now in $z$.
+
+\begin{lemma}\label{lem:distort}
+For any sufficiently small fixed $\theta>0$, set $k=\sqrt E/\hbar$ and
+work in $\operatorname{Re}k>0$, $\operatorname{Im}(ke^{i\theta})>0$.
+The outgoing poles in this sector coincide, including their orders,
+with the discrete eigenvalues, counted with algebraic multiplicity, of
+\[
+ P_{\theta,\hbar}=-\hbar^2e^{-2i\theta}\partial_t^2+
+       \mathsf U(e^{i\theta}t)+\hbar^2\mathsf W(e^{i\theta}t),
+ \qquad t\in\mathbb R,\qquad \operatorname{Dom}P_{\theta,\hbar}=H^2(\mathbb R).
+\]
+The comparison uses $E=\hbar^2 k^2$ and includes a neighborhood of
+$U_c$ on the positive square-root sheet. Here and below $\hbar>0$
+is fixed during analytic continuation.
+\end{lemma}
+
+\begin{proof}
+\emph{Analytic domain.}
+The coefficients are holomorphic in a neighborhood of the double sector
+$z=e^{i\varphi}t$, $t\in\mathbb R$, $|\varphi|\leq\theta_0$, for some
+$\theta_0>0$. To see this, integrate $\dd z/\dd\sigma=U^{-1/2}$ at the
+right end. For $0<\epsilon<\min(1,\rho)$ one obtains
+\[
+ z=C_\infty e^\sigma(1+O(e^{-\epsilon\operatorname{Re}\sigma})).
+\]
+The bound holds on a smaller strip and also for derivatives of the
+relative error. Taking the logarithm and solving by contraction in a
+small disk about $\log(z/C_\infty)$ gives an analytic inverse on a sector.
+In particular, on this sector at infinity,
+\begin{equation}\label{eq:right-sector}
+ \mathsf U(z)=z^{-2}(1+O(|z|^{-\epsilon})),\qquad
+ \mathsf W(z)=O(|z|^{-2}).
+\end{equation}
+At the other end
+$z=\kappa_H^{-1}\log\sigma+c+g(\sigma^2)$, with $g$ analytic at zero.
+Inverting in $e^{\kappa_H z}$ covers a left half-plane.
+Since $b=1/(2\sigma)+O(\sigma)$, the pole in $V-b'-b^2$ cancels.
+Analytic inversion at zero gives, for some $a_->0$,
+\begin{equation}\label{eq:left-sector}
+ \mathsf U(z)=a_- e^{2\kappa_H z}
+     (1+O(e^{2\kappa_H\operatorname{Re}z})),\qquad
+ \mathsf W(z)=O(e^{2\kappa_H\operatorname{Re}z}).
+\end{equation}
+Local inverses along the remaining compact interval supply the middle
+of the sector. These constructions agree on real overlaps and hence
+on narrower complex overlaps. On the right, Cauchy estimates on disks
+of radius proportional to $|z|$ preserve the order of the bounds in
+\eqref{eq:right-sector} under any fixed number of applications of
+$z\partial_z$. On the left use fixed-radius disks in the half-plane.
+The $j$th angular derivatives there are
+$O_j((1+|z|)^j e^{2\kappa_H\operatorname{Re}z})$ and are uniformly
+bounded on a narrower double sector.
+
+\emph{Outgoing solutions.}
+Put $B_\hbar=\mathsf U+\hbar^2\mathsf W$. On the right
+ray the outgoing solution is $e^{ikz}m(z)$, where
+\[
+ m(z)=1+\int_z^\infty
+ \frac{e^{2ik(s-z)}-1}{2ik\hbar^2}\,B_\hbar(s)m(s)\,\dd s .
+\]
+On the translated ray $s=z+re^{i\varphi}$, $r\ge0$, with
+$\operatorname{Im}(ke^{i\varphi})>0$ the exponential has modulus at most
+one. The $j$th iterate starting from $1$ is bounded in absolute value
+by
+\[
+ \frac{1}{j!}\left(\frac{1}{|k|\hbar^2}
+           \int_0^\infty |B_\hbar(z+re^{i\varphi})|\,\dd r\right)^j .
+\]
+Here we mean the term with $j$ integrations. The bound is locally
+uniform in $k$ and in $z$ in the right sector. In particular
+$m(z)\to1$ and $m'(z)\to0$ at the right end, the latter by
+differentiating the integral with lower endpoint $z$.
+For $\operatorname{Im} k>0$ and $\operatorname{Re}k>0$ one may deform the
+ray from angle zero to $\theta<\theta_0$. More explicitly, on the sector
+between them iterate on translated rays starting at $z$. Each iterate
+is holomorphic and independent of the direction by induction, since
+the closing arc at infinity contributes $O(|s|^{-1})$. The previous
+iterate is uniformly bounded there by the same ordered integral
+estimate. Local uniform convergence gives the same germ at zero.
+Apply the construction also to $B_\hbar(-z)$ on the left.
+
+\emph{Poles and multiplicities.}
+Choosing $\varphi=\theta$ continues both solutions holomorphically to
+the stated sector in $k$. They decay at the respective ends of the
+tilted line. Each square-integrable subspace at one end has dimension
+one. Indeed the solution there is asymptotic to the decaying
+exponential, and a second solution obtained by reduction of order grows
+like the opposite exponential. Their Wronskian in $z$, denoted by
+$D(k)$, vanishes precisely when a single nonzero solution decays at
+both ends. The equation and bounded coefficients then put this solution
+in $H^2$ on the tilted line. The Wronskian in $t$ is $e^{i\theta}D(k)$.
+
+The tilted free operator has spectrum $e^{-2i\theta}[0,\infty)$,
+disjoint from the indicated energies. Multiplication by the tilted
+potential is compact $H^2\to L^2$ by local compactness on bounded
+intervals and uniform decay off them. At $\operatorname{Im} k>0$,
+$D(k)\ne0$ by self-adjointness of the real problem, since
+$\operatorname{Im}E>0$. The analytic Fredholm theorem thus gives a
+meromorphic tilted resolvent with isolated eigenvalues of finite
+algebraic multiplicity.
+
+Let $Z_-,Z_+$ be the two outgoing solutions and set
+$D=\operatorname{Wr}_z(Z_-,Z_+)$. For $t<t'$ the derivative jump
+condition gives the kernels on the physical and tilted lines,
+respectively, as
+\[
+ -\frac{Z_-(t)Z_+(t')}{\hbar^2D(k)},\qquad
+ -\frac{e^{i\theta}Z_-(e^{i\theta}t)Z_+(e^{i\theta}t')}
+        {\hbar^2D(k)}.
+\]
+For $t>t'$ interchange the arguments. The first expression on
+compact intervals is defined throughout the sector by propagating
+the continued Cauchy data at zero along the real axis. It agrees
+with the physical kernel for $\operatorname{Im}k>0$.
+At a zero of $D$ neither kernel numerator
+vanishes identically, since the two nonzero solutions there are
+proportional. Thus some pair of compactly supported tests detects the
+full zero order of $D$ as a pole. Conversely such tests detect any
+nonzero leading Laurent coefficient of the tilted resolvent by density.
+It follows that the orders agree. The eigenspace is one-dimensional,
+so the generalized eigenspace has a single Jordan block. Its size equals
+the resolvent pole order and the algebraic multiplicity. The change
+from $k$ to $E$ preserves orders since $k\ne0$.
+\end{proof}
+
+\subsection{Isolation on the scale of the level spacing}
+
+\begin{lemma}\label{lem:isolate}
+For each fixed $j=0,1,\ldots$ there is exactly one pole, counted with
+algebraic multiplicity, in
+\[
+ \left|(E-U_c)/\hbar+i\beta(2j+1)\right|<\beta/2
+\]
+for all sufficiently small $\hbar$. In the scaled energy variable
+$\zeta=(E-U_c)/\hbar$, the tilted resolvent
+$\hbar(P_{\theta,\hbar}-U_c-\hbar\zeta)^{-1}$ is uniformly bounded
+on compact sets disjoint from the limiting levels.
+\end{lemma}
+
+\begin{proof}
+\emph{Uniform estimate.}
+Take $\mu=-\theta+i$ with $\theta>0$ small and fixed. Then
+$\operatorname{Re}(\mu e^{-2i\theta})=\sin(2\theta)-\theta\cos(2\theta)>0$.
+Uniform angular Taylor expansion gives
+\begin{align*}
+ \operatorname{Re}\{\mu[\mathsf U(e^{i\theta}t)-U_c]\}
+ &=\theta[U_c-\mathsf U(t)-t\mathsf U'(t)]
+      +O(\theta^2\min(t^2,1))\\
+ &\geq c\theta\min(t^2,1).
+\end{align*}
+Indeed $t\mathsf U'(t)\leq0$ and the maximum is nondegenerate.
+The remainder follows from the sector estimates and the double zero
+at $t=0$.
+
+After the unitary change $t=\sqrt{\hbar}\,y$ write
+$A_\hbar=(P_{\theta,\hbar}-U_c)/\hbar$ in the new variable. Explicitly,
+\[
+ A_\hbar=-e^{-2i\theta}\partial_y^2+
+ \frac{\mathsf U(e^{i\theta}\sqrt{\hbar}\,y)-U_c}{\hbar}
+ +\hbar\mathsf W(e^{i\theta}\sqrt{\hbar}\,y).
+\]
+Integration by parts gives, with the inner product linear in its
+first entry,
+\begin{equation}\label{eq:coercive}
+ \operatorname{Re}\langle\mu A_\hbar v,v\rangle
+ \geq c_\theta\left(\|v'\|_2^2+
+ \int_{\mathbb R}\min(y^2,\hbar^{-1})|v|^2\,\dd y\right)
+       -C\hbar\|v\|_2^2 .
+\end{equation}
+The local limit is
+$A_0=-e^{-2i\theta}\partial_y^2-\beta^2 e^{2i\theta}y^2$.
+Set $\zeta_*=-1/\mu$. The form of $\mu(A_\hbar-\zeta_*)$ adds
+$\|v\|_2^2$ to the left side of \eqref{eq:coercive}. It is continuous
+and coercive on $H^1$ for each sufficiently small positive $\hbar$.
+At zero use $\mathcal Q_0=\{v\in H^1 : yv\in L^2\}$ with the additional
+squared norm $\|yv\|_2^2$. The limiting potential satisfies
+$\operatorname{Re}(-\mu\beta^2 e^{2i\theta})>0$. We take $A_0$ to be
+the operator defined by this form after undoing the shift and rotation.
+Lax--Milgram gives uniformly bounded inverses
+$R_\hbar=(A_\hbar-\zeta_*)^{-1}$ on $L^2$, including $\hbar=0$.
+For each fixed positive $\hbar$ the potential is bounded, so the weak
+equation gives the operator domain $H^2$.
+
+\emph{Norm convergence.}
+Along any sequence $\hbar\downarrow0$, suppose $f_\hbar$ converges
+weakly to $f$ in $L^2$ and put $v_\hbar=R_\hbar f_\hbar$.
+Estimate \eqref{eq:coercive} bounds the $H^1$ norms uniformly. It bounds
+the squared $L^2$ mass outside $[-M,M]$ by $C/M^2$ for $\hbar\le M^{-2}$.
+Local compactness and this uniform tail bound give strong subsequential
+convergence in $L^2$. The limit belongs to the limiting form domain
+by the estimate on each bounded interval followed by monotone
+convergence. For every fixed $M$, the rescaled potential converges
+uniformly to $-\beta^2 e^{2i\theta}y^2$ on $[-M,M]$ by Taylor's
+formula. Thus one may pass to the weak equation on compactly supported
+smooth tests, using weak $H^1$ convergence for the derivative term.
+Density in the limiting form domain identifies the unique limit as
+$R_0 f$. This proves strong convergence of $R_\hbar f_\hbar$ for the
+whole sequence. The limiting inverse is compact by the same tail
+estimate, so $R_0 f_\hbar\to R_0 f$ strongly as well. If
+$\|R_\hbar-R_0\|$ did not tend to zero, one could choose unit inputs
+on which the difference stays bounded below, and then extract a weakly
+convergent subsequence. This contradicts the preceding two limits.
+
+\emph{Counting the levels.}
+With $d=-i\beta e^{2i\theta}$ one has $\operatorname{Re}d>0$.
+The functions $e^{-dy^2/2}H_j(\sqrt d\,y)$, with $H_j$ the Hermite
+polynomials, are eigenvectors at $-i\beta(2j+1)$. Their span is dense.
+Indeed orthogonality to all polynomial multiples of the Gaussian makes
+all Taylor coefficients of the entire Fourier transform of the
+Gaussian-weighted function vanish. Since $A_0$ has compact resolvent,
+each spectral point is isolated with a nonzero Riesz projection.
+On the dense span just described, such a projection kills every
+eigenvector except the one at its own level, if present. Boundedness
+of the projection therefore excludes other spectral points and shows
+that each listed level is algebraically simple.
+
+For a compact set $K$ disjoint from these levels put
+\[
+ D_K=\sup_K|\zeta-\zeta_*|,\qquad
+ M_K=\sup_K\|[I-(\zeta-\zeta_*)R_0]^{-1}\|<\infty .
+\]
+Once $D_K M_K\|R_\hbar-R_0\|\le1/2$ and $\|R_\hbar-R_0\|\le1$,
+the Neumann series about the limiting inverse gives
+\[
+ \begin{aligned}
+ (A_\hbar-\zeta)^{-1}
+   &=R_\hbar[I-(\zeta-\zeta_*)R_\hbar]^{-1},\\
+ \sup_{\zeta\in K}\hbar\|(P_{\theta,\hbar}-U_c-\hbar\zeta)^{-1}\|
+   &\le 2M_K(\|R_0\|+1).
+ \end{aligned}
+\]
+The first line converges in norm uniformly on $K$ to
+$(A_0-\zeta)^{-1}$. This argument uses no normality of the tilted
+operator. Integrating on the
+circle of radius $\beta/2$ about the $j$th level shows that the Riesz
+projections $\Pi_\hbar$ converge in norm to $\Pi_0$. Once
+$\|\Pi_\hbar-\Pi_0\|<1$, restriction of each projection to the other's
+range is injective. Hence the rank stays one. Lemma~\ref{lem:distort}
+transfers this count to the physical poles.
+\end{proof}
+
+There is an alternative check on the analytic case. For
+$e^{2i\theta}(P_{\theta,\hbar}-U_c)$ the symbol hypotheses of
+\cite[Theorem~3, Eq.~(5.1)]{HZ} hold with order function $1+\xi^2$.
+The coefficients are bounded and holomorphic on a uniform thin strip
+about the tilted $t$-axis by the sector construction. The symbol is a
+polynomial in $\hbar$. Its principal part vanishes to second order at
+the origin, and after multiplication by $\mu e^{-2i\theta}$ its real
+part dominates $c_\theta(\xi^2+\min(t^2,1))$. This gives the elliptic
+Hessian with range in a rotated half-plane and the required ellipticity
+away from the origin. We retain the form proof because it also applies
+to the piecewise analytic coefficients in Proposition~\ref{prop:smooth}.
+
+\subsection{A local series for actual poles}
+
+\begin{proposition}\label{prop:series}
+The pole of Lemma~\ref{lem:isolate} has an expansion
+\[
+ E_j(\hbar)\sim U_c+\sum_{s\geq1} e_s(j)\hbar^s,\qquad
+ e_1(j)=-i\beta(2j+1).
+\]
+The coefficients are obtained by solving the outgoing local transport
+equations in holomorphic germs at $z=0$.
+\end{proposition}
+
+\begin{proof}
+\emph{The local equations.}
+Choose $S(0)=0$, $(S')^2=\mathsf U-U_c$ and
+$S'(z)=i\beta z+O(z^2)$. Inserting $e^{S/\hbar}\sum_{r\geq0}\hbar^r u_r$
+in \eqref{eq:tortoise} gives $\mathcal L_j u_0=0$ with
+$\mathcal L_j=-2S'\partial_z-S''-e_1$ and
+\begin{equation}\label{eq:transport}
+ \mathcal L_j u_r=u_{r-1}''-\mathsf W u_{r-1}
+         +\sum_{s=2}^{r+1}e_s u_{r+1-s},\qquad r\ge1 .
+\end{equation}
+All derivatives here are in $z$. The leading amplitude is
+$u_0=z^j b_0(z)$ with $b_0(0)=1$ holomorphic, by integrating its
+logarithmic derivative. Divide the right side of \eqref{eq:transport}
+by $-2S'u_0$ to obtain $(u_r/u_0)'$. The residue of this quotient
+depends on $e_{r+1}$ with coefficient $-1/(2i\beta)$. Vanishing of
+the residue fixes $e_{r+1}$ uniquely. A primitive with zero Laurent
+constant has pole order at most $j$, so $u_r$ is holomorphic.
+More precisely, if $j-2r>0$, the preceding amplitudes give a right
+side vanishing to order at least $j-2r$, since the two derivatives
+cost at most two orders. The primitive then has pole order at most
+$2r$. Thus by induction $u_r$ vanishes to order at least
+$\max(0,j-2r)$.
+
+\emph{Cutoff and normalization.}
+For fixed $N$ truncate the amplitudes at $r=N$ and the energy at $s=N+1$.
+Restrict to $z=e^{i\theta}t$ and multiply by a smooth cutoff equal to one
+near zero, with compact support in the common domain of these finitely
+many germs. We can arrange $\operatorname{Re}S(e^{i\theta}t)\le -c t^2$
+there since the quadratic coefficient has real part
+$-\beta\sin(2\theta)/2<0$. Denote the trial state by $w_N$ and the
+truncated energy by $E_N$. The transport equations cancel all powers
+through $\hbar^{N+1}$. On the cutoff support the uncancelled terms
+are bounded by $C_N\hbar^{N+2}e^{-ct^2/\hbar}$, apart from exponentially
+small derivatives of the cutoff. Thus
+\[
+ \|(P_{\theta,\hbar}-E_N)w_N\|_2=O_N(\hbar^{N+2+1/4}),\qquad
+ \|w_N\|_2\ge c_N\hbar^{j/2+1/4}.
+\]
+For the second assertion rescale $t=\sqrt{\hbar}\,y$ on a bounded
+$y$ interval about zero. The exponential tends uniformly there to
+$e^{-dy^2/2}$ with $d=-i\beta e^{2i\theta}$. By the vanishing orders,
+the amplitude divided by $\hbar^{j/2}$ converges to a polynomial of
+degree $j$ with leading coefficient $e^{ij\theta}$. Terms from $u_r$,
+$r>0$, can only contribute lower degrees.
+
+\emph{From the residual to the pole.}
+Let $v_N$ be the unitarily rescaled state normalized to norm one,
+$\zeta_N=(E_N-U_c)/\hbar$ and $r_N=(A_\hbar-\zeta_N)v_N$. Thus
+$\|r_N\|_2=O_N(\hbar^{N+1-j/2})$. Take $N+1>j/2$.
+Let $\zeta_\hbar$ denote the simple eigenvalue inside the circle of
+Lemma~\ref{lem:isolate}. The product
+$(A_\hbar-\zeta)^{-1}(I-\Pi_\hbar)$ extends holomorphically inside the
+circle. Write $G_\hbar(\zeta)$ for this extension. Its norm on the
+circle is uniformly bounded by the lemma, so Cauchy's formula bounds
+it uniformly on the concentric disk of radius $\beta/4$, which
+contains $\zeta_N$ for small $\hbar$. The identity
+$G_\hbar(\zeta)(A_\hbar-\zeta)v=(I-\Pi_\hbar)v$ for domain vectors
+persists by holomorphy even at the pole. Applying it to $v_N$ gives
+\[
+ \|(I-\Pi_\hbar)v_N\|_2\le C\|r_N\|_2,\qquad
+ |\zeta_\hbar-\zeta_N|
+ \le\frac{\|\Pi_\hbar\|\,\|r_N\|_2}{1-C\|r_N\|_2}.
+\]
+The second estimate follows from
+$\Pi_\hbar r_N=(\zeta_\hbar-\zeta_N)\Pi_\hbar v_N$. The projections
+are uniformly bounded by norm convergence. For any requested order
+one may take $N$ arbitrarily large at fixed $j$ and then discard
+unneeded powers of the polynomial $E_N$. This proves the claimed
+asymptotic expansion without assuming convergence of the series.
+\end{proof}
+
+\subsection{Identification from pole sets at known angular degree}
+
+\begin{proposition}\label{prop:recognition}
+For each known angular degree $\ell$, let $\Sigma_\ell$ be the set of
+outgoing radial poles in the positive-frequency sector of
+Lemma~\ref{lem:distort}. The sets at large $\ell$ in all fixed
+strips $|\operatorname{Im}\omega|\le M$
+determine $U_c$, $\beta$ and the individual photon-sphere poles for
+each fixed $j$ at all sufficiently large $\ell$. No overtone labels,
+branch selections or multiplicities are required.
+\end{proposition}
+
+\begin{proof}
+Put $e+i b_E=E=\hbar^2\omega^2$ with $\hbar=1/L_\ell$.
+For $e>0$ in the strip,
+\[
+ |b_E|\le 2M\hbar\sqrt{e+M^2\hbar^2}
+          \le 2M\hbar\sqrt e+2M^2\hbar^2 .
+\]
+For $e\ge U_c+\delta$ with any fixed $\delta>0$, the frequency is
+in the sector of Lemma~\ref{lem:distort} when $\hbar$ is small.
+Testing \eqref{eq:coercive} on its putative eigenfunction gives
+$\theta(e-U_c)\le |b_E|+C\hbar^2$. This is impossible uniformly for
+$e\ge U_c+\delta$, since
+$(e-U_c)/\sqrt e\ge\delta/\sqrt{U_c+\delta}$. Conversely,
+Proposition~\ref{prop:series} gives
+\begin{equation}\label{eq:orbit-spacing}
+ \omega_{\ell j}=L_\ell\Omega_c-i(j+\tfrac12)\lambda_c
+                     +O_j(L_\ell^{-1}),\qquad
+ \Omega_c=\sqrt{U_c},\quad \lambda_c=\beta/\sqrt{U_c}.
+\end{equation}
+Thus
+\[
+ \Omega_c=\sup_{M>0}\limsup_{\ell\to\infty}
+ \sup\left(\{0\}\cup
+ \left\{\frac{\operatorname{Re}\omega}{L_\ell}:
+   \omega\in\Sigma_\ell,\ |\operatorname{Im}\omega|\le M\right\}\right).
+\]
+With $U_c$ known, form the scaled values
+$(\omega^2-L_\ell^2 U_c)/L_\ell$. Their finite limit points as
+$\ell\to\infty$ are precisely $-i\beta(2j+1)$ by the existence and
+compact-set exclusion of Lemma~\ref{lem:isolate}. The distance of the
+nearest one to zero fixes $\beta$. The isolating disks in that lemma
+now select each fixed overtone. The choice of strip may depend on $j$.
+\end{proof}
+
+\subsection{Quantization by a formal residue}
+
+Use $q_E=1-E/U$ and define the formal series $p=\sum_{r\ge0}\hbar^r p_r$
+in the $\sigma$ variable by
+\begin{equation}\label{eq:riccati}
+\begin{aligned}
+ p^2+\hbar p'&=q_E+\hbar^2 V,\qquad p_0=\sqrt{q_E},\\
+ 2p_0p_r&=\mathbf1_{r=2}V-p_{r-1}'-\sum_{a=1}^{r-1}p_a p_{r-a}
+ \qquad(r\ge1).
+\end{aligned}
+\end{equation}
+For $0<E<U_c$ take $p_0$ positive on the upper lip of the interval
+between the two positive turning points. Put
+\begin{equation}\label{eq:actions}
+ J_{2m}(E)=-\frac12\oint_{\mathcal C_E}p_{2m}(\sigma,E)\,\dd\sigma,
+ \qquad m=0,1,\ldots,
+\end{equation}
+with counterclockwise orientation about just that cut. In particular
+$J_0$ is positive. A small fixed circle about $\sigma_c$ works near
+$U_c$ and defines functions holomorphic in $E$ through $U_c$.
+We avoid integration through singular turning points for the higher
+coefficients.
+
+\begin{proposition}\label{prop:actions}
+For every fixed $j$ the expansions of the physical poles obey the formal
+identity
+\begin{equation}\label{eq:BS}
+ \sum_{m\ge0}\hbar^{2m}J_{2m}(E_j(\hbar))
+       =i\pi\hbar(j+\tfrac12).
+\end{equation}
+All the labeled pole expansions together determine the Taylor series
+of every $J_{2m}$ at $U_c$.
+\end{proposition}
+
+\begin{proof}
+Work coefficientwise on the fixed small circle. At $E=U_c$ the upper
+lip branch has leading term
+$-i\sqrt{-U''(\sigma_c)/(2U_c)}(\sigma-\sigma_c)$, as seen by
+approaching from above the cut. The outgoing phase derivative
+$\partial_\sigma S=S'(z)/\sqrt U$ has the opposite sign. Hence the
+outgoing logarithmic derivative $\hbar\partial_\sigma\log Y$ obtained
+from the transport construction is $-p(\sigma,-\hbar,E_j(\hbar))$
+by uniqueness of the recursion with that leading root.
+
+The residue of this logarithmic derivative at $\sigma_c$ is $\hbar j$.
+In fact the analytic factor $U^{1/4}$ contributes zero, $u_0$ has
+order $j$, and all higher terms of the logarithm after extracting $u_0$
+are Laurent series whose derivatives have zero residue. On the other
+hand the odd and even parts of $p$ at fixed $E$ satisfy
+$p_{\rm odd}=-(\hbar/2)\partial_\sigma\log p_{\rm even}$.
+After substituting $E_j(\hbar)$ the odd part has residue $-\hbar/2$,
+since the leading root has a simple zero and all subsequent logarithmic
+corrections again have residue-free derivatives. The even part enters
+with a minus sign. Its contribution to the residue is the left side
+of \eqref{eq:BS} divided by $\pi i$. This proves \eqref{eq:BS}.
+
+Write $J_{2m}(E)=\sum_{s\ge0}c_{m,s}(E-U_c)^s$.
+At weight $r$ the only new coefficients in \eqref{eq:BS} occur in
+\[
+ \sum_{2m+s=r}c_{m,s}\,e_1(j)^s.
+\]
+Every other contribution uses coefficients of smaller weight and the
+known pole data. The distinct powers are separated by varying $j$,
+since $e_1(j)=-i\beta(2j+1)$ takes infinitely many values. In
+particular $J_0(U_c)=0$ and $J_0'(U_c)=-\pi/(2\beta)$.
+This triangular determination requires no limit in which $j$ grows
+with $\ell$.
+\end{proof}
+
+\begin{remark}[Sparse labeled observations]\label{rem:sparse}
+If the labels are supplied, any infinite subset of overtone indices
+suffices. Each polynomial in the last proof is fixed by its values
+on that subset. For each of these fixed $j$ one only needs the pole
+sequence along an unbounded subsequence of angular degrees, since
+successive coefficients of an asymptotic expansion can be extracted
+by taking limits along that subsequence. The subsequences can even be
+disjoint. For instance, sample $j$ at $\ell=2^j(2k+1)$ for integers
+$k$ sufficiently large depending on $j$. This uses at most one pole
+per degree. It gives no uniform control in a growing overtone index.
+\end{remark}

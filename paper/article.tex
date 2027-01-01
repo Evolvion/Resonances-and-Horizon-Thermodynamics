@@ -1,0 +1,423 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm}
+\usepackage{array,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{174F67}
+\definecolor{quiet}{HTML}{526570}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,linktoc=all]{hyperref}
+\hypersetup{pdfauthor={Jan Vorel},pdftitle={What Photon-Sphere Resonances Determine About Black-Hole Geometry and Thermodynamics},pdfsubject={Inverse resonance data for analytic spherical black holes},pdfkeywords={photon sphere, quasinormal modes, inverse scattering, black-hole thermodynamics},pdflang={en}}
+\usepackage[open,numbered,openlevel=1]{bookmark}
+\urlstyle{same}
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{244mm}
+\setlength{\oddsidemargin}{-.4mm}
+\setlength{\evensidemargin}{-.4mm}
+\setlength{\topmargin}{-10mm}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{7mm}
+\setlength{\footskip}{12mm}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{1.2pt}
+\setcounter{tocdepth}{2}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.09}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+\newcommand{\dd}{\mathrm d}
+\newcommand{\authoremail}{jan.vorel@evolvion.com}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\makeatletter
+\newcommand{\articlecontents}{%
+  \vspace{5pt}%
+  \pdfbookmark[1]{Contents}{article-contents}%
+  \begingroup
+    \normalsize
+    \hypersetup{linkcolor=black}%
+    \c@tocdepth=1\relax
+    \renewcommand*{\l@section}{\@dottedtocline{1}{0em}{2.2em}}%
+    \begin{quote}
+      \setlength{\parskip}{0.8pt}%
+      {\centering\bfseries Contents\par}
+      \vspace{6pt}%
+      \@starttoc{toc}%
+    \end{quote}
+  \endgroup
+  \newpage}
+\def\ps@research{%
+  \def\@oddhead{\small\color{quiet}J. Vorel\quad
+    \textbar\quad Black-hole geometry from photon-sphere resonances\hfil
+    \thepage}%
+  \let\@evenhead\@oddhead
+  \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{research}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{What Photon-Sphere Resonances Determine About Black-Hole Geometry and Thermodynamics}{title}
+\begin{center}
+ {\LARGE\bfseries What Photon-Sphere Resonances Determine\\[4pt]
+ About Black-Hole Geometry and Thermodynamics\par}
+ \vspace{13pt}
+ {\large Jan Vorel\par}
+ \vspace{1pt}
+ {\small\href{mailto:\authoremail}{\texttt{\authoremail}}\par}
+ \vspace{7pt}
+ {\normalsize 1 January 2027\par}
+\end{center}
+\begin{abstract}
+We study analytic, static, asymptotically flat spherical exteriors
+with one nondegenerate photon sphere and prescribed end behavior.
+The exact large-angular-momentum expansions of neutral massless
+scalar poles at every fixed overtone determine $\kappa_H R_h^{D-2}$
+and all static scalar transfer coefficients. We continue the barrier
+actions to zero energy and recover a relative determinant.
+Under the area law the horizon product fixes $TS$.
+In Einstein gravity with $\Lambda=0$ and the weak energy condition,
+equality in a scalar bound characterizes Schwarzschild--Tangherlini.
+Adding a test Maxwell field separates surface gravity and area and
+determines the metric for $4\le D\le6$, and under standard falloff
+for $D\ge7$. In four dimensions the combined pole sets in fixed
+damping strips suffice even without labels.
+In a five-dimensional cubic family four scalar coefficients fix
+the metric. In the four-dimensional monic quartic family these
+leave a continuous ambiguity. One more damping coefficient fixes
+the product. The five numbers, the classical action germ and the
+scalar pole sets in a common sector each determine the same list
+of at most three metrics, classified by signed flavor permutations.
+We quantify the effect of measurement error in both families.
+Beyond analyticity we construct two smooth exteriors obeying the
+dominant energy condition with identical scalar expansions to
+all orders and an area difference exceeding $5.33\%$.
+\end{abstract}
+\articlecontents
+
+\section{Introduction}\label{sec:intro}
+
+A Reissner--Nordstr\"om black hole and a Kaluza--Klein black hole
+can have different horizon areas while sharing the scalar poles in
+a sector about the positive real frequency axis.
+Globlek constructed this pair by flavor exchange and observed that
+their temperatures and entropies have the same product \cite{famGloblek}.
+How much of this coincidence follows from the pole locations alone?
+
+The distinction matters because a symmetry of a particular wave
+equation can preserve several quantities. Recoverability requires
+a statement about \emph{every} pair producing the same data in a
+specified class. We take the observable to be the positive-frequency
+photon-sphere poles of a massless, minimally coupled scalar. Time is
+normalized at infinity. Our main invariant is
+\[
+ \mathcal B=\kappa_H R_h^n,\qquad
+ A_H=|\mathbb S^n|R_h^n,\qquad
+ TS=\frac{|\mathbb S^n|}{8\pi G_D}\mathcal B .
+\]
+Here $n=D-2$, $R_h$ is the horizon radius and $\kappa_H$ is the
+surface gravity. Only the last identity uses the Einstein entropy law.
+
+\subsection{What the data determine}
+
+We distinguish three questions. Which horizon quantity survives a
+scalar ambiguity? When do the data determine the whole exterior?
+How many expansion coefficients suffice in a restricted family?
+Throughout, $L=\ell+(n-1)/2$ and an expansion coefficient is defined
+by a limit as the angular degree $\ell$ tends to infinity.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.354\linewidth}
+   >{\raggedright\arraybackslash}p{.456\linewidth}l@{}}
+\toprule
+\textbf{Data} & \textbf{Conclusion and scope} & \textbf{Result}\\
+\midrule
+All scalar expansions &
+$\mathcal B$ and static transfers in the analytic class &
+Thm.~\ref{thm:main}\\[3pt]
+Scalar and test Maxwell expansions &
+$\kappa_H$ and $A_H$ separately in every dimension &
+Thm.~\ref{thm:probes}\\[3pt]
+Classical barrier action &
+Sharp area bound under the radial null energy condition &
+Thm.~\ref{thm:area}\\[3pt]
+Scalar expansions under the weak energy condition &
+Schwarzschild--Tangherlini rigidity in Einstein gravity &
+Cor.~\ref{cor:rigidity}\\[3pt]
+Both fields in $D=4,5,6$ or under standard falloff &
+Entire exterior metric &
+Thm.~\ref{thm:metric}\\[3pt]
+Scalar alone when $\dd R/\dd\tau=a$ &
+Entire metric in every dimension &
+Prop.~\ref{prop:scalar-metric}\\[3pt]
+Scalar data to $L^{-1}$ at two overtones, to $L^{-2}$ at one &
+$\mathcal B$ and at most three metrics in the quartic family &
+Thm.~\ref{thm:quartic}\\[3pt]
+One more test Maxwell coefficient &
+Unique metric in the quartic family &
+Prop.~\ref{prop:quartic-Maxwell}\\[3pt]
+Classical action or five scalar coefficients in the quartic family &
+Exact list of metrics sharing the scalar poles in a common sector &
+Thm.~\ref{thm:classify}\\[3pt]
+Scalar data to $L^{-1}$ at two overtones in $D=5$ &
+Unique metric in the cubic family &
+Thm.~\ref{thm:cubic}\\[3pt]
+Labeled poles at $k$ large degrees &
+Extrapolation error in both polynomial families &
+Thm.~\ref{thm:finite-fit}\\[3pt]
+Combined set of both fields in $D=4$ &
+Entire metric without angular, overtone or field labels &
+Prop.~\ref{prop:merged}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table assumes a known dimension and common units. Metric
+determination means uniqueness of the exterior in proper distance with
+the clock fixed at infinity. The last row requires all poles of the two
+channels sufficiently far to the right in every fixed damping strip.
+Only the extrapolation row uses poles at finitely many degrees.
+
+There is a case in which the scalar channel identifies a specific
+vacuum metric even among exteriors containing matter. The classical
+action gives the integral $I$ in \eqref{eq:I}. Combining it with
+$\mathcal B$ gives the dimensionless ratio
+\[
+ \Xi=\frac{2\mathcal B I^{n-1}}{n-1}.
+\]
+Under the Einstein and weak energy hypotheses of
+Theorem~\ref{thm:area}, $\Xi\le1$. If $\Xi=1$, the exterior is
+Schwarzschild--Tangherlini with $R_h=1/I$. One need not assume
+vacuum or the radial stress condition to make this identification.
+
+The leading real frequency and damping determine the frequency and
+instability exponent of the circular null orbit
+\cite{famCardoso,Dolan}. These two numbers already suffice on the
+particular charged pair above. In the four-charge family even the
+next frequency correction leaves a continuous ambiguity. Once that
+correction is known at two overtones, a single further damping
+coefficient fixes the product by \eqref{q:one-damping}. A cubic then
+counts the possible metrics.
+We give explicit triples in Section~\ref{sec:triples}, including a
+triple of four-charge solutions. Globlek's transform gives the
+forward equivalence, including the three static partners in the
+four-charge family \cite[Supplement, Secs.~S2 and S4]{famGloblek}.
+Theorem~\ref{thm:classify} proves the converse for every admissible
+real monic quartic $H=R^4$ in the coordinate $P=v^2-m^2$.
+If $H(-m)<0$ the metric is unique. Otherwise all ambiguity comes
+from real permutations satisfying one horizon sign condition.
+Even the classical action germ singles out exactly
+this same list.
+
+In five dimensions the static three-charge family belongs to a
+cubic class. Here the leading spacings and the first real correction
+at two overtones suffice for the whole metric. The explicit inverse
+\eqref{cu:inverse}--\eqref{cu:restore} also shows why one overtone
+can fail. In both dimensions the exact coefficients are limits.
+For each fixed polynomial exterior, Theorem~\ref{thm:finite-fit}
+bounds the relative product error from $k$ suitably spaced degrees
+of size $K$ with componentwise relative noise $\varepsilon$ by
+$O(K^{-2(k-1)}+\varepsilon K^2)$ for large $K$ and small
+$\varepsilon K^2$. The terms measure truncation and noise amplification.
+
+\subsection{Relation to previous work}
+
+The theory of resonances at a nondegenerate barrier maximum goes
+back to Sj\"ostrand and to Briet, Combes and Duclos
+\cite{Sjostrand,BCD}. For spherical black holes see
+S\'a Barreto and Zworski \cite{SBZ} and Iantchenko \cite{IantBH}.
+Bony, Fujii\'e, Ramond and Zerzeri obtain localization under weaker
+analyticity hypotheses \cite{BFRZ}. Their Theorem~2.1 gives a
+comparison of sets and explicitly leaves multiplicities open.
+We prove the one-dimensional pole count and expansion directly.
+Lemma~\ref{lem:isolate} gives the scaled resolvent estimate near the
+maximum. Lemma~\ref{lem:strip-trapping} excludes additional families
+far to the right in each fixed damping strip, uniformly in degree.
+For the analytic normal form compare Hitrik and Zworski
+\cite[Theorem~3]{HZ}. Stucker treats threshold estimates and counting
+on Schwarzschild \cite{Stucker}. Recovery within a specified rotating
+family is studied by Li \cite{Li}.
+
+V\"olkel and Kokkotas \cite{VolkelKokkotas} use the WKB approximation
+to show that, when the mass is free, other spherical black holes can
+closely match the leading scalar modes of Schwarzschild.
+Theorem~\ref{thm:classify} classifies exact coincidences of scalar
+pole sets in a common frequency sector for the quartic family.
+
+Datchev and Hezari \cite{DatchevHezari} recover a radial monotone
+reference potential up to translation in odd-dimensional Euclidean
+space. Their potentials are nonnegative and decay superexponentially.
+They use agreement of the semiclassical resonances to $o(\hbar^2)$
+on compact sets along a sequence $\hbar\to0$. Our radial problem
+has an exponential tail at the horizon and an inverse-square tail
+at spatial infinity. We use expansions at the barrier maximum, with
+two unknown geometric functions entering the radial operator.
+
+One-dimensional inverse semiclassical problems can in suitable cases
+recover a Taylor series or the potential itself
+\cite{CdVG,CdV,IantInv}. Here the unknown coefficients occur at
+principal order and at order $L^{-2}$.
+The classical action sees the separation of the two inverse branches
+of the barrier. A simultaneous displacement of those branches leaves
+that information unchanged. Our scalar argument recovers global
+functionals without first choosing between the inverse branches.
+For the four-dimensional test Maxwell field the second action
+also determines the sum of the two absolute slopes. We adapt the
+single-well argument of \cite[Sec.~8.3]{CdV} and use the different
+ends of the exterior to resolve the reflection ambiguity. To pass
+from an optical profile to a metric we use the singular half-line
+inverse theorem of Kostenko and Teschl \cite{KT}. A comparison of
+the tails supplies the extra norming constants required by that
+theorem.
+
+Lobos and Rodulfo \cite{LR} explain the model dependence of eikonal
+inference and construct finite-order and smooth all-orders obstructions
+for the formal expansion. We use their distinction between finite jets
+and a full analytic germ. Section~\ref{sec:obstructions} controls
+the corresponding \emph{actual outgoing poles}, and gives pairs obeying
+the dominant energy condition with the same asymptotic mass and charge
+coefficient. The positive result uses analyticity through the maximum
+and on the two ends of the exterior.
+
+The proof passes through integrated one-dimensional trace coefficients.
+Lenzi and Sopuerta \cite{KdV} relate such invariants to physical
+greybody factors by a moment problem. Here a displaced static equation
+has an inverse transmission coefficient equal to the square of a
+relative determinant. An analytic Volterra kernel makes this
+coefficient unique at finite angular parameter. The regular scalar
+monopole supplies its horizon normalization.
+
+\subsection{Which parts of the proof use all orders?}
+
+Section~\ref{sec:resonances} isolates the poles at each fixed overtone
+and extracts the action germs. In the scaled energy the quartic inverse
+uses terms through $\hbar^3$ and the cubic inverse through $\hbar^2$.
+The connection formula \eqref{eq:swap} gives exact pole equality on
+a flavor orbit.
+
+The general inverse argument uses every action. Their limits in
+Proposition~\ref{act:limits} give the static trace coefficients.
+Theorem~\ref{st:uniqueness} then fixes a function of the angular
+parameter from those coefficients. This step supplies $\mathcal B$
+in Theorem~\ref{thm:main} and the two determinants used in
+Theorem~\ref{thm:metric}. Once $\mathcal B$ is known, the scalar
+argument under the radial stress condition needs only $J_0$ and
+$J_2$ (Proposition~\ref{prop:scalar-metric}).
+
+Lemma~\ref{lem:strip-trapping} in Appendix~\ref{app:unmarked} treats
+missing angular labels. Section~\ref{sec:obstructions} matches two
+analytic pieces for the smooth counterexamples.
+Appendix~\ref{app:checks} describes the checks.
+
+
+\input{setting}
+\input{resonances}
+\input{action-limits}
+\input{static-inverse}
+\input{recovery}
+\input{probes}
+\input{thresholds}
+\input{geometry}
+\input{metric}
+\input{families}
+\input{quartic}
+\input{triples}
+\input{cubic}
+\input{limits}
+\input{energy-condition}
+
+\section{Discussion}\label{sec:discussion}
+
+The answer to the opening question depends on which field is observed.
+In the analytic class the scalar expansions fix one horizon product.
+No scalar measurement of pole locations in the specified sector can
+distinguish the three metrics of Proposition~\ref{prop:three}. Their
+areas differ, as do their unweighted transmission probabilities.
+The observation of equal $TS$ for the original charged partners is
+therefore one instance of a geometric inverse result. It does not
+require attributing a temperature or an area to an individual pole.
+
+Under the hypotheses of Corollary~\ref{cor:rigidity}, saturation of
+the bound $\Xi\le1$ singles out Schwarzschild--Tangherlini and fixes
+its scale. Both triples in Proposition~\ref{prop:three} lie strictly
+below this bound. Indeed $H(x)>(x+2)^4$ for $x\ge0$, by the four
+root intervals in the first example and by coefficient comparison
+in the second. Since $m=1$ and $\dd x=a\,\dd\tau$, we have
+$\Xi=2I=2\int_0^\infty H(x)^{-1/2}\,\dd x<1$.
+Thus even the dominant energy condition permits a threefold
+ambiguity below the bound.
+
+An independent field changes what can be recovered. The Maxwell
+channel supplies a second horizon normalization in all dimensions.
+In four dimensions its first two actions also determine the optical
+profile. The scalar action then controls the difference of the two
+static potentials at infinity tightly enough to fix the bound-state
+norms. The two sets of poles together determine the metric even
+when they arrive without field labels. This statement concerns a
+separate test field. Electromagnetic perturbations of charged matter
+can couple to the metric.
+
+There is also a one-field route to uniqueness. The geometric condition
+$\dd R/\dd\tau=a$ converts the weighted width into a horizon radius
+and relates the whole radius function to the optical profile.
+In this class a disagreement in the near-horizon expansion would
+force two incompatible rates of decay at infinity. Conversely the
+general scalar proof recovers a determinant without deciding between
+the different profiles allowed by the same data. The quartic
+calculation makes this distinction explicit with a sharp finite bound.
+For every admitted monic quartic, the leading spacings, the first
+real correction at two overtones and the next damping term at one
+fix the pole sets in the common sector and the thermally weighted
+transmissions. The repeated parameter of the Reissner--Nordstr\"om
+example accounts for its two representatives.
+
+In the five-dimensional cubic class the absence of the quartic
+term removes the ambiguity already at the first real correction.
+For both polynomial classes, increasing the angular degrees reduces
+the asymptotic truncation error and amplifies errors in individual
+pole components. Theorem~\ref{thm:finite-fit} assumes correctly
+identified modes. Recognition from unmarked sets still requires a
+complete catalogue in the specified strips. Quantitative stability
+for the general analytic class remains open. Extremal horizons,
+a cosmological outer boundary and rotation involve different endpoint
+or separation problems. A higher-curvature entropy requires an
+independent thermodynamic law.
+
+In the slower decay class allowed by Definition~\ref{def:class} for
+$D\ge7$, it is open whether a common half-integer zero of the
+two static determinants can lead to distinct metrics with the same
+two-field data. Two further questions concern the duality. Does equality
+of the scalar expansions force the full thermally weighted transmission
+identity beyond Theorem~\ref{thm:classify}? Can one classify
+ambiguities for more general static radial coefficients? The
+converse here uses both the monic quartic and the quadratic $P$.
+
+\medskip
+\noindent{\small\textit{Disclosure.} This article was prepared with
+AI assistance. The proofs, computations and attribution of results
+remain subject to independent review.}
+
+\appendix
+\input{unmarked}
+\input{checks}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begingroup
+\small
+\raggedright
+\bibliographystyle{unsrt}
+\bibliography{references,families,probes}
+\endgroup
+\end{document}
