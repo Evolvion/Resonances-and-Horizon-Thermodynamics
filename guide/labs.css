@@ -196,3 +196,11 @@ footer a:hover {color:white}
   .sky-head {font-size:.52rem}
 }
 @media print{.chapters,.charge,input[type=range],.range-ends {display:none}.chapter,.lab {break-inside:avoid}.cosmos {print-color-adjust:exact}}
+
+#eg-example .cosmos { padding:0 0 1.4rem }
+#eg-example .sky-head { padding:1.4rem 6% 0 }
+#eg-example .twin { margin-top:.55rem }
+#eg-example .common { margin:1.4rem 0 0 }
+#eg-example .charge { padding:1rem 6% .9rem; border-top:0; border-bottom:1px solid #ffffff30 }
+#eg-example .charge button { color:#c3d6d5; padding:4px 0; font-size:.84rem; text-decoration:underline }
+#eg-example .charge button:hover { color:white }
